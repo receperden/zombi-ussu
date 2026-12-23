@@ -6,6 +6,10 @@ Tarayıcıda çalışan, zombi temalı hayatta kalma oyunu. Üssünü kur, şehi
 
 ## Hemen oyna
 
+Tarayıcıdan: **https://receperden.github.io/zombi-ussu/** (telefonda yan çevir)
+
+Ya da bilgisayarına indir:
+
 1. [Releases](../../releases/latest) sayfasından **Zombi-ussu.zip** dosyasını indir.
 2. Zip'e sağ tıkla, **Tümünü ayıkla** de.
 3. İçindeki `Zombi-ussu.html` dosyasını Chrome ya da Edge ile aç.
