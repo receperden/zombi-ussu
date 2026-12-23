@@ -1,0 +1,28 @@
+OYUNDAKI SESLER (assets/ses.mp3) - 22 Aralik 2026
+Hepsinin sayfasinda CC0 (kamu mali) yaziyor: ucretsiz, ticari kullanima acik, isim yazma zorunlulugu yok.
+Sesler kesildi, katmanlandi, duzeyleri esitlendi. Adres: https://opengameart.org/content/...
+
+50-rpg-sound-effects (Kenney)
+different-steps-on-wood-stone-leaves-gravel-and-mud (TinyWorlds)
+zombies-sound-pack (artisticdude)
+zombie-moans (Darsycho)
+monster-sound-pack-volume-1, monster-sound-effects-pack (Ogrebane)
+80-cc0-creature-sfx, 80-cc0-creture-sfx-2, 100-cc0-sfx, 100-cc0-sfx-2,
+100-cc0-metal-and-wood-sfx, 75-cc0-breaking-falling-hit-sfx (rubberduck)
+boar-0 (fvcalderan)
+random-sounds-samples (HaelDB; sayfada OGA-BY 3.0 ve CC0 birlikte sunuluyor, CC0 secildi)
+dog-snarl-grunt-grumble, swish-bamboo-stick-weapon-swhoshes, liquid-bottle-drink-set (qubodup)
+gunshots (kurt)
+gun-reload-sounds (SpringySpringo), gun-reload-sound-effects (BMacZero)
+tree-chop-fall-thud (kheetor)
+68-workshop-sounds (bart)
+fast-hammer-sfx (themightyglider)
+37-hitspunches (Independent.nu)
+playersounds-1-by-emopreben (EmoPreben)
+grunts-male-death-and-pain (thebardofblasphemy)
+7-eating-crunches (StarNinjas)
+
+Kullanilmadi: gunshot-sounds (Tabasco). Sayfasi CC0 diyor ama icindeki not isim yazma zorunlulugu (CC-BY 3.0) getiriyor.
+
+Sonradan eklenen kus sesleri (CC0): bird-chirping-sounds (syncopika), forest-bird-sounds (pauliuw)
+Cikarilan: forest-ambience, crickets-ambient-noise-loopable
