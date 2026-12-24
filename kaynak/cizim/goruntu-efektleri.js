@@ -28,7 +28,7 @@ function sight(dt) {
   const vk = grade.uniforms.vk,
     on = build || P.hp <= 0 || P.down > 0 || G.kind == 'sergi' ? 0:
       G.kind == 'yol' ? .42:
-        G.met || G.kind == 'depo' ? .34: G.kind == 'home' && !G.wave ? .6: G.kind == 'raid' ? .86: lerp(1, .5, karK);
+        G.met || G.kind == 'depo' ? .34: G.kind == 'home' && !G.wave ? .6: G.kind == 'raid' ? .86: lerp(lerp(1, .5, karK), .34, karD);
   vk.value = damp(vk.value, on, 7, dt);
   if (vk.value < .01) return;
   const w = Math.ceil(W / 5), h = Math.ceil(H / 5);

@@ -1,17 +1,31 @@
 /* KONU: El feneri, karanlık, ışığın duvarda kesilmesi */
 /* fener ve atış: ikisi de gölge düşüren tek ışığı kullanır. Işık hep sahnede durur, kapalıyken bedeli yoktur (açınca takılma olmaz) */
-let karK = 0, karG = null;
+let karK = 0, karD = 0, karG = null;
+/* karK: karanlık odadayım, karD: AVM'nin büyük deposundayım (0-1, yumuşak geçer) */
 function karTik(dt) {
   if (G.avm && G.avL && !G.gc) avPis(avKt(P.y / T));
-  const L0 = G.avm ? avKt(P.y / T): 0,
-    h = G.kind == 'depo' ? 1: G.avm ? avKr(L0, P.x / T - AVX, P.y / T - AVY[L0], avOda(P.x / T, P.y / T)): 0;
+  const o = G.avm ? avOda(P.x / T, P.y / T): null, h = G.kind == 'depo' || karMi(o) ? 1: 0, d = buyukDepo(o) ? 1: 0;
   karK = karG != G ? h: damp(karK, h, 5, dt);
+  karD = karG != G ? d: damp(karD, d, 5, dt);
   karG = G;
-  if (G.avm && karK > .01) {
-    cur.mist *= 1 - karK;
-    cur.fog.multiplyScalar(1 - .8 * karK);
-    cur.lamp *= 1 - .55 * karK
+  if (!G.avm) return;
+  if (karK > .01) {
+    const k = karK * (1 - karD);
+    cur.mist *= 1 - k;
+    cur.fog.multiplyScalar(1 - .8 * k);
+    cur.lamp *= 1 - .55 * k
   }
+  /* büyük depoda bütün ışık değerleri deneme deposununkine döner */
+  const h0 = cur.hi;
+  if (karD > .003) for (const k in KARAN) {
+    if (KARAN[k].isColor) cur[k].lerp(KARAN[k], karD);
+    else if (typeof KARAN[k] == 'number') cur[k] = lerp(cur[k], KARAN[k], karD);
+    else cur[k] = cur[k].map((v, i) => lerp(v, KARAN[k][i], karD))
+  }
+  /* bina dışındaki boşluk da depodayken kapkara olur */
+  if (avKara) avKara.color.setHex(0x070807).multiplyScalar(1 - .95 * karD);
+  /* karanlık odalara düşen genel ışığın payı */
+  MI.O.value.w = Math.min(1, lerp(.05 * h0, KARAN.hi, karD) / cur.hi)
 }
 let fnX = 1e9, fnY = 0, fnV = null, fnS = 0;
 /* 1 duvar, 2 ince ev duvarı, 3 tek başına kolon: ışığı gölgesiyle zaten keser, yalnız huzme durdurulur */
