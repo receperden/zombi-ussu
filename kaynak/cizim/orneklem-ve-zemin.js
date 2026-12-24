@@ -16,6 +16,7 @@ function bucket(k, cap) {
     m.instanceMatrix = mx;
     m.instanceColor = q.tint ? ct: cr;
     m.frustumCulled = false;
+    m.matrixAutoUpdate = false;
     m.castShadow = q.cast !== 0 && !SMALL.has(k) && !(phone && /^fern/.test(k));
     m.receiveShadow = q.recv !== 0;
     m.renderOrder = q.ro || 0;

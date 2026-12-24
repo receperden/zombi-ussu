@@ -1,4 +1,28 @@
 /* KONU: Her karede 3B çizim (draw) ve ekrana yazılan 2B işaretler */
+/* ekranda görünen yer: köşelerden zemine inen ışınlar, kameranın sağ (r) ve kendine doğru (f) yönünde sınır olur.
+   Paylar: 3 kare gölge ve genişlik, altta 6 kare boyu ekrana uzanan ağaç ve duvar */
+const GORA = {c: Math.cos(YAW), s: Math.sin(YAW)}, gorV = new V3();
+function gorAlan(X, Y, R) {
+  const A = GORA, E = eye.position;
+  A.R = R;
+  A.r0 = A.f0 = 1e9;
+  A.r1 = A.f1 = -1e9;
+  if (G.kus) {A.r0 = A.f0 = -1e9; A.r1 = A.f1 = 1e9; return A}
+  for (const i of[-1, 1]) for (const j of[-1, 1]) {
+    gorV.set(i, j, .5).unproject(eye).sub(E);
+    const k = gorV.y < -.01 ? -E.y / gorV.y: 200, a = E.x + gorV.x * k - X, b = E.z + gorV.z * k - Y,
+      r = a * A.c - b * A.s, f = a * A.s + b * A.c;
+    A.r0 = Math.min(A.r0, r);
+    A.r1 = Math.max(A.r1, r);
+    A.f0 = Math.min(A.f0, f);
+    A.f1 = Math.max(A.f1, f)
+  }
+  A.r0 -= 3;
+  A.r1 += 3;
+  A.f0 -= 3;
+  A.f1 += 6;
+  return A
+}
 function draw() {
   if (W != innerWidth || H != innerHeight) resize();
   if (bench) {
@@ -179,8 +203,11 @@ function draw() {
   frameN++;
   for (const k in M) M[k].n = 0;
   const rad = Math.max(span * Math.max(W / H, H / W) * .7 + 4, 10.5),
-    see = (x, z, q = 0) =>
-      Math.abs(x - X) + Math.abs(z - Y) < rad * 1.55 + q && Math.hypot(x - X, z - Y) < rad * 1.2 + q;
+    gorA = gorAlan(X, Y, rad * 1.2),
+    see = (x, z, q = 0) => {
+      const a = x - X, b = z - Y, r = a * gorA.c - b * gorA.s, f = a * gorA.s + b * gorA.c;
+      return r > gorA.r0 - q && r < gorA.r1 + q && f > gorA.f0 - q && f < gorA.f1 + q && a * a + b * b < (gorA.R + q) ** 2
+    };
   for (const o of decoNear(X, Y, rad * 1.2 + 8)) if (o.mx) {
     if (see(o.x, o.z, o.k.startsWith('oda_') ? 5: o.big ? 9: 0) && LIB[o.k]) putM(o.k, o.mx, o.t)
   } else if (see(o.x, o.z, o.big ? 9: o.h ? 1.5: 0)) {
@@ -353,7 +380,7 @@ function draw() {
   for (const k in M) {
     const m = M[k];
     for (const q of m.parts) {q.count = m.n; q.visible = m.n > 0}
-    if (m.n) for (const a of[m.mx, m.ct, m.cr]) {a.updateRange.count = m.n * a.itemSize; a.needsUpdate = true}
+    if (m.n) for (const a of[m.mx, m.ct, m.cr]) veriGonder(a, m.n)
   }
   for (const r of rigs) if (r.f != frameN && r.u) {
     r.m.visible = false;
@@ -365,7 +392,9 @@ function draw() {
     for (const m of MATS) m.envMapIntensity = envK * (m.alphaTest ? .6: 1)
   }
   grid.visible = !!build;
-  if (phone) {sun.shadow.autoUpdate = false; sun.shadow.needsUpdate = !(nF++ % 2)}
+  /* güneşin olmadığı yerde (karanlık depo) gölgesi de hesaplanmaz */
+  sun.shadow.autoUpdate = !phone && cur.si > .004;
+  if (phone) sun.shadow.needsUpdate = cur.si > .004 && !(nF++ % (qual > 1 ? 3: 2))
   const g = grade.uniforms;
   if (inv && (dollT -= 1) <= 0) {dollT = phone ? 14: 8; doll()}
   sight(1 / 60);

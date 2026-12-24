@@ -45,6 +45,7 @@
  "temel/oyun-adimi.js",
  "cizim/isik-sistemi.js",
  "cizim/motor.js",
+ "cizim/ekran-karti-onbellegi.js",
  "cizim/malzemeler.js",
  "model/duvar-ve-sandik.js",
  "cizim/orneklem-ve-zemin.js",
