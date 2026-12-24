@@ -128,6 +128,7 @@ function attack() {
         ol: sn && S.melee && CANX[t.type] && t.type != 'tank'});
     snd('et', t, 1, m.cd > .6 ? .65: .9);
     if (!sn) itme();
+    if (t.hp <= 0) titre(45); else if (m.cd > .6 || kb > 15) titre(28);
     if (kb > 15 && t.type != 'tank') t.cd = Math.max(t.cd || 0, .45);
     return
   }

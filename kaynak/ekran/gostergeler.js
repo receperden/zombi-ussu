@@ -42,7 +42,8 @@ function hud() {
   if (k != resKey) {
     resKey = k;
     $('res').innerHTML = Object.keys(N).filter(q => q != 'yaprak').map(q =>
-      `<span title="${N[q]}"><svg viewBox="0 0 17 17" width="20" height="20" role="img" aria-label="${N[q]}">${IC[q]}</svg><b>${o[q]}</b></span>`).join('')
+      `<span title="${N[q]}"><svg viewBox="0 0 17 17" width="20" height="20" role="img" aria-label="${N[q]}">${IC[q]}</svg><b>${o[q]}</b></span>`).join('');
+    artGoster('res' + h, Object.keys(N).filter(q => q != 'yaprak').map((q, i) => [$('res').children[i], q, o[q]]))
   }
   hid('bPlan', !G.big);
   hid('bFen', !!G.tren || !!build || !S.mt.gir);
@@ -253,6 +254,13 @@ $('card').onclick = ev => {
   if (a == 'posal') {posAl(v); return }
   if (a == 'dmal') {
     S.mal = S.mal ? 0: 1;
+    save();
+    setPanel();
+    return
+  }
+  if (a == 'dttk') {
+    S.ttk = S.ttk ? 0: 1;
+    titre(60);
     save();
     setPanel();
     return

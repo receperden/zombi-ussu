@@ -37,11 +37,9 @@ function draw() {
     TPK.x *= f;
     TPK.z *= f
   }
-  if (shake > 0) {
-    X += rnd(-shake, shake) * .012;
-    Y += rnd(-shake, shake) * .012;
-    shake -= .5
-  }
+  sarsTik(dt);
+  X += SRS.x;
+  Y += SRS.y;
   eye.near = Math.max(1, D - 14);
   eye.far = D + 60;
   eye.updateProjectionMatrix();
@@ -323,6 +321,7 @@ function draw() {
       unit3(f.u, k > 1 ? Math.max(1, o0 + .6): k)
     }
     if (f.k == 'pat') patCiz(f);
+    if (f.k == 'al') alCiz(f);
     if (f.sil) silCiz();
       else if (f.k == 'pile') {ao(f.x / T, f.y / T, .8); put('crate', f.x / T, 0, f.y / T, f.v * 6, .5)}
     if (f.k == 'shd')

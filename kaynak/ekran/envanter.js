@@ -960,7 +960,8 @@ function belt() {
     const n = cnt(S.bag, q);
     return n ?
       `<button data-b="${i+6}" aria-label="${IT[q].n} ${n}"><small>${i+7}</small>${icon(q)}<b>${n}</b></button>`: ''
-  }).join('') + `<button data-b="bag" aria-label="Çantayı aç"><small>I</small>${icon('pack')}</button>`
+  }).join('') + `<button data-b="bag" aria-label="Çantayı aç"><small>I</small>${icon('pack')}</button>`;
+  artGoster('belt', S.qs.map((q, i) => [$('belt').children[i + 3], q, q == 'water' ? suTop(S.bag): cnt(S.bag, q)]))
 }
 $('belt').onclick = e => {
   const b = e.target.closest('[data-b]');

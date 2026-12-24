@@ -480,6 +480,9 @@ function setPanel() {
         item('Savaş efektleri',
           S.efz ? 'Az: telefon takılırsa bunu kullan': 'Çok: parlama, sarsıntı ve dağılan eşyalar', 'defz',
           S.efz ? 'Çok yap': 'Az yap') +
+        (phone && navigator.vibrate ?
+          item('Titreşim', S.ttk ? 'Kapalı': 'Açık: yara alınca, sert vuruşta ve patlamada', 'dttk', S.ttk ? 'Aç': 'Kapat'):
+          '') +
         (document.fullscreenEnabled ?
           item('Tam ekran', document.fullscreenElement ? 'Açık': 'Kapalı', 'tam',
             document.fullscreenElement ? 'Çık': 'Aç'):

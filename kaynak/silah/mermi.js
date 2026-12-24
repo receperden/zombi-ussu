@@ -18,6 +18,7 @@ function gain(k, n, x, y) {
     say(room(k) < 1 ? 'Çantan çok ağır. Bir şeyler bırak ya da çıkışa git.': 'Çantanda yer yok.');
     return 0
   }
+  alUcur(k, x, y + 26);
   float(x, y, `+${n} ${(N[k]||IT[k].n).toLocaleLowerCase('tr')}`);
   return n
 }

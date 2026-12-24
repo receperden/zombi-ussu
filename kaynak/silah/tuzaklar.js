@@ -97,6 +97,7 @@ function tzYakala(u, z) {
   hark(z.x, z.y, 300, u, 1);
   puff(z.x, z.y - 12, '#9a958a', 4);
   if (!calm && dist(z, P) < 300) shake = Math.max(shake, u == P ? 8: 3);
+  if (u == P) titre([90, 30, 90]);
   tzVur(u, TZH, z, R() * 6.28, 0);
   if (u == P) hud()
 }
@@ -128,6 +129,7 @@ function tzPat(z) {
   snd('devril', o, .8, .7);
   hark(x, y, 1000, P, 1);
   if (!calm && k < 900) shake = Math.max(shake, 22 * (1 - k / 900));
+  if (k < 700) titre([Math.round(160 * (1 - k / 900)), 40, 60]);
   G.fx.push({k: 'pat', x, y, l: 1.9, v: R() * 6});
   G.flash = {x, y, t: time, u: null, r: R() * 6, g: S.efz || calm ? .8: 1.7};
   (G.tzy || (G.tzy = [])).push({x, y, a: R() * 6});

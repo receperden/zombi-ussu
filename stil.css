@@ -2837,6 +2837,21 @@ p{
     gap:6px
   }
 }
+/* sayısı artan malzeme bir an büyür */
+@keyframes arti{
+  30%{
+    transform:scale(1.32);
+    filter:brightness(1.35)
+  }
+}
+#res .arti,#belt .arti{
+  animation:arti .28s ease-out
+}
+@media(prefers-reduced-motion:reduce){
+  #res .arti,#belt .arti{
+    animation:none
+  }
+}
 /* kanarken ekran */
 #kanE,#kanE>*{
   position:fixed;

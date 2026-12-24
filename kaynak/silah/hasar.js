@@ -77,7 +77,10 @@ function hurt(u, d, o) {
     snd('splat', u, .8, .85, .08);
     if (o) {u.ang = o.a + Math.PI; u.kb && (u.kb.x *= 1.5, u.kb.y *= 1.5)}
   }
-  if (u == P && !calm) shake = 6;
+  if (u == P) {
+    if (!calm) shake = Math.max(shake, 6);
+    if (d >= 2) titre(u.hp <= 0 ? [120, 60, 220]: Math.round(clamp(25 + d * 2.2, 30, 110)))
+  }
   if (u == P) {
     G.act = null;
     if (inv) {closeInv(); say('Saldırı altındasın!', 1.5)}
