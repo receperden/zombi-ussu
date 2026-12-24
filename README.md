@@ -28,18 +28,27 @@ Sonra tarayıcıda `http://localhost:8123` adresini aç. `index.html` dosyasına
 
 | Dosya | İçinde ne var |
 |---|---|
-| `index.html` | Ekran düzeni, düğmeler, stiller |
-| `game.js` | Oyunun tamamı: haritalar, düşmanlar, eşyalar, çizim |
+| `index.html` | Ekran düzeni ve düğmeler |
+| `stil.css` | Ekranların görünüşü |
+| `kaynak/` | Oyunun kodu, konu konu ayrılmış. Liste: [DOSYALAR.md](DOSYALAR.md) |
+| `yukle.js` | `kaynak/` içindeki parçaları sırayla açar |
+| `araclar/kontrol.js` | Göndermeden önce kodu kontrol eder |
 | `assets/` | Modeller, kaplamalar, sesler, simgeler |
 | `harita/` | Alışveriş merkezinin taktik haritası |
 
 ## Yardım etmek istersen
 
-Yeni bir dal aç, değişikliğini yap, sonra Pull Request gönder:
+**Claude ile:** depoyu bilgisayarına indir, o klasörde Claude Code'u aç ve ne istediğini yaz. Claude kuralları [CLAUDE.md](CLAUDE.md) dosyasından kendisi okur. İşin bitince "Pull Request aç" de.
+
+**Elle:** yeni bir dal aç, değişikliğini yap, sonra Pull Request gönder:
 
 ```
+git checkout main
+git pull
 git checkout -b benim-degisikligim
-git commit -am "Ne değiştirdiğini yaz"
+node araclar/kontrol.js
+git add -A
+git commit -m "Ne değiştirdiğini yaz"
 git push -u origin benim-degisikligim
 ```
 
