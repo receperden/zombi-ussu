@@ -31,25 +31,16 @@ function dovusEt(u, d, o, kf) {
     if (!o.by || o.by == P) float(u.x, u.y - 44, 'Bacağından', '#ffb27a')
   }
 }
-/* itme: önündeki en çok üç kişiyi geri iter, can almaz */
+/* çıplak elle vuruş iter: önündeki en çok üç kişi geri savrulur. Elinde silah ya da alet varken itme yok */
 const ITS = 1.1, itOl = () => !(P.itT != null && time - P.itT < ITS && time >= P.itT) && !P.tired;
 function itme() {
-  if (G.met || P.hp <= 0 || P.down > 0 || build || inv || P.vl || P.kp) return;
-  if (P.tired) return say('Nefesin yok, itemezsin.', 1.5);
-  if (!itOl()) return;
+  if (S.melee || useGun || !itOl()) return;
   P.itT = time;
-  P.auto = null;
-  G.act = null;
-  P.rl = null;
-  P.cd = Math.max(P.cd, .38);
-  P.slow = Math.max(P.slow, .3);
-  tire(20);
-  facing();
-  snd('savur', null, 1.2, .7);
-  hark(P.x, P.y, 90, P);
+  tire(7);
   const L = G.units.filter(v => v != P && v.hp > 0 && !v.vl && !v.kp && hostile('me', v.side)).map(v =>
     [dist(P, v), v]).filter(([d, v]) =>
-    d < P.r + v.r + 46 && (d < 22 || Math.abs(wrapA(angTo(P, v) - P.ang)) < .95) && los(P, v)).sort((a, b) => a[0] - b[0]).slice(0, 3);
+    d < P.r + v.r + 46 && (d < 22 || Math.abs(wrapA(angTo(P, v) - P.ang)) < .95) &&
+      los(P, v)).sort((a, b) => a[0] - b[0]).slice(0, 3);
   if (!L.length) return;
   snd('et', null, 1, .6);
   if (!calm) shake = Math.max(shake, 3);
@@ -67,8 +58,6 @@ function itme() {
       else if (v.type == 'solo') ygVur(v, 1, P); else if (UNIT[v.type].rng) wake(v, P, !v.awake)
   }
 }
-/* çizim: itme hareketinin gücü (0-1) */
-const itK = u => {const q = u.itT != null ? time - u.itT: 9; return q < 0 || q > .42 ? 0: Math.sin(Math.min(1, q / .42) **.7 * Math.PI)};
 /* çizim: sendelemenin gücü (0-1) */
 const senK = u => {
   const s = u.sen, q = s ? time - s.t: 9;

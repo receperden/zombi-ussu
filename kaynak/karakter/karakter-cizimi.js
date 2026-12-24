@@ -314,21 +314,6 @@ function unit3(u, dead = 0) {
     A.w = damp(A.w, w, sharp, dt);
     A.l = damp(A.l, lh, sharp, dt);
     A.tw = damp(A.tw, tw, sharp, dt);
-    const ie = dead ? 0: itK(u);
-    if (ie > 0) {
-      /* itme: iki el öne; silah sağ elde kalır */
-      A.w = Math.min(A.w, 1 - ie);
-      A.l = Math.min(A.l, 1 - ie);
-      spin(SP1, AX, .3 * ie);
-      for (const [a, sd]of[[7, 1], [11, -1]]) {
-        wP.copy(GP[NECK]);
-        wP.x += sd * .15;
-        wP.y -= .16;
-        wP.z += .62;
-        wP.lerp(GP[a + 2], 1 - ie);
-        ik(a, wP, sd > 0 ? poleL: poleR)
-      }
-    }
     if (H1) {
       if (pz) {A.o.lerp(pz.o, 1 - Math.exp(-sharp * dt)); A.q.slerp(pz.q, 1 - Math.exp(-sharp * dt))}
       spin(SP1, AY, A.tw * .5);

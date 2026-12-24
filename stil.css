@@ -2837,24 +2837,7 @@ p{
     gap:6px
   }
 }
-/* itme düğmesi ve kanama işareti */
-#act{
-  grid-template-columns:auto auto auto
-}
-#act #it{
-  grid-column:1;
-  grid-row:2;
-  background:#171814e6
-}
-#act #it.yok{
-  opacity:.5
-}
-#act #crouch{
-  grid-column:2
-}
-#act #atk,#act #jump{
-  grid-column:3
-}
+/* kanama işareti */
 #top #kan{
   min-height:0;
   width:26px;
@@ -2871,7 +2854,7 @@ p{
 }
 /* silah kartı ve eklentiler */
 #act #dol{
-  grid-column:2;
+  grid-column:1;
   grid-row:2;
   background:#171814e6
 }

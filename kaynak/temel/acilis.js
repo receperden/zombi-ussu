@@ -252,7 +252,7 @@ async function start(d) {
   if (AU.v.q) grafUyg();
   if (d && d.S && S.mt.gir) $('ana').hidden = true; else anaAc();
   requestAnimationFrame(loop);
-  window.__t = {itme, sendele, hurt, unitT: unit, av2Yukle, sergiGit, sergiPlan, sergiYukle, SERGI, get glr() {return gl}, tzL, tzBasla, tzPat, tzKul,
+  window.__t = {sendele, hurt, unitT: unit, av2Yukle, sergiGit, sergiPlan, sergiYukle, SERGI, get glr() {return gl}, tzL, tzBasla, tzPat, tzKul,
     TZS, usable, use, BKU, BKV, los, get sc3() {return sc}, anaKapa, anaAc, setPanel, get ANA() {return ANA},
     get MZ() {return MZ}, get qual() {return qual}, ygGor, isS, get isM() {return isM.size}, get karK() {return karK},
     karMi, avOda, MI, depoGit, torch, fenAc, dagAt, flash, TPK, donYer, donK, vurSw, DUM, delikAt, sarjAt, avKat,

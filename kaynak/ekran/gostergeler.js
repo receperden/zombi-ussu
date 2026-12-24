@@ -33,8 +33,6 @@ function hud() {
     if ($(i).className != w) $(i).className = w
   }
   hid('kan', !S.kn);
-  hid('it', !!G.met);
-  if ($('it').classList.contains('yok') == itOl()) $('it').classList.toggle('yok', !itOl());
   txt('hpt', 'Can ' + Math.max(0, Math.ceil(P.hp)));
   $('bagb').style.transform = `scaleX(${Math.min(1,n/capKg())})`;
   txt('bagt', `${Math.round(n)}/${capKg()} kg`);

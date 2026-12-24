@@ -127,6 +127,7 @@ function attack() {
       {a: Math.atan2(t.x - P.x, t.y - P.y), t: 's', kf: sn ? 0: KF[S.melee] * (P.tired ? .4: 1), km: 1.8, kb,
         ol: sn && S.melee && CANX[t.type] && t.type != 'tank'});
     snd('et', t, 1, m.cd > .6 ? .65: .9);
+    if (!sn) itme();
     if (kb > 15 && t.type != 'tank') t.cd = Math.max(t.cd || 0, .45);
     return
   }
