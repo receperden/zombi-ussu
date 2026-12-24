@@ -193,6 +193,7 @@ function kare(t) {
   if (ANA) {last = t; return }
   const raw = (t - last) / 1000 || 0, dt = Math.min(.12, raw);
   last = t;
+  const o0 = OLC.on ? performance.now(): 0;
   if (!paused && dt > 0) {
     const n = Math.ceil(dt / (hiz5() ? .018: .034)), n1 = dt / n;
     for (let i = 0; i < n; i++) step(n1)
@@ -200,7 +201,9 @@ function kare(t) {
   if ((yerT -= dt) <= 0) {yerT = 5; save()}
   hear(dt);
   if ((ht -= dt) <= 0) {ht = .1; hud()}
+  const o1 = OLC.on ? performance.now(): 0;
   draw();
+  if (OLC.on) olcKare(raw, o1 - o0, performance.now() - o1);
   if (AU.v.q == null && raw > .034 && raw < .3) {
     if (++slow > 70 && qual < 2) {
       qual++;
@@ -250,9 +253,11 @@ async function start(d) {
   perdeKapat();
   $('load').classList.remove('ilk');
   if (AU.v.q) grafUyg();
+  OLC.yuk = performance.now();
+  if (OLC.on) olcAc(1);
   if (d && d.S && S.mt.gir) $('ana').hidden = true; else anaAc();
   requestAnimationFrame(loop);
-  window.__t = {sendele, titre, sarsTik, set shk(v) {shake = v}, get shk() {return shake}, hurt, unitT: unit, av2Yukle, sergiGit, sergiPlan, sergiYukle, SERGI, get glr() {return gl}, tzL, tzBasla, tzPat, tzKul,
+  window.__t = {OLC, olcAc, olcGoster, olcRapor, sendele, titre, sarsTik, set shk(v) {shake = v}, get shk() {return shake}, hurt, unitT: unit, av2Yukle, sergiGit, sergiPlan, sergiYukle, SERGI, get glr() {return gl}, tzL, tzBasla, tzPat, tzKul,
     TZS, usable, use, BKU, BKV, los, get sc3() {return sc}, anaKapa, anaAc, setPanel, get ANA() {return ANA},
     get MZ() {return MZ}, get qual() {return qual}, ygGor, isS, get isM() {return isM.size}, get karK() {return karK},
     karMi, avOda, MI, depoGit, torch, fenAc, dagAt, flash, TPK, donYer, donK, vurSw, DUM, delikAt, sarjAt, avKat,

@@ -258,6 +258,12 @@ $('card').onclick = ev => {
     setPanel();
     return
   }
+  if (a == 'dolc') {
+    olcAc(!OLC.on);
+    setPanel();
+    return
+  }
+  if (a == 'dolr') {olcGoster(); return }
   if (a == 'dttk') {
     S.ttk = S.ttk ? 0: 1;
     titre(60);

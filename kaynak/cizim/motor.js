@@ -3,6 +3,8 @@ const CALR = ['#8f9a68', '#7f8c5c', '#a09a6a'].map(c => new THREE.Color(c)), V3 
   PITCH = .77, HU = .74, hx = h => new THREE.Color(h).convertSRGBToLinear(), lerp = (a, b, k) => a + (b - a) * k,
   arr = (n, f) => Array.from({length: n}, (_, i) => f(i));
 const phone = matchMedia('(pointer:coarse)').matches;
+/* hız raporu bütün dosyaları sayabilsin */
+performance.setResourceTimingBufferSize && performance.setResourceTimingBufferSize(1500);
 const gl = new THREE.WebGLRenderer({canvas: $('gl'), antialias: false, powerPreference: 'high-performance'});
 gl.shadowMap.enabled = true;
 gl.shadowMap.type = THREE.PCFSoftShadowMap;

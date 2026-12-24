@@ -105,6 +105,7 @@
  "ekran/ana-menu.js",
  "cizim/kare-cizimi.js",
  "ekran/his.js",
+ "ekran/olcum.js",
  "ekran/gostergeler.js",
  "ekran/kanama-ekrani.js",
  "ev/insa-planlama.js",

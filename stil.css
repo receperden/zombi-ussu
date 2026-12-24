@@ -3674,6 +3674,64 @@ p{
     display:none
   }
 }
+/* hız ölçümü */
+#olc{
+  position:fixed;
+  left:50%;
+  bottom:74px;
+  transform:translateX(-50%);
+  padding:1px 8px;
+  border-radius:3px;
+  background:#000b;
+  color:#9ccb5a;
+  font-size:13px;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+  pointer-events:none
+}
+#olc.orta{
+  color:#efb54a
+}
+#olc.kotu{
+  color:#ff6a4c
+}
+#olr{
+  position:fixed;
+  inset:0;
+  z-index:32;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  padding:12px max(14px,env(safe-area-inset-right)) 12px max(14px,env(safe-area-inset-left));
+  background:#0b0d0bf5
+}
+#olr h2,#olr p{
+  margin:0
+}
+#olr h2{
+  font-size:20px
+}
+#olr p{
+  font-size:15px;
+  color:var(--dim)
+}
+#olr textarea{
+  flex:1;
+  min-height:0;
+  resize:none;
+  padding:8px;
+  border:1px solid #ffffff24;
+  border-radius:3px;
+  background:#000;
+  color:#e9e6d8;
+  font:12px/1.45 ui-monospace,Consolas,monospace;
+  user-select:text;
+  -webkit-user-select:text
+}
+#olr div{
+  display:flex;
+  gap:8px
+}
 /* telefon: üstteki her şey tek ince satırda, düğmeler yalnız simge */
 @media(max-height:480px) and (orientation:landscape){
   #top{
@@ -3812,6 +3870,9 @@ p{
   #belt#belt em{
     font-size:11px;
     padding:0 1px
+  }
+  #olc#olc{
+    bottom:54px
   }
   #mpara#mpara{
     top:6px;

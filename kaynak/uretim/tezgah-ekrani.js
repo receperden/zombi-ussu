@@ -483,6 +483,8 @@ function setPanel() {
         (phone && navigator.vibrate ?
           item('Titreşim', S.ttk ? 'Kapalı': 'Açık: yara alınca, sert vuruşta ve patlamada', 'dttk', S.ttk ? 'Aç': 'Kapat'):
           '') +
+        item('Hız ölçümü', OLC.on ? 'Açık: oynarken veri toplar': 'Kapalı', 'dolc', OLC.on ? 'Kapat': 'Aç') +
+        (OLC.on ? item('Ölçüm raporu', 'Kopyalayıp sohbete yapıştır', 'dolr', 'Göster'): '') +
         (document.fullscreenEnabled ?
           item('Tam ekran', document.fullscreenElement ? 'Açık': 'Kapalı', 'tam',
             document.fullscreenElement ? 'Çık': 'Aç'):

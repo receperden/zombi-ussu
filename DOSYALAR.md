@@ -184,6 +184,7 @@ Bütün yollar `kaynak/` klasörünün içindedir.
 | `silah-deneme.js` | "Silah dene" düğmesi |
 | `ana-menu.js` | Açılış menüsü ve menü müziği |
 | `kanama-ekrani.js` | Can azalınca ve kanarken ekranın kızarması |
+| `olcum.js` | Hız ölçümü ve kopyalanabilen rapor (Ayarlar > Görüntü) |
 | `his.js` | Ekran sarsıntısı, telefon titreşimi, alınan eşyanın uçması |
 | `gostergeler.js` | Can, nefes, görev yazısı, paneller |
 | `kontroller.js` | Fare, dokunma ve klavye |
