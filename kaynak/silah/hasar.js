@@ -92,7 +92,7 @@ function hurt(u, d, o) {
   if (u.side != 'me' && UNIT[u.type].rng && u.hp > 0 && G.kind != 'home') wake(u, o && o.by || P, !u.awake);
   if (u.hp <= 0) {
     if (u == P) return die();
-    if (!o) puff(u.x, u.y - 12, '#5c1712', 5);
+    if (!o) puff(u.x, u.y - 12, '#7a1008', 5);
     {
       /* ölüler gezi boyunca kalır; en eskiler ancak çok birikince kaybolur */
       const cs = G.fx.filter(f => f.k == 'c' && !f.git), m = G.big ? 60: 16;

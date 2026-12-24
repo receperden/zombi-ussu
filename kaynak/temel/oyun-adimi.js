@@ -279,7 +279,12 @@ function step(dt) {
       f.x += f.vx * dt;
       f.y += f.vy * dt;
       f.vh -= 12 * dt;
-      f.h += f.vh * dt
+      f.h += f.vh * dt;
+      /* yere değen damla iz bırakır */
+      if (f.kn && f.h < .02) {
+        f.l = 0;
+        if (R() < (phone ? .15: .3)) leke(f.x, f.y, rnd(.05, .06 + f.r * .035))
+      }
     }
   }
   G.fx = G.fx.filter(f => f.l > 0);

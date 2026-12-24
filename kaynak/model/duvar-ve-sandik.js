@@ -224,17 +224,6 @@ const shadeT = ctex(cv2(64, 64, g => {
   g.fillStyle = q;
   g.fillRect(0, 0, 64, 64)
 }), 0);
-const stainT = ctex(cv2(256, 256, g => {
-  g.fillStyle = '#3a0806';
-  for (let i = 0; i < 80; i++) {
-    const q = R() * 6.28, r = Math.pow(R(), 1.6) * 105;
-    g.globalAlpha = rnd(.35, 1);
-    g.beginPath();
-    g.ellipse(128 + Math.cos(q) * r, 128 + Math.sin(q) * r, rnd(3, 34) * (1 - r / 140), rnd(3, 34) * (1 - r / 140),
-      q, 0, 7);
-    g.fill()
-  }
-}));
 const paperT = ctex(cv2(64, 88, g => {
   g.fillStyle = '#a39b86';
   g.fillRect(0, 0, 64, 88);
@@ -247,10 +236,6 @@ Object.assign(LIB,
     basic({map: shadeT, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2,
       fog: false}),
     F0)],
-    blood: [geoM(flatG,
-      MS({map: stainT, transparent: true, opacity: .9, roughness: .6, depthWrite: false, polygonOffset: true,
-        polygonOffsetFactor: -4}),
-      {cast: 0, ro: 2})],
     paper: [geoM(new THREE.PlaneGeometry(.17, .23).rotateX(-Math.PI / 2),
       MS({map: paperT, roughness: .95, side: 2}), {cast: 0})],
     ring: [geoM(new THREE.RingGeometry(.985, 1, 72).rotateX(-Math.PI / 2),

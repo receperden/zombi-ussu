@@ -142,7 +142,7 @@ const benchR = e => {
   });
   const AYT = ctex(cv2(32, 64, g => {
     const r = TOH(5);
-    g.fillStyle = '#4a100c';
+    g.fillStyle = '#8c0a06';
     g.beginPath();
     g.ellipse(16, 20, 11, 17, .06, 0, 7);
     g.fill();

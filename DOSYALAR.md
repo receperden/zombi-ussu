@@ -142,6 +142,7 @@ Bütün yollar `kaynak/` klasörünün içindedir.
 | `cati-ve-dukkan-esyalari.js` | Çatı, bitki, ofis, kafe ve oyun salonu eşyaları |
 | `villa-esyalari.js` | Villa ve bahçe eşyaları, trafik tabelaları |
 | `arabalar.js` | Araba modelleri |
+| `kan.js` | Kan izlerinin resmi: sıçrama, fışkırma, göl |
 | `yer-ve-ayak.js` | Yer karoları, ayak ve tezgâh parçaları |
 
 ## Metro istasyonu (`metro/`)

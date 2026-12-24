@@ -126,7 +126,7 @@ const eyeP = [[.033, 1.655, .1], [-.033, 1.655, .1]];
       m.userData.uH = uH;
       paintFx(m, 'normal',
         `float up=smoothstep(.93,.97,vR.y)*(1.-smoothstep(1.5,1.54,vR.y));float sh=up*smoothstep(-.004,.02,c.b-c.r+.012);c=mix(c,vec3(l)*uH*1.5+uH*.012,sh);
-  float n=n3(vR*9.)*.6+n3(vR*24.)*.4;float ch=smoothstep(.0,.06,vR.z)*(1.-smoothstep(.02,.15,abs(vR.x+.02)))*smoothstep(1.0,1.45,vR.y)*(1.-smoothstep(1.62,1.65,vR.y));float b=smoothstep(.66,.84,n*.8+n3(vR*70.)*.2+ch*.27);c=mix(c,mix(vec3(.05,.006,.004),vec3(.14,.014,.009),n3(vR*45.)),b*.85);c=mix(c,c*vec3(.55,.5,.4),smoothstep(.5,.75,n3(vR*5.+3.))*.6);`,
+  float n=n3(vR*9.)*.6+n3(vR*24.)*.4;float ch=smoothstep(.0,.06,vR.z)*(1.-smoothstep(.02,.15,abs(vR.x+.02)))*smoothstep(1.0,1.45,vR.y)*(1.-smoothstep(1.62,1.65,vR.y));float b=smoothstep(.62,.8,n*.8+n3(vR*70.)*.2+ch*.27);c=mix(c,mix(vec3(.09,.004,.003),vec3(.3,.01,.006),n3(vR*45.)),b*.9);c=mix(c,c*vec3(.55,.5,.4),smoothstep(.5,.75,n3(vR*5.+3.))*.6);`,
         {u: {uH}, fh: 'uniform vec3 uH;\n'})
     });
     eyes(c, .0105, glow('#dfe6d0', .55))

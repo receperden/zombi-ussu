@@ -261,7 +261,7 @@ function draw() {
   }
   if ((G.isn = (G.isn || 0) + 1) < 5)
     for (const k of['kovan0', 'kovan1', 'kovan2', 'kovan3', 'kovan4', 'kovan5', 'delik0', 'delik1', 'delik2',
-      'kiz0', 'kiz1', 'kiz2', 'bullet', 'mfl', 'dgs0', 'dgs1', 'dgs2', 'dgs3', 'dgs4', 'dgs5', 'dgs6', 'dgs7',
+      'blood', 'blood1', 'blood2', 'blood3', 'kiz0', 'kiz1', 'kiz2', 'bullet', 'mfl', 'dgs0', 'dgs1', 'dgs2', 'dgs3', 'dgs4', 'dgs5', 'dgs6', 'dgs7',
       'dgs8'])
       put(k, X, -6, Y, 0, .1);
   if (G.dgl) for (const k of G.dgl) if (k.l > 0 && see(k.x, k.y)) {
@@ -287,11 +287,11 @@ function draw() {
   }
   dumCiz(dt);
   if (G.kan) {
-    while (G.kan.length && time - G.kan[0].t > 150) G.kan.shift();
+    while (G.kan.length && time - G.kan[0].t > 200) G.kan.shift();
     for (const q of G.kan) if (Math.abs(q.x - P.x) < 900 && Math.abs(q.y - P.y) < 900) {
       const e = time - q.t;
-      put('blood', q.x / T, .028 + zemAt(q.x / T, q.y / T), q.y / T, q.a,
-        q.r * 2 * Math.min(1, .25 + e * 5) * Math.min(1, (150 - e) / 12))
+      put('blood' + (q.m || ''), q.x / T, .028 + zemAt(q.x / T, q.y / T), q.y / T, q.a,
+        q.r * 2 * Math.min(1, .25 + e * 5) * Math.min(1, (200 - e) / 12), undefined, undefined, 0, 0, kanRenk(e))
     }
   }
   tzCiz(see);
@@ -309,10 +309,12 @@ function draw() {
     if (f.k == 'b')
       put('blood', f.x / T, .03 + zemAt(f.x / T, f.y / T), f.y / T, f.x, Math.min(1, (9 - f.l) * 3) * 1.5);
     if (f.k == 'c' && see(f.u.x / T, f.u.y / T, 1)) {
-      const kb = clamp((4.6 - f.l) * .8, 0, 1) * Math.min(1, f.l * .6);
+      f.kt ??= f.les ? time - 99: time;
+      /* cesedin altındaki kan yavaş yavaş yayılır */
+      const ke = time - f.kt, kb = ke < .4 ? 0: (1 - .8 * Math.exp(-(ke - .4) / 3.5)) * Math.min(1, f.l * .6);
       if (kb > 0)
-        put('blood', f.u.x / T - Math.sin(f.u.ra || 0) * .75, .03, f.u.y / T - Math.cos(f.u.ra || 0) * .75, f.u.x,
-          kb * (BEAST[f.u.type] ? 1.2: 1.75));
+        put('blood3', f.u.x / T - Math.sin(f.u.ra || 0) * .75, .03, f.u.y / T - Math.cos(f.u.ra || 0) * .75, f.u.x,
+          kb * (BEAST[f.u.type] ? 1.4: 2.2), undefined, undefined, 0, 0, kanRenk(ke * .6));
       f.u.hit = 0;
       const o0 = 5 - f.l, dn = f.u.dn;
       f.dn ??= dn && Math.abs(time - o0 - dn.t) < .05 ? dn.d + DNB: 0;
