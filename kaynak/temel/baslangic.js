@@ -1,7 +1,10 @@
 /* KONU: Kısa yardımcılar (T=48 piksel bir kare, R rastgele, dist uzaklık), malzeme adları ve simgeleri */
 if (!window.THREE) throw Error('3B motoru yüklenemedi');
 const $ = i => document.getElementById(i), T = 48, R = Math.random, rnd = (a, b) => a + R() * (b - a),
-  clamp = (v, a, b) => Math.max(a, Math.min(b, v)), dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  clamp = (v, a, b) => Math.max(a, Math.min(b, v)), dist = (a, b) => {
+    const x = a.x - b.x, y = a.y - b.y;
+    return Math.sqrt(x * x + y * y)
+  };
 const N = {wood: 'Odun', stone: 'Taş', metal: 'Metal', cloth: 'Kumaş', food: 'Yemek', yaprak: 'Yaprak'},
   KEY = 'zombi-ussu-1';
 const IC = {yaprak: '<path fill="#5f9438" d="M15 2C7 1 1 5 3 13c8 2 13-3 12-11z"/><path fill="none" stroke="#c3d68a" stroke-width="1.2" d="M1.500 15.500L12 5"/>',

@@ -211,6 +211,8 @@ function draw() {
   for (const o of decoNear(X, Y, rad * 1.2 + 8)) if (o.mx) {
     if (see(o.x, o.z, o.k.startsWith('oda_') ? 5: o.big ? 9: 0) && LIB[o.k]) putM(o.k, o.mx, o.t)
   } else if (see(o.x, o.z, o.big ? 9: o.h ? 1.5: 0)) {
+    /* zorlanan telefonda otların üçte biri çizilmez */
+    if (phone && qual > 1 && /^(grass|fern|weed)/.test(o.k) && (o.x * 7.3 + o.z * 3.1 | 0) % 3 == 0) continue;
     if (o.x > 0 && o.z > 0 && !o.big) {
       const q = at(o.x | 0, o.z | 0);
       if (q && o.x < G.w && o.z < G.h && (q.t != 'tree' || !/^grass|^fern/.test(o.k))) continue;
@@ -380,7 +382,11 @@ function draw() {
   for (const k in M) {
     const m = M[k];
     for (const q of m.parts) {q.count = m.n; q.visible = m.n > 0}
-    if (m.n) for (const a of[m.mx, m.ct, m.cr]) veriGonder(a, m.n)
+  }
+  topDagit();
+  for (const k in M) {
+    const m = M[k];
+    if (m.n && m.parts.some(q => q.visible)) for (const a of[m.mx, m.ct, m.cr]) veriGonder(a, m.n)
   }
   for (const r of rigs) if (r.f != frameN && r.u) {
     r.m.visible = false;
@@ -394,7 +400,7 @@ function draw() {
   grid.visible = !!build;
   /* güneşin olmadığı yerde (karanlık depo) gölgesi de hesaplanmaz */
   sun.shadow.autoUpdate = !phone && cur.si > .004;
-  if (phone) sun.shadow.needsUpdate = cur.si > .004 && !(nF++ % (qual > 1 ? 3: 2))
+  if (phone) sun.shadow.needsUpdate = cur.si > .004 && !(nF++ % (cur.si < .5 ? 4: qual > 1 ? 3: 2))
   const g = grade.uniforms;
   if (inv && (dollT -= 1) <= 0) {dollT = phone ? 14: 8; doll()}
   sight(1 / 60);

@@ -163,7 +163,10 @@ function step(dt) {
   // birbirine yapışmasınlar
   const A = G.units;
   for (let i = 0; i < A.length; i++) for (let j = i + 1; j < A.length; j++) {
-    const a = A[i], b = A[j], L = dist(a, b), m = (a.r + b.r) * .85;
+    const a = A[i], b = A[j], m = (a.r + b.r) * .85, X = a.x - b.x;
+    /* uzaktakiler tek bakışta elenir: AVM'de karede 18 bin çift var */
+    if (X > m || X < -m) continue;
+    const L = dist(a, b);
     if (L < m && L > .1) {
       const k = (m - L) / L * .25, x = (b.x - a.x) * k, y = (b.y - a.y) * k;
       if (a != P && !a.sab) move(a, -x, -y);

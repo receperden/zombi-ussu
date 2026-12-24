@@ -135,8 +135,9 @@ LIB.blokB = LIB.betonBlok.map(p => ({...p, g: p.g.clone().rotateY(Math.PI / 2)})
     d = flat3('#7b7a70', {metalness: .45, roughness: .5}), p = flat3('#6d4f39', {metalness: .3, roughness: .75}),
     b = flat3('#8f8a7c', {metalness: .5, roughness: .45}), k = flat3('#77736a', {roughness: .95});
   for (const q of[m, d, p, b, k]) MATS.add(q);
+  /* ince borular ve dikenler az köşeli: evin çevresinde 90 bölme var */
   const c = (r, h, x, y, z, rx = 0, rz = 0) =>
-    [new THREE.CylinderGeometry(r, r, h, 8),
+    [new THREE.CylinderGeometry(r, r, h, r < .008 ? 3: r < .025 ? 5: 8, 1, r < .025),
       new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(rx, 0, rz)).setPosition(x, y, z)],
     L = [], tel = [[2.14, -.1], [2.25, -.2], [2.36, -.3]];
   for (const [y, z]of tel) {

@@ -1,4 +1,6 @@
 /* KONU: Metro istasyonunun duvarları, tabelaları, dükkânları */
+/* istasyon bu genişlikte bölgelere ayrılıp çizilir; telefonda az ama büyük bölge daha hızlı */
+const KAYB = phone ? 28: 14;
 function metroModel() {
   /* ==== METRO İSTASYONU: eşya modelleri ==== */
   const ZYT = '#4d5138', PASL = '#6b4632', TAH = '#6e5134', TAH2 = '#8a6a45', DEMR = '#4a4f50', KOYU = '#232526';
@@ -850,7 +852,7 @@ function metroYap(bos) {
       if (KES(X, z)) return
     }
     if (KAY.on) mt.elements[12] = XK(mt.elements[12], mt.elements[14]);
-    const X = mt.elements[12], k = m.uuid + (gn ? gn.i + '': Math.floor(X / 14)) + (cast ? 'c': '');
+    const X = mt.elements[12], k = m.uuid + (gn ? gn.i + '': Math.floor(X / KAYB)) + (cast ? 'c': '');
     let q = KV.get(k);
     q || KV.set(k, q = {m, gn, cast, L: []});
     q.L.push([g, mt, c || WHITE])
@@ -933,7 +935,7 @@ function metroYap(bos) {
     kt(m, g, M4(x + w / 2, y, z + h / 2), null, null, 0)
   }, zmB = (m, x, z, w, h, y) => {
     for (let a = x; a < x + w;) {
-      const e = Math.min(x + w, (Math.floor(a / 14) + 1) * 14);
+      const e = Math.min(x + w, (Math.floor(a / KAYB) + 1) * KAYB);
       zm(m, a, z, e - a, h, y);
       a = e
     }

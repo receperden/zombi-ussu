@@ -118,6 +118,7 @@ Bütün yollar `kaynak/` klasörünün içindedir.
 |---|---|
 | `isik-sistemi.js` | Işık haritası, fener gölgesi, bakılan yerin açılması |
 | `motor.js` | 3B motoru ve dosya yükleme |
+| `toplu-cizim.js` | Aynı malzemeli modelleri tek emirle çizer (telefon hızı) |
 | `ekran-karti-onbellegi.js` | Aynı veriyi ekran kartına yeniden göndermez (telefon hızı) |
 | `malzemeler.js` | Ortak kaplamalar ve model kütüphanesi (LIB) |
 | `orneklem-ve-zemin.js` | Aynı modelin toplu çizimi, zemin yüksekliği |

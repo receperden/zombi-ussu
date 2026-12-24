@@ -122,11 +122,11 @@ function dumCiz(dt) {
     s.material.opacity = Math.min(1, q.o * Math.pow(1 - k, 1.25) * 1.9)
   })
 }
-const flames = arr(12, () => spr({blending: THREE.AdditiveBlending})), smoke = arr(9, i => {
+const flames = arr(12, () => spr({blending: THREE.AdditiveBlending})), smoke = arr(phone ? 6: 9, i => {
   const s = spr({});
-  s.userData.l = i / 9;
+  s.userData.l = i / (phone ? 6: 9);
   return s
-}), mist = arr(12, () => {
+}), mist = arr(phone ? 7: 12, () => {
   const s = spr({});
   s.position.set(rnd(-14, 14), rnd(.5, 1.3), rnd(-14, 14));
   s.scale.set(rnd(7, 13), rnd(3, 5.5), 1);
