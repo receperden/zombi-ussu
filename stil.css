@@ -2838,12 +2838,18 @@ p{
   }
 }
 /* kanarken ekran */
-#kanE{
+#kanE,#kanE>*{
   position:fixed;
   inset:0;
-  pointer-events:none;
-  background:radial-gradient(ellipse at center,transparent 48%,#7a040233 66%,#6a0302a6 86%,#4a0101e6 108%);
-  will-change:opacity
+  pointer-events:none
+}
+#kanE i{
+  background:radial-gradient(ellipse at center,transparent 48%,#7a040233 66%,#6a0302a6 86%,#4a0101e6 108%)
+}
+/* görüş daralır: ortası açık, kenarları kapkara */
+#kanE b{
+  background:radial-gradient(ellipse at 52% 44%,transparent 20%,#0006 44%,#000c 68%,#000 100%);
+  opacity:0
 }
 #kanE[hidden]{
   display:none

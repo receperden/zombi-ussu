@@ -183,7 +183,7 @@ Bütün yollar `kaynak/` klasörünün içindedir.
 | `dunya-haritasi.js` | Makinistle açılan dünya haritası |
 | `silah-deneme.js` | "Silah dene" düğmesi |
 | `ana-menu.js` | Açılış menüsü ve menü müziği |
-| `kanama-ekrani.js` | Kanarken ekranın kenarlarında atan kırmızılık |
+| `kanama-ekrani.js` | Can azalınca ve kanarken ekranın kızarması |
 | `gostergeler.js` | Can, nefes, görev yazısı, paneller |
 | `kontroller.js` | Fare, dokunma ve klavye |
 | `envanter.js` | Çanta ve sandık ekranı |
