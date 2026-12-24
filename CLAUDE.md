@@ -47,6 +47,9 @@ Bozulmaması gerekenler:
 
 - Hikâye, görev ve konuşma uydurma. Bunları kullanıcı yazar.
 - Can: yürüyen zombi 100, koşan 70, tank 200, oyuncu ve bot oyuncular 100, muhafız 90, yağmacı 75.
+- Nefes en çok 120. İtme ayrı düğme değil: yalnız çıplak elle vuruş iter.
+- Mermi ayakta %16, eğilerek %28 olasılıkla bacağa gelir. Kırık yok, yalnız kanama var ve bandajla durur.
+- Can %50, %30, %10 olunca oyuncunun kendi ekranı kademeli kızarır. Ekranda akan kan istenmedi.
 - Zor denge: ganimet az, AK-47 nadir. Bunları istenmeden kolaylaştırma.
 - Şimdilik yok: baskın, taret, çatı, otomatik nişan, oyun içi müzik. Botlar tuzak kurmaz.
 - Duvar ve merdiven, arkasında biri var diye saydamlaşmaz. Oyuncuya yer belli eder.
