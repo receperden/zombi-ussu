@@ -153,6 +153,24 @@ function unit3(u, dead = 0) {
       spin(HEAD, AZ, -(h.kf ? .7: .3) * l)
     }
   }
+  const sn = dead ? 0: senK(u);
+  if (sn > 0) {
+    /* sendeleme: gövde vuruşun yönüne kapanır, ayakta kalmaya çalışır */
+    const w = u.sen.a - u.ra, f = Math.cos(w) * sn, l = Math.sin(w) * sn,
+      y = Math.sin((time - u.sen.t) * 15) * sn * u.sen.y;
+    spin(SP1, AX, .55 * f);
+    spin(SP1, AZ, -.45 * l + .22 * y);
+    spin(SP2, AY, .4 * y);
+    spin(HEAD, AX, .4 * f);
+    spin(HEAD, AZ, .3 * y)
+  }
+  if (u.bck && !dead && mw > .05) {
+    /* bacağı yaralı: her iki adımda bir yana düşer */
+    const q = Math.max(0, Math.sin(A.ph * 6.2832)) * mw;
+    spin(SP1, AZ, .34 * q);
+    spin(SP1, AX, .16 * mw);
+    spin(HEAD, AZ, -.2 * q)
+  }
   let wk = 0;
   if (dead && z) {
     const q = 1 - ss(Math.min(1, dead));
@@ -218,7 +236,8 @@ function unit3(u, dead = 0) {
     }
   } else if (z) {
     const lunge = A.sw < .45 ? Math.sin(clamp(A.sw / .45, 0, 1) * Math.PI): 0,
-      al = A.al = damp(A.al, dead ? 0: u.awake || G.kind == 'home' ? 1: .12, 4, dt);
+      al = A.al =
+        damp(A.al, dead ? 0: sn > .15 ? .1: u.awake || G.kind == 'home' ? 1: .12, sn > .15 ? 14: 4, dt);
     spin(SP1, AX, .12 + lunge * .35);
     spin(SP1, AZ, mw * Math.sin(A.ph * 6.2832) * .09 + .05 * Math.sin(u.siz * 33));
     spin(NECK, AX, -.22);
@@ -295,6 +314,21 @@ function unit3(u, dead = 0) {
     A.w = damp(A.w, w, sharp, dt);
     A.l = damp(A.l, lh, sharp, dt);
     A.tw = damp(A.tw, tw, sharp, dt);
+    const ie = dead ? 0: itK(u);
+    if (ie > 0) {
+      /* itme: iki el öne; silah sağ elde kalır */
+      A.w = Math.min(A.w, 1 - ie);
+      A.l = Math.min(A.l, 1 - ie);
+      spin(SP1, AX, .3 * ie);
+      for (const [a, sd]of[[7, 1], [11, -1]]) {
+        wP.copy(GP[NECK]);
+        wP.x += sd * .15;
+        wP.y -= .16;
+        wP.z += .62;
+        wP.lerp(GP[a + 2], 1 - ie);
+        ik(a, wP, sd > 0 ? poleL: poleR)
+      }
+    }
     if (H1) {
       if (pz) {A.o.lerp(pz.o, 1 - Math.exp(-sharp * dt)); A.q.slerp(pz.q, 1 - Math.exp(-sharp * dt))}
       spin(SP1, AY, A.tw * .5);

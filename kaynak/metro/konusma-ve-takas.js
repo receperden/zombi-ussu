@@ -101,12 +101,13 @@ function metroKonus(u, yazi) {
     for (const [t, f, o]of[['Mantar çorbası, 25 ₺', 25, {hun: 40, hp: 10}],
       ['Et kızartma, 45 ₺', 45, {hun: 75, hp: 25}], ['Sıcak çay, 10 ₺', 10, {thi: 35, st: 100}]])
       D.push([t, () => ye2(u, t, f, o), S.para < f ? 'yok': '']);
-  if (k == 'selin') D.push([P.hp >= 99 ? 'Sağlığım iyi': 'Beni tedavi et, 40 ₺', () => {
+  if (k == 'selin') D.push([P.hp >= 99 && !S.kn ? 'Sağlığım iyi': 'Beni tedavi et, 40 ₺', () => {
     ode(-40);
     P.hp = 100;
+    kanDur();
     snd('sargi');
     metroKonus(u, 'Kıpırdama… tamam. Dikişleri zorlama, iki gün ağır kaldırma. Dinlemeyeceksin, biliyorum.')
-  }, P.hp >= 99 || S.para < 40 ? 'yok': '']);
+  }, P.hp >= 99 && !S.kn || S.para < 40 ? 'yok': '']);
   if (k == 'kerem' && GD('kerem') && GD('kerem').d) D.push([G.cal ? 'Biraz sus': 'Bir şey çal', () => {
     G.cal = G.cal ? 0: 1;
     u.cal = G.cal;

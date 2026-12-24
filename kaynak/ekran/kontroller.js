@@ -175,6 +175,7 @@ addEventListener('keydown', e => {
   if (k == 'q' && !build) swap();
   if (k == 'r' && !build) doldur();
   if (k == 'c') crouch();
+  if (k == 'v') itme();
   if (k == 'f') fenAc();
   if (k == ' ' && !build) atla();
   if (build) {

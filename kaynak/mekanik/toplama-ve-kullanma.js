@@ -114,10 +114,10 @@ function attack() {
     const mw = EW('m'), kr = mw ? silO(mw.k, mw).d / m.d: 1;
     asin(mw, MAS[S.melee] || 0);
     if (!calm) {
-      const ag = m.cd > .6, d = ag ? .11: .07;
+      const ag = m.cd > .6, d = ag ? .14: .09;
       donBas(t, d);
       P.vd = {t: time, d, w: ag ? .07: .055, c: S.melee ? (m.an || .42) * .42: .15};
-      shake = Math.max(shake, m.cd > .6 ? 4: 2)
+      shake = Math.max(shake, m.cd > .6 ? 7: 4)
     }
     const sn = P.cr && !t.awake && G.kind != 'home';
     hark(P.x, P.y, m.hk || (sn ? 46: 105), P);
@@ -126,6 +126,7 @@ function attack() {
     hurt(t, (sn ? m.d * (m.sn || 3): m.d) * wk * kr,
       {a: Math.atan2(t.x - P.x, t.y - P.y), t: 's', kf: sn ? 0: KF[S.melee] * (P.tired ? .4: 1), km: 1.8, kb,
         ol: sn && S.melee && CANX[t.type] && t.type != 'tank'});
+    snd('et', t, 1, m.cd > .6 ? .65: .9);
     if (kb > 15 && t.type != 'tank') t.cd = Math.max(t.cd || 0, .45);
     return
   }

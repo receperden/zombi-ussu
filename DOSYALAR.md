@@ -31,6 +31,7 @@ Bütün yollar `kaynak/` klasörünün içindedir.
 | `namlu-ve-yere-dusen.js` | Silah değiştirme, kan izi, parçacıklar, silah sesleri |
 | `hasar.js` | Nişan, hasar verme (hurt), ölüm sonucu |
 | `vurus-efektleri.js` | Kovan, dağılan eşya, mermi izi, ekran sarsıntısı |
+| `dovus.js` | Vuruşun etkisi: zombinin sendelemesi, bacaktan vurma, itme |
 | `mermi.js` | Mermi atma, gürültü, görüş hattı |
 | `tuzaklar.js` | Ayı kapanı ve telli bomba |
 
@@ -67,6 +68,7 @@ Bütün yollar `kaynak/` klasörünün içindedir.
 | `carpisma.js` | Neye çarpılır, nereden geçilir, tıklanan yere yürüme |
 | `atlama.js` | Engelden atlama ve tırmanma, çömelme |
 | `toplama-ve-kullanma.js` | Ağaç ve kaya kırma, vurma, arama, kullan düğmesi |
+| `kanama.js` | Kanama: bandaj sarana kadar can azalır |
 | `olum.js` | Ölünce ne olur |
 | `fener.js` | El feneri, karanlık, ışığın duvarda kesilmesi |
 

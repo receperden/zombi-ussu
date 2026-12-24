@@ -276,7 +276,7 @@ function useItem(k, from, it) {
   const b = from ||
     (cnt(S.bag, k) ? S.bag: G.kind == 'home' && (cnt(S.store, k) ? S.store: boxes().find(q => cnt(q, k))) || null);
   if (!b) {say(`Çantanda ${IT[k].n.toLocaleLowerCase('tr')} yok.`); return false}
-  const az = (v.hun > 0 && S.hun <= 97) || (v.thi > 0 && S.thi <= 97) || (v.hp && P.hp < P.max) ||
+  const az = (v.hun > 0 && S.hun <= 97) || (v.thi > 0 && S.thi <= 97) || (v.hp && P.hp < P.max) || (S.kn && KANB.includes(k)) ||
     (v.st && P.st < 90),
     no = v.ac ? '':
       v.ef && S.ef[v.ef[0]] > v.ef[1] * .4 ? 'Etkisi hâlâ sürüyor.':
@@ -295,6 +295,7 @@ function useItem(k, from, it) {
     return true
   }
   if (v.hp) P.hp = Math.min(P.max, P.hp + v.hp);
+  if (KANB.includes(k)) kanDur();
   if (v.hun) S.hun = clamp(S.hun + v.hun, 0, 100);
   if (v.thi) S.thi = clamp(S.thi + v.thi, 0, 100);
   if (v.st) {P.st = Math.min(100, P.st + v.st); P.tired = 0}

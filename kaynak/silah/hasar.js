@@ -47,6 +47,7 @@ function hurt(u, d, o) {
   if (u.hp <= 0) return;
   const kf = !!(o && o.kf && u != P && R() < o.kf);
   if (kf) d *= o.km || 2;
+  const d0 = d;
   if (u == P) {
     d *= (1 - armor()) * (efk('agri') ? .7: 1);
     if (o && o.by) P.vur = o.by.nick
@@ -64,6 +65,7 @@ function hurt(u, d, o) {
     G.fx.push({k: 't', x: u.x + rnd(-10, 10), y: u.y - 10, t: (kf ? 'Kafadan ': '') + Math.round(d),
       col: u == P ? '#ff8a70': kf ? '#ffd24a': '#fff', l: kf ? .95: .6, big: kf ? 23: 16});
   etki(u, d, o, kf);
+  dovusEt(u, d, o, kf);
   if (d >= 5) snd(o && o.t == 'm' ? 'et': 'vur', u, d >= 20 ? 1.2: .9);
   if (kf) {
     snd('kafa', u, 1.1);
@@ -80,6 +82,7 @@ function hurt(u, d, o) {
     G.act = null;
     if (inv) {closeInv(); say('Saldırı altındasın!', 1.5)}
   }
+  if (u == P) kana(d0, o);
   if (u.side == 'zed') alarm(u, o && o.by || P);
   if (u.type == 'solo') {
     u.kim = o && o.by ? o.by.type + ' ' + (o.by.w ? o.by.w.k: ''): 'zombi';

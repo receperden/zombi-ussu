@@ -184,8 +184,9 @@ function vurHis(u, d) {
     u.kb.x *= k;
     u.kb.y *= k
   }
+  if (d >= 18) snd('et', u, .8, ol ? .75: 1);
   if (calm || S.efz) return;
-  if (ol || kf || d >= 40) if (time - (ol ? vhO: vhT) > .22 || time < vhT) {
+  if (ol || kf || d >= 18) if (time - (ol ? vhO: vhT) > .22 || time < vhT) {
     vhT = time;
     if (ol) vhO = time;
     donBas(u, ol ? kf ? .1: .075: .05);

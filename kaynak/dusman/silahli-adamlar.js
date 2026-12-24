@@ -511,7 +511,7 @@ function think(u, dt) {
   if (u.hk) return halkAkil(u, dt);
   if (u.type == 'solo') return ygDus(u, dt);
   if (u.side == 'hay') return beast(u, dt);
-  const d = UNIT[u.type], h = u.type == 'ally', gunner = !!d.rng;
+  const d = u.bck && BCKU[u.type] || UNIT[u.type], h = u.type == 'ally', gunner = !!d.rng;
   u.cd -= dt;
   if (u.pd) {
     const q = u.pd;

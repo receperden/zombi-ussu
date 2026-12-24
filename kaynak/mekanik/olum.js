@@ -1,6 +1,7 @@
 /* KONU: Ölünce ne olur */
 function die() {
   snd('ol');
+  S.kn = 0;
   puff(P.x, P.y, '#b3332f', 20);
   if (G.kind == 'depo') {
     setTimeout(() => {

@@ -60,7 +60,8 @@ function etki(u, d, o, kf) {
     }
   }
   if (u == P || u.type == 'solo' || !o) return;
-  const v = o.kb != null ? o.kb * 12 * (u.type == 'tank' ? .4: 1): Math.min(170, 40 + d * 4) * f;
+  const zk = u.side != 'zed' ? 1: o.kb != null && o.kb < 15 ? 1.1: 1.6,
+    v = (o.kb != null ? o.kb * 12 * (u.type == 'tank' ? .4: 1): Math.min(170, 40 + d * 4) * f) * zk;
   u.kb = {x: s * v, y: c * v};
   if (u.vl) return;
   let sk = Math.min(.32, .07 + d * .007) * (kf ? 1.5: 1) * f;

@@ -451,6 +451,9 @@ $('use').onclick = use;
 $('bagw').onclick = () => openInv();
 $('crouch').onclick = crouch;
 $('dol').onclick = () => doldur();
+$('it').onpointerdown = e => {e.preventDefault(); itme()};
+$('it').onkeydown = e => {if (e.key == 'Enter' && !e.repeat) itme()};
+$('kan').onclick = heal;
 $('jump').onpointerdown = e => {e.preventDefault(); atla()};
 $('jump').onkeydown = e => {
   if (e.key == 'Enter') atla()
