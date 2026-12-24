@@ -393,7 +393,7 @@ function metroTik(dt) {
       P.y = P.otur.ey;
       P.otur = null
     } else {
-      P.st = Math.min(100, P.st + 11.5 * dt);
+      P.st = Math.min(STM, P.st + 13.8 * dt);
       P.x = P.otur.x;
       P.y = P.otur.y;
       P.vx = P.vy = 0;

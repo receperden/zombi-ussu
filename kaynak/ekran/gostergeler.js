@@ -21,11 +21,11 @@ function hud() {
     $('hpg').style.transform = t;
     $('can').classList.toggle('az', c < .3);
     txt('hps', Math.max(0, Math.ceil(P.hp)) + '/100');
-    txt('sts', Math.ceil(P.st) + '/100')
+    txt('sts', Math.ceil(P.st) + '/' + STM)
   }
-  $('stb').style.transform = `scaleX(${P.st/100})`;
+  $('stb').style.transform = `scaleX(${P.st/STM})`;
   $('stw').className = 'cb' + (P.tired ? ' tired': '');
-  for (const [i, v]of[['ene', P.tired ? Math.min(P.st, 25): Math.max(P.st, 26)], ['hun', S.hun], ['thi', S.thi]]) {
+  for (const [i, v]of[['ene', P.tired ? Math.min(P.st / STM * 100, 25): Math.max(P.st / STM * 100, 26)], ['hun', S.hun], ['thi', S.thi]]) {
     const y = String(Math.ceil(v)), k = $(i + 'b');
     if (k.v != y) {k.v = y; k.style.setProperty('--v', y)}
     txt(i + 't', y);

@@ -123,13 +123,13 @@ function metroKonus(u, yazi) {
 }
 function ye2(u, t, f, o) {
   if (S.para < f) return;
-  const tok = o.hun ? S.hun >= 97: S.thi >= 97 && P.st > 95;
+  const tok = o.hun ? S.hun >= 97: S.thi >= 97 && P.st > STM - 5;
   if (tok) return metroKonus(u, o.hun ? 'Karnın tok senin. Tabağı ziyan etmem.': 'Daha yeni içtin, nefes al.');
   ode(-f);
   S.hun = Math.min(100, S.hun + (o.hun || 0));
   S.thi = Math.min(100, S.thi + (o.thi || 0));
   P.hp = Math.min(100, P.hp + (o.hp || 0));
-  if (o.st) P.st = 100;
+  if (o.st) P.st = STM;
   snd(o.hun ? 'yemek': 'su');
   metroKonus(u,
     o.hun ? pick2(['Yavaş ye, kaçmıyor.', 'Tuz yok, sevgi var. İdare et.', 'Bitir onu. Arkada kuyruk var.']):

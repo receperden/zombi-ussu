@@ -37,7 +37,7 @@ async function uyu() {
   await perdeyle('Uyuyorsun…', async() => {
     await bekle(900);
     P.hp = P.max;
-    P.st = 100;
+    P.st = STM;
     P.tired = 0;
     S.hun = Math.max(20, S.hun - 8);
     S.thi = Math.max(20, S.thi - 8)

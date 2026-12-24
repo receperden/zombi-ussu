@@ -23,7 +23,7 @@ function step(dt) {
   P.cd -= dt;
   P.slow -= dt;
   if ((P.rest -= dt) <= 0)
-    P.st = Math.min(100, P.st + 1.15 * (P.mv ? 6.5: P.cr ? 7: 9) * dt * (efk('enerji') ? 2: 1));
+    P.st = Math.min(STM, P.st + STY * (P.mv ? 6.5: P.cr ? 7: 9) * dt * (efk('enerji') ? 2: 1));
   if (P.tired && P.st >= 30) P.tired = 0;
   if (P.down > 0) {
     P.down -= dt;

@@ -16,7 +16,7 @@ function scene(kind, arg) {
     g: p ? p.g: kind == 'home' ? '#75734a': '#7b6650', stats: {k: 0}};
   if (kind == 'metro' || kind == 'tren') metroKur();
   P = unit('walker', G.tren ? 17 * T: G.met ? 16.6 * T: w * T / 2, G.tren ? 21.1 * T: G.met ? 16 * T: (h - 1.6) * T,
-    'me', {type: 'player', hp: 100, max: 100, r: 14, st: 100, rest: 0, slow: 0});
+    'me', {type: 'player', hp: 100, max: 100, r: 14, st: STM, rest: 0, slow: 0});
   const wreck = (tries, max, n, ok) => {
     let k = 0;
     for (let i = 0; i < tries && k < max; i++) {

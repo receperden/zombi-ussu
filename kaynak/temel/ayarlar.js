@@ -58,6 +58,8 @@ const STO = {rack: {w: 7, h: 4, m: 3},
   ward: {w: 6, h: 4, m: 3}, msandik: {w: 8, h: 6, m: 4}, kitaplik: {w: 6, h: 4, m: 3}, mraf: {w: 8, h: 5, m: 3},
   cop: {w: 5, h: 3, m: 5}},
   D4 = [[1, 0], [0, -1], [-1, 0], [0, 1]], WLV = [1, 3, 4];
+/* oyuncunun en çok nefesi ve yenilenme çarpanı */
+const STM = 120, STY = 1.38;
 const MELEE = [{n: 'Yumruk', d: 8, g: 1}, {n: 'Balta', d: 18, g: 2}, {n: 'Çivili sopa', d: 28, g: 2},
   {n: 'Kazma', d: 16, g: 2}, {n: 'Bıçak', d: 14, g: 1, cd: .27, an: .3, st: 6, sn: 5, rg: 56, kb: 3},
   {n: 'Pala', d: 24, g: 1, cd: .4, an: .38, st: 11}, {n: 'Beyzbol sopası', d: 20, g: 1, kb: 20},
