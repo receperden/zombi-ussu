@@ -3674,3 +3674,153 @@ p{
     display:none
   }
 }
+/* telefon: üstteki her şey tek ince satırda, düğmeler yalnız simge */
+@media(max-height:480px) and (orientation:landscape){
+  #top{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    align-content:flex-start;
+    gap:4px 6px;
+    padding:6px 84px 0 max(8px,env(safe-area-inset-left))
+  }
+  #top>.row:not(#hayat):not(#yuk):not(#home):not(:has(>button:not([hidden]))){
+    display:none
+  }
+  #hayat{
+    gap:4px
+  }
+  #cub{
+    width:116px;
+    padding:2px;
+    gap:1px
+  }
+  .cb{
+    height:8px
+  }
+  #stw{
+    height:6px
+  }
+  #needs{
+    gap:5px;
+    height:21px;
+    padding:0 5px
+  }
+  .need,.need i{
+    height:18px
+  }
+  .need svg,#kan svg{
+    width:15px;
+    height:15px
+  }
+  .need b{
+    font-size:13px
+  }
+  #top #kan{
+    width:17px;
+    height:18px
+  }
+  #yuk{
+    min-height:21px;
+    padding-right:10px
+  }
+  #top #bagw{
+    height:21px;
+    padding:0 1px 0 6px;
+    gap:4px;
+    font-size:13px
+  }
+  #bagw svg{
+    width:14px;
+    height:14px
+  }
+  #yuk .res{
+    gap:7px;
+    margin-left:6px;
+    padding-left:7px;
+    font-size:13px
+  }
+  #yuk .res span{
+    gap:2px
+  }
+  #yuk .res svg{
+    width:14px;
+    height:14px
+  }
+  #home{
+    gap:5px
+  }
+  #top #home button,#top :is(#bPlan,#bDen,#bFen,#bSet2){
+    position:relative;
+    width:32px;
+    height:30px;
+    min-height:0;
+    padding:0;
+    justify-content:center
+  }
+  #top #home button svg,#top :is(#bPlan,#bDen,#bFen,#bSet2) svg{
+    width:18px;
+    height:18px
+  }
+  /* yazı ekranda yok, ekran okuyucu okur */
+  #top #home button span,#top :is(#bPlan,#bDen,#bFen,#bSet2) span{
+    position:absolute;
+    width:1px;
+    height:1px;
+    overflow:hidden;
+    clip-path:inset(50%)
+  }
+  /* parmak için görünenden geniş dokunma alanı */
+  #top #home button::after,#top :is(#bPlan,#bDen,#bFen,#bSet2)::after{
+    content:'';
+    position:absolute;
+    inset:-6px -2px
+  }
+  #top>#msg,#top>#alarm{
+    flex:0 1 auto;
+    order:9
+  }
+  #top>#msg{
+    font-size:14px;
+    max-width:62vw
+  }
+  /* alttaki yuvalar: çubukla düğmelerin arasına sığar */
+  #belt#belt{
+    left:calc(50vw - 14px);
+    bottom:10px;
+    gap:3px;
+    max-width:calc(100vw - 330px)
+  }
+  #belt#belt button{
+    flex:0 1 40px;
+    width:40px;
+    height:40px;
+    border-width:1.5px
+  }
+  #belt#belt svg{
+    width:32px;
+    height:32px
+  }
+  #belt#belt small{
+    left:3px;
+    font-size:11px
+  }
+  #belt#belt b{
+    right:2px;
+    font-size:12px
+  }
+  #belt#belt em{
+    font-size:11px;
+    padding:0 1px
+  }
+  #mpara#mpara{
+    top:6px;
+    right:max(8px,env(safe-area-inset-right));
+    gap:6px;
+    padding:1px 7px;
+    font-size:12px
+  }
+  #mpara#mpara b{
+    font-size:14px
+  }
+}
