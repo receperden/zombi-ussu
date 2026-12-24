@@ -282,4 +282,4 @@ const EKN = {havuc: [-.3, 0, .3].flatMap(z => [-.32, 0, .32].map(x => [x, z])),
 const POL = hx('#3f7fc4'), POR = hx('#c22a2a');
 const SME = hx('#3f9d96'), SFO = hx('#c7402c');
 /* son işlem */
-const AVALT = {...YERALTI, si: .62, hi: .34, env: .12, lamp: .3, fog: hx('#0f1010'), f: [5, 34], ex: 1.32};
+const AVALT = {...YERALTI, si: .5, hi: .275, env: .097, lamp: .3, fog: hx('#0f1010'), f: [5, 34], ex: 1.32};
