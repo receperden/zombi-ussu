@@ -48,5 +48,6 @@ Göndermeden önce oyunu açıp evi, metroyu, şehri ve alışveriş merkezini b
 ## Kullanılan kaynaklar
 
 - Karakterler ve hareketler: Microsoft Rocketbox (MIT), `assets/lisans-rocketbox.txt`
+- Araba ve eşya modelleri: Sketchfab, yapımcıları `assets/lisans-modeller.txt` dosyasında (CC BY 4.0)
 - Sesler: `assets/lisans-sesler.txt`
 - 3B çizim: three.js r128 (MIT)
