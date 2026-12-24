@@ -286,6 +286,7 @@ function draw() {
     put('kiz' + (k > .6 ? 0: k > .32 ? 1: 2), q.x, .031 + zemAt(q.x, q.y), q.y, q.a, q.r * .14, 1, .3)
   }
   dumCiz(dt);
+  kanEkran(dt);
   if (G.kan) {
     while (G.kan.length && time - G.kan[0].t > 200) G.kan.shift();
     for (const q of G.kan) if (Math.abs(q.x - P.x) < 900 && Math.abs(q.y - P.y) < 900) {
