@@ -438,22 +438,23 @@ function unit3(u, dead = 0) {
       u.mzf = frameN
     }
   }
-  const gE = me ? S.eq: u.eq;
+  const gE = me ? giyE(): u.eq;
   if (u.kiy && u.kiy.sp) onBone(u.kiy.sp, HEAD, ch);
   if (r.k == 'player') dress(r, gE);
   if (gE) {
     if (gE.h) onBone('helmet', HEAD, ch);
     if (gE.w) onBone('beltg', 1, ch)
   }
-  if (me ? S.eq.p: u.carry || u.type == 'ally' || u.type == 'solo') {
+  if (me ? gE.p: u.carry || u.type == 'ally' || u.type == 'solo') {
     q2.copy(GQ[SP2]).multiply(q3.copy(ch.rest[SP2].q).invert());
     a1.set(0, 1.27, -.1).sub(ch.rest[SP2].p).applyQuaternion(q2).add(GP[SP2]);
-    const f = (me ? [.74, .88, 1.02][packLv()]: u.eq ? [.74, .88, 1.02][u.pk]: .86) +
+    const f = (me ? PBOY[PACK.indexOf(gE.p)]: u.eq ? PBOY[u.pk]: .86) +
       (me ? load() / capKg(): u.eq ? Math.min(1, (u.kg || 0) / ygKap(u)): u.carry ? 1: .3) * .22;
     mW.compose(a1, q2, a2.set(f, f, f));
-    putM('bpack', mD.multiplyMatrices(mU, mW))
+    putM((me ? gE.p: u.eq && PACK[u.pk]) == 'packd' ? 'packd': 'bpack', mD.multiplyMatrices(mU, mW))
   }
 }
+const PBOY = [.74, .88, 1.02, .95];
 const wT0 = Vn(), LS = arr(nB, Qn), hipS = Vn(), SWT = PZ([0, 0, 0], [0, 0, 0], 1), mQ = Qn(), mP = Vn(),
   poleRA = new V3(-1, -.75, -.1),
   HZ = [basisQ(new V3(0, -.12, 1).normalize(), new V3(-1, .25, 0), Qn()),

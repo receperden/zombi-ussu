@@ -198,6 +198,7 @@ function usable() {
   }
   if (G.kpl) b = avKapYakin(b ? m: 86) || b;
   if (G.gol) b = blYakin(b ? m: 62) || b;
+  if (G.dny) b = dnyYakin(75) || b;
   return b
 }
 function use() {
@@ -207,6 +208,7 @@ function use() {
   const e = usable();
   if (!e) return;
   if (e.t == 'golet') return blKul(e);
+  if (e.t == 'dene') return dnyKul(e);
   if (e != P.kp) look(P, um(e));
   if (e.tz) return tzKul(e);
   if (e.sil) return silAl(e);
@@ -233,6 +235,7 @@ function use() {
   if (e.t == 'malz') return openBench(1);
   if (e.t == 'lamba' && !e.nat) return lamAc(e);
   if (e.t == 'ocak' && !e.nat) return ocKul(e);
+  if (e.t == 'tabak' && !e.nat) return tbKul(e);
   if (e.t == 'kumes') return yumAl(e.of || e);
   if (e.t == 'varil' && sebDol(e) < YUD)
     return say(rfV(e.x, e.y) ? 'Varil çatının altında, yağmur almıyor.': 'Varil boş. Yağmur yağınca dolar.');

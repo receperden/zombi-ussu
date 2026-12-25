@@ -436,18 +436,12 @@ function buildBench() {
   fill.position.set(1.5, 1.2, 1);
   bs.add(fill);
   /* masadaki eşya */
-  const still = (ch, b, y0, y1, d, t) => {
-    const h = shell(ch, b, y0, y1, d, t), m = h.m;
-    m.skinning = false;
-    h.g.deleteAttribute('skinIndex');
-    h.g.deleteAttribute('skinWeight');
-    h.g = h.g.toNonIndexed();
-    return h
-  }, PI = Math.PI, cache = {}, heap = {};
+  const PI = Math.PI, cache = {}, heap = {};
   const lib0 = (p, k) => {
     for (const q of LIB[k]) A(p, q.g, q.m)
   };
-  const POSE = {olta: [-PI / 2, PI / 2, 0, .8], shotgun: [-PI / 2, PI / 2, 0, .7], sniper: [-PI / 2, PI / 2, 0, .74],
+  const POSE = {ceket: [-PI / 2, 0, 0, .46], deldiven: [-PI / 2, 0, 0, .26], cizme: [0, .5, 0, .26],
+    packd: [-PI / 2, PI, 0, .5, .38], olta: [-PI / 2, PI / 2, 0, .8], shotgun: [-PI / 2, PI / 2, 0, .7], sniper: [-PI / 2, PI / 2, 0, .74],
     rifle: [-PI / 2, PI / 2, 0, .68], knife: [-PI / 2, PI / 2, 0, .34], machete: [-PI / 2, PI / 2, 0, .56],
     bbat: [-PI / 2, PI / 2, 0, .62], crowbar: [-PI / 2, PI / 2, 0, .58], sledge: [-PI / 2, PI / 2, 0, .56],
     pan: [0, PI / 2, 0, .5], axe: [-PI / 2, PI / 2, 0, .56], pickaxe: [-PI / 2, PI / 2, 0, .5, .36],
@@ -675,8 +669,8 @@ function buildBench() {
         A(g, rbox(.014, .0025, .004, .002, .0008), steel, .09, 0, n % 2 ? .004: -.004, n % 2 ? -.9: .9)
       }
     } else if (k == 'vest' || k == 'pants') {
-      const q = k == 'vest' ? still(CH.player, [1, 2, 3, 6, 10], .98, 1.56, .016, vestT()):
-        still(CH.player, [0, 14, 15, 18, 19], .1, .92, .007, pantsT());
+      const q = k == 'vest' ? giyModel('vest'):
+        giyModel('pants');
       A(i, q.g, q.m);
       i.scale.z = k == 'vest' ? .6: .55
     }

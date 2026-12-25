@@ -6,7 +6,9 @@ const SERGI = [["SON EKLENENLER",
     ["sg_idemir", "Demir"], ["sg_ialtin", "Altın"], ["sg_sera", "Mor yaprak serası"], ["sg_tarla", "Mor yaprak tarlası"],
     ["sg_mor", "Mor yaprak bitkisi"], ["sg_imor", "Mor yaprak"], ["sg_tmor", "Mor yaprak tohumu"],
     ["golet", "Balık göleti (dene)"], ["sg_olta", "Olta"], ["sg_balik", "Çiğ balık"],
-    ["sg_pbalik", "Pişmiş balık"]],
+    ["sg_pbalik", "Pişmiş balık"], ["sg_hderi", "Ham deri"], ["sg_tabak", "Tabaklama tezgâhı"],
+    ["sg_ceket", "Deri ceket (dene)"], ["sg_deldiven", "Deri eldiven (dene)"], ["sg_cizme", "Deri çizme (dene)"],
+    ["sg_packd", "Deri çanta (dene)"]],
   400],
   ["YERİNE GELENLER",
   [["tupKafes", "Tüp dolabı"], ["lastikY", "Lastik yığını"], ["kirikT", "Kırık tahtalar"],
@@ -187,6 +189,13 @@ function sergiParca() {
   kur('sg_olta', [['i_olta', 0, .05, 0]]);
   kur('sg_balik', [['balikE', 0, .12, 0, PI / 2, 2]]);
   kur('sg_pbalik', [['i_pbalik', 0, .02, 0, 0, .7]]);
+  deriModel();
+  kur('sg_hderi', [['i_hderi', 0, .5]]);
+  kur('sg_tabak', [['tabak'], ['tabakH1']]);
+  kur('sg_ceket', [['dAski'], ['ceket']]);
+  kur('sg_deldiven', [['dKutu'], ['deldiven', 0, .51, 0, 0, 1.5]]);
+  kur('sg_cizme', [['dKutu'], ['cizme', 0, .5]]);
+  kur('sg_packd', [['dKutu'], ['i_packd', 0, .72]]);
   kur('sg_tmor', [['i_tmor', 0, 0, 0, .28, .7]])
 }
 /* yerleşim: boyuna göre yan yana, 56 kare genişlikte sıralar */
@@ -241,6 +250,7 @@ function sergiKur() {
       for (let b = Math.floor(q.y - q.d / 2 + .2); b < q.y + q.d / 2 - .2; b++) blk(a, b, 1)
   }
   G.gol = null;
+  G.dny = it.filter(q => IT[q.k.slice(3)] && IT[q.k.slice(3)].eq && q.k != 'sg_olta').map(q => ({t: 'dene', k: q.k.slice(3), x: q.x * T, y: q.y * T}));
   for (const q of it) if (q.k == 'golet') {
     q.yy = .04;
     golKoy((q.x - q.cx) * T, (q.y - q.cz) * T, GOLR[0] * T, GOLR[1] * T, q.yy)

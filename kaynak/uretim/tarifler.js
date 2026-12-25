@@ -30,6 +30,10 @@ const REC = [{k: 'axe', t: 0, c: {wood: 8, stone: 5}, s: 'Ağaç devirmek için 
   {k: 'pack1', t: 2, c: {cloth: 12, iplik: 4}, s: 'Uzun yağma gezileri için.'},
   {k: 'pack2', t: 2, c: {cloth: 20, metal: 8, halat: 1}, s: 'Metal iskeletli, evi sırtında taşırsın.'},
   {k: 'belt', t: 2, c: {deri: 2, cloth: 4}, s: 'Küçük parçalar hep elinin altında.'},
+  ...(DERI ? [{k: 'deldiven', t: 2, c: {deri: 2, iplik: 3}, s: 'Kalın deri, ellerin artık yara içinde kalmaz.'},
+    {k: 'cizme', t: 2, c: {deri: 3, iplik: 4}, s: 'Bileği saran sağlam bir çift çizme.'},
+    {k: 'ceket', t: 2, c: {deri: 6, iplik: 8}, s: 'Isırığı tutar, seni yavaşlatmaz.'},
+    {k: 'packd', t: 2, c: {deri: 8, iplik: 8, ip: 1}, s: 'Kalın deriden, tokalı ve ferah.'}]: []),
   {k: 'band', t: 3, c: {cloth: 3}, s: 'Temiz bezden sarılmış sargı.'},
   {k: 'ilkyardim', t: 3, c: {band: 3, agri: 1, bant: 1}, s: 'Canını tek seferde doldurur.'},
   {k: 'pick', t: 3, c: {tel: 2}, s: 'İnce telden bükülmüş, sessiz iş görür.'},
@@ -71,7 +75,7 @@ const REC = [{k: 'axe', t: 0, c: {wood: 8, stone: 5}, s: 'Ağaç devirmek için 
 }
 const BTB = () => bench && bench.mz ? [4]: [0, 1, 7, 2, 3, 5, 6],
   RTAB = ['Yakın dövüş', 'Ateşli', 'Giyim', 'Sağlık', 'Malzeme', 'Eklenti', 'Silahlarım', 'Tuzak'],
-  RANK = ['pan', 'knife', 'axe', 'bbat', 'crowbar', 'machete', 'bat', 'sledge', 'pack0', 'pack1', 'pack2'];
+  RANK = ['pan', 'knife', 'axe', 'bbat', 'crowbar', 'machete', 'bat', 'sledge', 'pack0', 'pack1', 'packd', 'pack2'];
 const STAT = {olta: () => [['Balık', 'tutar']], axe: () => [['+' + MELEE[1].d, 'Hasar'], ['Ağaç', 'keser']],
   pickaxe: () => [['+' + MELEE[3].d, 'Hasar'], ['Taş', 'kırar']], bat: () => [['+' + MELEE[2].d, 'Hasar']],
   pistol: () =>
@@ -122,8 +126,8 @@ STAT.tufek = () => [['+12', 'Mermi']];
   e('tutamak', ['−%32', 'Yatay tepme'], ['−%18', 'Dikey tepme']);
   e('lazer', ['+12', 'Kullanım'], ['+5', 'İsabet'])
 }
-for (const k of['helmet', 'vest', 'pants']) STAT[k] = () => [['%' + Math.round(IT[k].ar * 100), 'Daha az hasar']];
-PACK.forEach((k, i) => STAT[k] = () => [[[28, 35, 49][i], 'Kare'], [CAP[i] + ' kg', 'Taşıma']]);
+for (const k of['helmet', 'vest', 'pants', 'ceket', 'deldiven', 'cizme']) STAT[k] = () => [['%' + Math.round(IT[k].ar * 100), 'Daha az hasar']];
+PACK.forEach((k, i) => STAT[k] = () => [[[28, 35, 49, 42][i], 'Kare'], [CAP[i] + ' kg', 'Taşıma']]);
 const inSlot = k => Object.values(S.eq).filter(q => q == k).length;
 /* üretilen eşya boş yuvaya ya da daha iyisiyse yerine takılır, değilse çantaya, sığmazsa sandığa gider */
 function make(r) {

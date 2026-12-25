@@ -1,4 +1,6 @@
 /* KONU: Can, hasar, maliyet ve denge sayıları: duvarlar, birimler, gidilebilen yerler */
+/* deri işleri: 0 = yalnız sergide, 1 = oyunda (mekanik/deri.js) */
+const DERI = 0;
 const TURRETS = false;
 // taretler şimdilik kapalı; true yapınca geri gelir
 const DEF = { // inşa edilebilir yapılar
@@ -7,6 +9,7 @@ posta: {n: 'Posta kutusu',
   cati: {n: 'Çatı', hp: [1], cost: [{wood: 1}]}, citkapi: {n: 'Çit kapısı', hp: [60], cost: [{wood: 5, metal: 1}]},
   dtelli: {n: 'Dikenli tel', hp: [60], cost: [{wood: 2, metal: 3}]},
   varil: {n: 'Yağmur varili', hp: [90], cost: [{wood: 8, metal: 2, yaprak: 4}]},
+  tabak: {n: 'Tabaklama tezgâhı', hp: [100], cost: [{wood: 24, ip: 2}]},
   ocak: {n: 'Ocak', hp: [160], cost: [{stone: 12, metal: 4}]},
   kumes: {n: 'Tavuk kümesi', hp: [90], cost: [{wood: 16, metal: 2}], w2: 1},
   sera: {n: 'Sera', hp: [1], cost: [{wood: 2, metal: 3, yaprak: 6}]}, hali: {n: 'Halı', hp: [1], cost: [{cloth: 3}]},
@@ -65,7 +68,7 @@ const MELEE = [{n: 'Yumruk', d: 8, g: 1}, {n: 'Balta', d: 18, g: 2}, {n: 'Çivil
   {n: 'Pala', d: 24, g: 1, cd: .4, an: .38, st: 11}, {n: 'Beyzbol sopası', d: 20, g: 1, kb: 20},
   {n: 'Levye', d: 19, g: 3}, {n: 'Balyoz', d: 46, g: 3, cd: .95, an: .78, st: 24, kb: 26, wl: 3, rg: 74, ses: 'demv'},
   {n: 'Tava', d: 13, g: 1, cd: .42, kb: 24, ses: 'demv', hk: 230}],
-  CAP = [20, 32, 48], STEAL = [.25, .18, .1];
+  CAP = [20, 32, 48, 40], STEAL = [.25, .18, .1];
 const UNIT = {walker: {hp: 45, sp: 55, d: 9, r: 14, wd: .26}, runner: {hp: 28, sp: 150, d: 7, r: 12, wd: .16},
   tank: {hp: 130, sp: 32, d: 24, r: 18, wd: .52}, dog: {hp: 26, sp: 158, d: 6, r: 11},
   pig: {hp: 70, sp: 120, d: 15, r: 15}, raider: {hp: 45, sp: 85, d: 9, r: 14, rng: 230},

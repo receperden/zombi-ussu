@@ -175,7 +175,7 @@ function ygVur(u, d, by) {
 
 /* ---- hareket ---- */
 const ygYuk = u => Math.min(1, (u.kg = u.kgt > time ? u.kg: (u.kgt = time + 1, kgOf(u.bag))) / ygKap(u)),
-  ygKap = u => [20, 32, 48][u.pk] + (u.eq.w ? 6: 0);
+  ygKap = u => CAP[u.pk] + (u.eq.w ? 6: 0);
 function ygHiz(u, run, dt) {
   if (run && !u.cr && !u.yor && !(u.rlo && u.en && u.en.v)) {
     u.rn = 1;
@@ -648,9 +648,9 @@ function ygAl(u, b, o) {
     bit();
     return 1
   }
-  if (i.eq == 'p' && PACK.indexOf(k) > u.pk) {
+  if (i.eq == 'p' && CAP[PACK.indexOf(k)] > CAP[u.pk]) {
     u.pk = PACK.indexOf(k);
-    u.bag.h = [4, 5, 7][u.pk];
+    u.bag.h = [4, 5, 7, 6][u.pk];
     bit();
     return 1
   }

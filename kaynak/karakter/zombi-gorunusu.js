@@ -343,16 +343,32 @@ const pantsT = () => cv2(256, 256, g => {
   speck(g, 256, 256, 2200)
 });
 const SHELL = {};
+/* giyilen kabuklar: [kemikler, alt, üst, kalınlık, boya]. Yuvası IT[k].eq; deri olanların boyası model/deri-esyalari.js içinde */
+const GIY = {vest: [[1, 2, 3, 6, 10], .98, 1.56, .016, vestT], pants: [[0, 14, 15, 18, 19], .1, .92, .007, pantsT],
+  ceket: [[0, 1, 2, 3, 6, 7, 8, 10, 11, 12], .86, 1.6, .017, () => ceketT()], deldiven: [[9, 13], .92, 1.07, .005, () => deldivenT()],
+  cizme: [[15, 16, 17, 19, 20, 21], 0, .5, .013, () => cizmeT()]}, GIYK = Object.keys(GIY);
+/* giyilmemiş hâli: iskeletsiz, duruş ölçülerinde */
+function giyModel(k) {
+  const [b, y0, y1, d, t] = GIY[k], h = shell(CH.player, b, y0, y1, d, t());
+  h.m.skinning = false;
+  h.g.deleteAttribute('skinIndex');
+  h.g.deleteAttribute('skinWeight');
+  h.g = h.g.toNonIndexed();
+  /* sıkıştırılmış yönler (Int8) taşınıp çevrilince bozulur: ondalığa çevir */
+  const n = h.g.attributes.normal, q = new Float32Array(n.count * 3), v = new V3();
+  for (let i = 0; i < n.count; i++) v.set(n.getX(i), n.getY(i), n.getZ(i)).normalize().toArray(q, i * 3);
+  h.g.setAttribute('normal', new THREE.BufferAttribute(q, 3));
+  return h
+}
 function dress(r, E) {
   if (!r.gear) {
-    if (!E || !E.c && !E.l) return;
+    if (!E || !E.c && !E.l && !E.e && !E.f) return;
     r.gear = {}
   }
-  for (const [s, bn, y0, y1, d, t]of[['c', [1, 2, 3, 6, 10], .98, 1.56, .016, vestT],
-    ['l', [0, 14, 15, 18, 19], .1, .92, .007, pantsT]]) {
-    const on = !!E && !!E[s];
+  for (const s of GIYK) {
+    const on = !!E && E[IT[s].eq] == s;
     if (on && !r.gear[s]) {
-      const h = SHELL[s] || (SHELL[s] = shell(r.ch, bn, y0, y1, d, t())), m = new THREE.SkinnedMesh(h.g, h.m);
+      const [bn, y0, y1, d, t] = GIY[s], h = SHELL[s] || (SHELL[s] = shell(r.ch, bn, y0, y1, d, t())), m = new THREE.SkinnedMesh(h.g, h.m);
       m.bindMode = 'detached';
       m.bind(r.sk, new THREE.Matrix4());
       m.frustumCulled = false;

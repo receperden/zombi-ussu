@@ -110,7 +110,7 @@ IT.altin = {n: 'Altın', w: 1, h: 1, s: 10, kg: .3, v: 300, d: 'Çok nadir çık
 IT.olta = {n: 'Olta', w: 1, h: 3, s: 1, kg: .8, d: 'Su kenarında balık tutarsın'};
 IT.balik = {n: 'Çiğ balık', w: 1, h: 1, s: 5, kg: .4, d: 'Çiğ yenmez, ocakta pişirilir'};
 let ZMN = () => Date.now();
-const EVK = {arma: 1, malz: 1, posta: 1, sebil: 1, radyo: 1, tarla: 1, varil: 1, ocak: 1, kumes: 1, lamba: 1};
+const EVK = {arma: 1, malz: 1, posta: 1, sebil: 1, radyo: 1, tarla: 1, varil: 1, ocak: 1, tabak: 1, kumes: 1, lamba: 1};
 {
   const y = (k, n, h, o = {}, kg = .3) =>
     IT[k] = {n, w: 1, h: 1, s: 5, kg, d: `Açlığı ${h}${o.thi?', susuzluğu '+o.thi:''} giderir`, use: {hun: h, ...o}};

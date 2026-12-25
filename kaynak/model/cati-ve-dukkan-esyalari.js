@@ -185,6 +185,7 @@ function yaprakModel() {
   return L
 }
 function evIkon() {
+  deriModel();
   LIB.i_yaprak = LIB.i_yaprak || yaprakModel();
   const n = 208, rt = new THREE.WebGLRenderTarget(n, n), s = new THREE.Scene(),
     q = new THREE.OrthographicCamera(-1, 1, 1, -1, .1, 20), buf = new Uint8Array(n * n * 4);
@@ -198,7 +199,7 @@ function evIkon() {
     z0 = U.uP.value.z;
   U.uP.value.z = -99;
   for (const k of[...SEBK, ...SEBK.map(k => 't' + k), 'yumurta', 'pet', 'kpat', 'kmis', 'omlet', 'corba', 'plan',
-    'akagit', 'yaprak', 'kapan', 'tbomba', 'bronz', 'demir', 'altin', 'olta', 'balik', 'pbalik']) {
+    'akagit', 'yaprak', 'kapan', 'tbomba', 'bronz', 'demir', 'altin', 'olta', 'balik', 'pbalik', 'hderi', 'ceket', 'deldiven', 'cizme', 'packd']) {
     const g = new THREE.Group();
     for (const p of LIB['i_' + k]) g.add(new THREE.Mesh(p.g, p.m));
     g.rotation.y = k[0] == 't' && SEB[k.slice(1)] ? .28: .3;

@@ -7,14 +7,14 @@ Object.assign(IT,
     pack1: {n: 'Sırt çantası', w: 2, h: 3, s: 1, kg: .9, d: '5 sıra yer, 32 kg taşır', eq: 'p'},
     pack2: {n: 'Büyük çanta', w: 3, h: 3, s: 1, kg: 1.5, d: '7 sıra yer, 48 kg taşır', eq: 'p'},
     belt: {n: 'Bel çantası', w: 2, h: 1, s: 1, kg: .3, d: '1 sıra yer ve 6 kg ekler', eq: 'w'}});
-/* yuvalar: silahlar m,a,b; kıyafetler h kask, c göğüslük, l pantolon, p sırt çantası, w bel çantası */
+/* yuvalar: silahlar m,a,b; kıyafetler h kask, c göğüslük, l pantolon, p sırt çantası, w bel çantası, e eldiven, f çizme (mekanik/deri.js) */
 const SLOT = {m: ['Yakın silah', 1],
   a: ['Silah', 2], b: ['Silah', 3], h: ['Kask', 0, 'helmet'], c: ['Göğüslük', 0, 'vest'], l: ['Pantolon', 0, 'pants'],
   p: ['Sırt çantası', 0, 'pack1'], w: ['Bel çantası', 0, 'belt']},
-  PACK = ['pack0', 'pack1', 'pack2'];
-const packLv = () => PACK.indexOf(S.eq.p), bagH = () => [2, 4, 5, 7][packLv() + 1] + (S.eq.w ? 1: 0),
-  capKg = () => [8, 20, 32, 48][packLv() + 1] + (S.eq.w ? 6: 0),
-  armor = () => ['h', 'c', 'l'].reduce((n, s) => n + (S.eq[s] ? IT[S.eq[s]].ar: 0), 0);
+  PACK = ['pack0', 'pack1', 'pack2', 'packd'];
+const packLv = () => PACK.indexOf(S.eq.p), bagH = () => [2, 4, 5, 7, 6][packLv() + 1] + (S.eq.w ? 1: 0),
+  capKg = () => [8, 20, 32, 48, 40][packLv() + 1] + (S.eq.w ? 6: 0),
+  armor = () => ['h', 'c', 'l', 'e', 'f'].reduce((n, s) => n + (S.eq[s] ? IT[S.eq[s]].ar: 0), 0);
 /* giy ya da çıkar; çanta küçülünce içindekiler sığmıyorsa vazgeçer */
 function setGear(s, k, w) {
   const old = S.eq[s];

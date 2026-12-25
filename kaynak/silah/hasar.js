@@ -51,7 +51,7 @@ function hurt(u, d, o) {
   if (u == P) {
     d *= (1 - armor()) * (efk('agri') ? .7: 1);
     if (o && o.by) P.vur = o.by.nick
-  } else if (u.eq) d *= 1 - ['h', 'c', 'l'].reduce((n, s) => n + (u.eq[s] ? IT[u.eq[s]].ar: 0), 0);
+  } else if (u.eq) d *= 1 - ['h', 'c', 'l', 'e', 'f'].reduce((n, s) => n + (u.eq[s] ? IT[u.eq[s]].ar: 0), 0);
   u.hp -= u == P ? d: o && o.ol ? u.hp: d / (CANX[u.type] || 1);
   u.hit = .12;
   if (u != P && u.vl && u.hp <= 0) {

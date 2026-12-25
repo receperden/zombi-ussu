@@ -887,7 +887,7 @@ function doll() {
   }
   const ps = [P.rig.m], it = GK[useGun] || MEL[S.melee];
   ps.push(...P.rig.m.children);
-  for (const k of[it, 'bpack', 'helmet', 'beltg']) if (M[k]) ps.push(...M[k].parts);
+  for (const k of[it, 'bpack', 'packd', 'helmet', 'beltg']) if (M[k]) ps.push(...M[k].parts);
   for (const o of ps) o.layers.enable(2);
   const a = P.ra + .42, X = P.x / T, Y = P.y / T,
     s0 = [sun.intensity, hemi.intensity, sun.color.clone(), hemi.color.clone(), sun.position.clone()],
