@@ -50,15 +50,11 @@ function hurt(u, d, o) {
   const d0 = d;
   let mv = 0;
   if (u == P) {
-    d *= efk('agri') ? .7: 1;
+    d *= (1 - armor()) * (efk('agri') ? .7: 1);
     mv = zirYe(d);
     if (o && o.by) P.vur = o.by.nick
-  } else if (u.eq) mv = zirBot(u, d);
-  u.hp -= u == P ? d - mv: o && o.ol ? u.hp: (d - mv) / (CANX[u.type] || 1);
-  if (u == P && mv > .5) {
-    G.fx.push({k: 't', x: u.x + rnd(-10, 10), y: u.y - 30, t: '' + Math.max(1, Math.round(mv)), col: '#7cc0ff', l: .6, big: 16});
-    if (zirCan() < .01) {float(P.x, P.y - 58, 'Zırhın bitti', '#7cc0ff'); snd('kusan2', null, 1, .7)}
-  }
+  } else if (u.eq) d *= 1 - ['h', 'c', 'l', 'e', 'f'].reduce((n, s) => n + (u.eq[s] ? IT[u.eq[s]].ar: 0), 0);
+  u.hp -= u == P ? d - mv: o && o.ol ? u.hp: d / (CANX[u.type] || 1);
   u.hit = .12;
   if (u != P && u.vl && u.hp <= 0) {
     /* çitin üstünde ölürse yakın yana düşer */
@@ -67,9 +63,10 @@ function hurt(u, d, o) {
     u.y = b ? V.y1: V.y0;
     u.vl = null
   }
-  if (d >= 5 && (u == P ? d - mv >= 1: !o || !o.by || o.by == P))
-    G.fx.push({k: 't', x: u.x + rnd(-10, 10), y: u.y - 10, t: (kf ? 'Kafadan ': '') + Math.round(u == P ? d - mv: d),
-      col: u == P ? '#ff8a70': mv >= d ? '#7cc0ff': kf ? '#ffd24a': '#fff', l: kf ? .95: .6, big: kf ? 23: 16});
+  if (mv >= 1) G.fx.push({k: 't', x: u.x + rnd(-10, 10), y: u.y - 30, t: '' + Math.round(mv), col: '#7cc0ff', l: .6, big: 16});
+  if (d - mv >= 5 && (u == P || !o || !o.by || o.by == P))
+    G.fx.push({k: 't', x: u.x + rnd(-10, 10), y: u.y - 10, t: (kf ? 'Kafadan ': '') + Math.round(d - mv),
+      col: u == P ? '#ff8a70': kf ? '#ffd24a': '#fff', l: kf ? .95: .6, big: kf ? 23: 16});
   etki(u, d, o, kf);
   dovusEt(u, d, o, kf);
   if (d >= 5) snd(o && o.t == 'm' ? 'et': 'vur', u, d >= 20 ? 1.2: .9);

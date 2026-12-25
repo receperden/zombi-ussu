@@ -24,13 +24,13 @@ const REC = [{k: 'axe', t: 0, c: {wood: 8, stone: 5}, s: 'Ağaç devirmek için 
   {k: 'kapan', t: 7, c: MTC({metal: 14, tel: 2, vida: 4}), s: 'Yay gerilir, dişler açılır. Basan kaçamaz.'},
   {k: 'tbomba', t: 7, c: MTC({barut: 3, tel: 2, hurda: 4}), s: 'İnce tel, sıkı pim. Geçen pişman olur.'},
   {k: 'helmet', t: 2, c: {metal: 12, cloth: 4}, s: 'Eski bir asker kaskı, içi yeniden kaplandı.'},
-  {k: 'vest', t: 2, c: {metal: 20, cloth: 8, iplik: 6}, s: 'Cepli kumaşın içine dikilmiş çelik plakalar.'},
-  {k: 'pants', t: 2, c: {cloth: 10, deri: 2, iplik: 4}, s: 'Dizleri deriyle ve sert plakayla güçlendirildi.'},
+  {k: 'vest', t: 2, c: {metal: 20, cloth: 8, iplik: 6}, s: 'Cepli kumaşın içine dikilmiş çelik kzirhlar.'},
+  {k: 'pants', t: 2, c: {cloth: 10, deri: 2, iplik: 4}, s: 'Dizleri deriyle ve sert kzirhyla güçlendirildi.'},
   {k: 'pack0', t: 2, c: {cloth: 6}, s: 'Hafif bir bez çanta.'},
   {k: 'pack1', t: 2, c: {cloth: 12, iplik: 4}, s: 'Uzun yağma gezileri için.'},
   {k: 'pack2', t: 2, c: {cloth: 20, metal: 8, halat: 1}, s: 'Metal iskeletli, evi sırtında taşırsın.'},
   {k: 'belt', t: 2, c: {deri: 2, cloth: 4}, s: 'Küçük parçalar hep elinin altında.'},
-  {k: 'plaka', t: 2, c: {metal: 6, cloth: 2}, s: 'Zırhın kırıldıkça arasına sürersin.'},
+  {k: 'kzirh', t: 2, c: {metal: 6, cloth: 2}, s: 'Göğsüne bağlarsın, kurşunu senin yerine o yer.'},
   ...(DERI ? [{k: 'deldiven', t: 2, c: {deri: 2, iplik: 3}, s: 'Kalın deri, ellerin artık yara içinde kalmaz.'},
     {k: 'cizme', t: 2, c: {deri: 3, iplik: 4}, s: 'Bileği saran sağlam bir çift çizme.'},
     {k: 'ceket', t: 2, c: {deri: 6, iplik: 8}, s: 'Isırığı tutar, seni yavaşlatmaz.'},
@@ -77,7 +77,7 @@ const REC = [{k: 'axe', t: 0, c: {wood: 8, stone: 5}, s: 'Ağaç devirmek için 
 const BTB = () => bench && bench.mz ? [4]: [0, 1, 7, 2, 3, 5, 6],
   RTAB = ['Yakın dövüş', 'Ateşli', 'Giyim', 'Sağlık', 'Malzeme', 'Eklenti', 'Silahlarım', 'Tuzak'],
   RANK = ['pan', 'knife', 'axe', 'bbat', 'crowbar', 'machete', 'bat', 'sledge', 'pack0', 'pack1', 'packd', 'pack2'];
-const STAT = {plaka: () => [['+30', 'Mavi zırh doldurur']], olta: () => [['Balık', 'tutar']], axe: () => [['+' + MELEE[1].d, 'Hasar'], ['Ağaç', 'keser']],
+const STAT = {kzirh: () => [['+25', 'Mavi zırh']], olta: () => [['Balık', 'tutar']], axe: () => [['+' + MELEE[1].d, 'Hasar'], ['Ağaç', 'keser']],
   pickaxe: () => [['+' + MELEE[3].d, 'Hasar'], ['Taş', 'kırar']], bat: () => [['+' + MELEE[2].d, 'Hasar']],
   pistol: () =>
     [['+' + GUNS[1].d, 'Hasar'], [(1 / GUNS[1].cd).toFixed(1).replace('.', ','), 'Atış, saniyede'],
@@ -127,7 +127,7 @@ STAT.tufek = () => [['+12', 'Mermi']];
   e('tutamak', ['−%32', 'Yatay tepme'], ['−%18', 'Dikey tepme']);
   e('lazer', ['+12', 'Kullanım'], ['+5', 'İsabet'])
 }
-for (const k of['helmet', 'vest', 'pants', 'ceket', 'deldiven', 'cizme']) STAT[k] = () => [['+' + IT[k].zr, 'Mavi zırh']];
+for (const k of['helmet', 'vest', 'pants', 'ceket', 'deldiven', 'cizme']) STAT[k] = () => [['%' + Math.round(IT[k].ar * 100), 'Daha az hasar']];
 PACK.forEach((k, i) => STAT[k] = () => [[[28, 35, 49, 42][i], 'Kare'], [CAP[i] + ' kg', 'Taşıma']]);
 const inSlot = k => Object.values(S.eq).filter(q => q == k).length;
 /* üretilen eşya boş yuvaya ya da daha iyisiyse yerine takılır, değilse çantaya, sığmazsa sandığa gider */

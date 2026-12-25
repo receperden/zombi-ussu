@@ -302,7 +302,7 @@ async function start(d) {
     hear, setPanel, mapPanel, say2, die, hurt, sees, shown, gaze, grade, HB, unit, HC, OCAK, regrow, raidSpot, home,
     IT, STO, DEF, boxes, hitCell, proj: proj, chopAt, REC, make, openBench, closeBench, benchTab, pickRec, craft,
     total, get bench() {return bench}, get B3() {return B3}, SLOT, mkbox, add, rem, cnt, fits, loot, openInv,
-    closeInv, drop, send, equip, useItem, pickSlot, tidy, setGear, bagH, capKg, zirCan, zirUst, bind, fresh, doll,
+    closeInv, drop, send, equip, useItem, pickSlot, tidy, setGear, bagH, capKg, armor, bind, fresh, doll,
     get inv() {return inv}, set S(v) {S = v}, mouse, pull, manual, rigs, CL, CH, HOLD, WP,
     get useGun() {return useGun}, set useGun(v) {useGun = v}, stick, keys, U, M, LIB, cam, eye, sun,
     get S() {return S}, get G() {return G}, get P() {return P}, step, scene, wave, clan, attack, use, finish, place,

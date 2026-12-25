@@ -70,7 +70,7 @@ function loot(t, lv = 1) {
     p('pistol', 1, .2);
     p('helmet', 1, .12);
     p('vest', 1, .08);
-    p('plaka', 1, .12)
+    p('kzirh', 1, .12)
   } else if (t == 'raider') {
     p('ammo', 6 + r(10));
     p('metal', 2 + r(3), .5);
@@ -78,7 +78,7 @@ function loot(t, lv = 1) {
     p('smg', 1, .02);
     p('helmet', 1, .08);
     p('pants', 1, .08);
-    p('plaka', 1, .08)
+    p('kzirh', 1, .08)
   }
     else if (cityLoot(t, p, r)) cityLoot(t, p, r)();
       else if (t == 'pig') {p('meat', 3 + r(3)); p('cloth', 1, .5)} else if (t == 'dog') p('meat', 1, .8); else {
@@ -89,7 +89,7 @@ function loot(t, lv = 1) {
   }
   if (t != 'ucuz') {ekLoot(t, p, r); planAt(t, p)}
   GNC(b);
-  for (const o of b.i) if (OZEL(o.k)) o.su = lootW(o.k);
+  for (const o of b.i) if (SIL(o.k)) o.su = lootW(o.k);
   for (const o of b.i) {
     o.q = 1;
     for (let i = 0; i < 20; i++) {

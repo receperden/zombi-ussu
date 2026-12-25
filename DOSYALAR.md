@@ -71,7 +71,7 @@ Bütün yollar `kaynak/` klasörünün içindedir.
 | `toplama-ve-kullanma.js` | Ağaç ve kaya kırma, vurma, arama, kullan düğmesi |
 | `balik.js` | Balık tutma: oltayı at, şamandıra batınca çek, dengeyi tut |
 | `deri.js` | Deri: ham deri, tabaklama tezgâhı, deri kıyafet ve çanta, sergide giyip deneme. `DERI` anahtarı `ayarlar.js` içinde |
-| `zirh.js` | Mavi zırh canı, zırh plakası ve can çubuğunun mavi parçası |
+| `zirh.js` | Kurşun geçirmez zırh ve mavi bar: her takış 25, en çok 4 bölme |
 | `maden.js` | Mineraller: bronz, demir, altın; hangi haritada kaç tane çıktığı |
 | `kanama.js` | Kanama: bandaj sarana kadar can azalır |
 | `olum.js` | Ölünce ne olur |

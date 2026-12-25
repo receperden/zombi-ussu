@@ -53,19 +53,20 @@
   yap('packd', canta);
   yap('i_packd', canta);
   for (const p of LIB.i_packd) p.g.rotateY(PI);
-  /* zırh plakası: köşeleri kesik çelik levha, üstünde mavi bant */
-  yap('plaka', q => {
-    q.k(.46, .4, .05, 0, .28, 0, '#7d868c');
-    q.k(.32, .16, .05, 0, .54, 0, '#7d868c');
+  /* kurşun geçirmez zırh: koyu lacivert ön panel, omuz askıları, mavi şerit */
+  yap('kzirh', q => {
+    q.k(.44, .4, .1, 0, .26, 0, '#26323f');
+    q.k(.34, .14, .09, 0, .52, 0, '#26323f');
     for (const s of[-1, 1]) {
-      q.k(.19, .06, .05, s * .175, .53, 0, '#7d868c', 0, 0, -s * .82);
-      for (const y of[.14, .42]) q.t(.022, s * .18, y, .028, '#4b5257')
+      q.k(.1, .2, .05, s * .13, .66, -.01, '#1b242e', 0, -.25);
+      q.k(.07, .26, .12, s * .235, .22, 0, '#1b242e');
+      q.k(.17, .13, .05, s * .1, .13, .065, '#33424f')
     }
-    q.k(.36, .3, .02, 0, .29, .026, '#949ea4');
-    q.k(.47, .09, .062, 0, .28, 0, '#2f6da8');
-    q.k(.1, .02, .066, 0, .28, 0, '#bfe0ff')
+    q.k(.36, .16, .03, 0, .34, .055, '#3d4f5f');
+    for (const y of[.29, .34, .39]) q.k(.36, .012, .012, 0, y, .072, '#1b242e');
+    q.k(.445, .045, .108, 0, .455, 0, '#3f8fd8')
   });
-  LIB.i_plaka = LIB.plaka;
+  LIB.i_kzirh = LIB.kzirh;
   /* sergi ayakları */
   yap('dAski', q => {
     q.s(.2, .24, .05, 0, .025, 0, '#4a3524', 14);

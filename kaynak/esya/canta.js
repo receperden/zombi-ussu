@@ -1,8 +1,8 @@
 /* KONU: Kıyafetler, çanta ve sandık kutuları, ağırlık, eşya ekleme ve çıkarma */
 Object.assign(IT,
-  {helmet: {n: 'Kask', w: 2, h: 2, s: 1, kg: 1.2, d: 'Canına 15 mavi zırh ekler', eq: 'h', zr: 15},
-    vest: {n: 'Çelik yelek', w: 2, h: 3, s: 1, kg: 4, d: 'Canına 40 mavi zırh ekler', eq: 'c', zr: 40},
-    pants: {n: 'Dizlikli pantolon', w: 2, h: 2, s: 1, kg: 1, d: 'Canına 15 mavi zırh ekler', eq: 'l', zr: 15},
+  {helmet: {n: 'Kask', w: 2, h: 2, s: 1, kg: 1.2, d: 'Hasarı %10 azaltır', eq: 'h', ar: .1},
+    vest: {n: 'Çelik yelek', w: 2, h: 3, s: 1, kg: 4, d: 'Hasarı %25 azaltır', eq: 'c', ar: .25},
+    pants: {n: 'Dizlikli pantolon', w: 2, h: 2, s: 1, kg: 1, d: 'Hasarı %10 azaltır', eq: 'l', ar: .1},
     pack0: {n: 'Küçük çanta', w: 2, h: 2, s: 1, kg: .5, d: '4 sıra yer, 20 kg taşır', eq: 'p'},
     pack1: {n: 'Sırt çantası', w: 2, h: 3, s: 1, kg: .9, d: '5 sıra yer, 32 kg taşır', eq: 'p'},
     pack2: {n: 'Büyük çanta', w: 3, h: 3, s: 1, kg: 1.5, d: '7 sıra yer, 48 kg taşır', eq: 'p'},
@@ -13,12 +13,13 @@ const SLOT = {m: ['Yakın silah', 1],
   p: ['Sırt çantası', 0, 'pack1'], w: ['Bel çantası', 0, 'belt']},
   PACK = ['pack0', 'pack1', 'pack2', 'packd'];
 const packLv = () => PACK.indexOf(S.eq.p), bagH = () => [2, 4, 5, 7, 6][packLv() + 1] + (S.eq.w ? 1: 0),
-  capKg = () => [8, 20, 32, 48, 40][packLv() + 1] + (S.eq.w ? 6: 0);
+  capKg = () => [8, 20, 32, 48, 40][packLv() + 1] + (S.eq.w ? 6: 0),
+  armor = () => ['h', 'c', 'l', 'e', 'f'].reduce((n, s) => n + (S.eq[s] ? IT[S.eq[s]].ar: 0), 0);
 /* giy ya da çıkar; çanta küçülünce içindekiler sığmıyorsa vazgeçer */
 function setGear(s, k, w) {
   const old = S.eq[s];
   S.eq[s] = k;
-  if ('mab'.includes(s) || ZYUV.includes(s)) {(S.ew || (S.ew = {}))[s] = k ? w && w.k == k ? w: newW(k): null; return true}
+  if ('mab'.includes(s)) {(S.ew || (S.ew = {}))[s] = k ? w && w.k == k ? w: newW(k): null; return true}
   if (s != 'p' && s != 'w') return true;
   const b = S.bag, h = bagH(), h0 = b.h, it = b.i;
   if (h >= h0) {b.h = h; return true}
@@ -81,7 +82,7 @@ function add(b, k, n, su) {
     const p = spot(b, k);
     if (!p) break;
     const m = Math.min(left, s);
-    b.i.push({k, n: m, ...p, ...(SISE(k) ? {su}: OZEL(k) ? {su: su && su.k == k ? su: newW(k)}: {})});
+    b.i.push({k, n: m, ...p, ...(SISE(k) ? {su}: SIL(k) ? {su: su && su.k == k ? su: newW(k)}: {})});
     left -= m
   }
   return Math.max(0, n - left)
@@ -99,7 +100,7 @@ function rem(b, k, n) {
 }
 function tidy(b) {
   const sw = {};
-  for (const o of b.i) if (OZEL(o.k))(sw[o.k] || (sw[o.k] = [])).push(o.su && o.su.k ? o.su: newW(o.k));
+  for (const o of b.i) if (SIL(o.k))(sw[o.k] || (sw[o.k] = [])).push(o.su && o.su.k ? o.su: newW(o.k));
   const sl = {}, l = {};
   for (const q of['water', 'ksu']) sl[q] = b.i.filter(o => o.k == q).map(o => o.su || 0).sort((a, c) => c - a);
   for (const o of b.i) l[o.k] = (l[o.k] || 0) + o.n;
@@ -115,7 +116,7 @@ function tidy(b) {
       return false
     }
     const m = Math.min(l[k], s(k));
-    b.i.push({k, n: m, ...p, ...(SISE(k) ? {su: sl[k].shift() || 0}: OZEL(k) ? {su: sw[k].shift() || newW(k)}: {})});
+    b.i.push({k, n: m, ...p, ...(SISE(k) ? {su: sl[k].shift() || 0}: SIL(k) ? {su: sw[k].shift() || newW(k)}: {})});
     l[k] -= m
   }
   return true
@@ -221,7 +222,7 @@ function bind(o) {
     const q = new Set([o.eq.a, o.eq.b]);
     for (const b of[o.bag, o.store, ...o.home.map(e => e.box).filter(Boolean)]) for (const e of b.i) {
       q.add(e.k);
-      if (OZEL(e.k) && !(e.su && e.su.k)) e.su = newW(e.k)
+      if (SIL(e.k) && !(e.su && e.su.k)) e.su = newW(e.k)
     }
     if (q.has('shotgun')) add(o.store, 'sacma', 20);
     if (q.has('sniper') || q.has('rifle')) add(o.store, 'tufek', 30);

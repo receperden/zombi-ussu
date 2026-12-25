@@ -644,7 +644,6 @@ function ygAl(u, b, o) {
     return 1
   }
   if ('hcl'.includes(i.eq || '-') && !u.eq[i.eq]) {
-    u.zr = (u.zr ?? zirBotUst(u)) + i.zr * (o.su && o.su.k ? o.su.du / 100: 1);
     u.eq[i.eq] = k;
     bit();
     return 1
@@ -850,8 +849,7 @@ function ygKutu(u) {
   };
   if (u.w) koy(u.w.k, u.w);
   koy(u.mel);
-  const zu = u.eq ? zirBotUst(u): 0, zd = zu && u.zr != null ? Math.round(u.zr / zu * 100): 100;
-  for (const s in u.eq) if (u.eq[s]) koy(u.eq[s], ZIR(u.eq[s]) ? {k: u.eq[s], du: zd}: undefined);
+  for (const s in u.eq) if (u.eq[s]) koy(u.eq[s]);
   if (u.pk) koy(PACK[u.pk]);
   for (const q of b.i) q.q = 1;
   return b

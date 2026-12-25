@@ -2,11 +2,11 @@
 /* KANA: [kaç saniyede 1 can gider, kanama kaç canda durur] */
 const KANA = [2, 10], KANB = ['band', 'ilkyardim'];
 let kanT = 0, kanD = 0;
-/* yara alınca kanama başlayabilir: ağır vuruş ve mermi daha çok. y: hasarın mavi zırhı geçip cana inen payı (0-1) */
+/* yara alınca kanama başlayabilir: ağır vuruş ve mermi daha çok, zırh azaltır. y: hasarın maviyi geçip cana inen payı (0-1) */
 function kana(d, o, y = 1) {
   if (S.kn || P.hp <= 0) return;
   const p = o && o.t == 'p' ? .7: d >= 20 ? .45: o && o.t == 'm' ? .3: .2;
-  if (R() > p * y) return;
+  if (R() > p * (1 - armor()) * y) return;
   S.kn = 1;
   kanT = KANA[0];
   snd('splat', null, .8);
