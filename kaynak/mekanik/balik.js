@@ -5,7 +5,7 @@ const BLS = {at: .75, en: 3, fz: 5, vur: 1.15, cek: .75, bos: .45, buyuk: .2}, b
 const golKoy = (x, y, rx, ry, h = 0) => (G.gol = G.gol || []).push({t: 'golet', x, y, rx, ry, h});
 /* denge: basılı tutunca yeşil alan (p) yükselir, bırakınca iner. Balık (h) içinde kaldıkça halka dolar, dışında boşalır.
    kal, in: hızlanma; sur: sürtünme; bol: yeşil alanın yarı boyu, hz: balığın hızı ([küçük, büyük balık]); al, ver: saniyede kazanç, kayıp */
-const BLD = {kal: 2, in: 1.7, sur: 1.9, bol: [.19, .155], hz: [.27, .35], al: .21, ver: .19, bas: .35, alis: .8};
+const BLD = {kal: 2, in: 1.7, sur: 1.9, bol: [.17, .14], hz: [.32, .4], al: .21, ver: .22, bas: .35, alis: .8};
 /* sergide olta ödünç, tutulan balık çantaya girmez */
 const blOltam = () => G.kind == 'sergi' || cnt(S.bag, 'olta') > 0;
 function blYakin(m) {
