@@ -150,7 +150,7 @@ Bütün yollar `kaynak/` klasörünün içindedir.
 | `malzeme-tezgahi.js` | Malzeme tezgâhının modeli |
 | `balik-esyalari.js` | Olta, balık, şamandıra ve gölet modelleri |
 | `kagit-presi.js` | Kağıt presi modeli: bisikletli merdane, dönen teker, geçen kağıt, ipe asılan kağıtlar |
-| `eritme-firini.js` | Eritme fırını ve külçe modelleri |
+| `eritme-firini.js` | Eritme fırını (tuğla kubbe, `assets/firin.*`), ateşi, külçe ve cam modelleri |
 | `deri-esyalari.js` | Ham deri, tabaklama tezgâhı, deri çanta modelleri, deri kıyafetlerin boyası |
 | `ev-yapilari.js` | Tel, varil, sera, ocak, kümes, halı, lamba, posta kutusu |
 | `cati-ve-dukkan-esyalari.js` | Çatı, bitki, ofis, kafe ve oyun salonu eşyaları |

@@ -264,6 +264,7 @@ async function start(d) {
   try {await ikonKes()} catch(e) {console.warn('ikon', e)}
   try {evIkon()} catch(e) {console.warn('ikon2', e)}
   try {degisKur(index(await degG))} catch(e) {console.warn('degis', e)}
+  try {firinKur(index(await firG))} catch(e) {console.warn('firin', e)}
   perdeAc('Dünya hazırlanıyor, ilk açılış biraz sürebilir…');
   await bekle(60);
   grafUyg();

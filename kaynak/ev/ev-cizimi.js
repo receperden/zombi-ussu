@@ -141,7 +141,7 @@ function ekMasa(e, x, z, ht) {
     ao(X, Z, 1.4, 1.2, r);
     put('eritme', X, 0, Z, r, 1, 1, 1, 0, 0, ht);
     if (h == 'is') put('eritmeA', X, 0, Z, r, 1, 1, 1, 0, 0, tc.setScalar(.85 + Math.sin(time * 11) * .13));
-    if (h && erBek(e)) put('i_' + e.oc.k, X - Math.cos(r) * .2 + Math.sin(r) * .12, .975, Z + Math.sin(r) * .2 + Math.cos(r) * .12, r, .2, .2, .2)
+    if (h && erBek(e)) put('i_' + e.oc.k, X + Math.cos(r) * ERK[0] + Math.sin(r) * ERK[2], ERK[1], Z - Math.sin(r) * ERK[0] + Math.cos(r) * ERK[2], r, .22, .22, .22)
   } else if (e.t == 'ocak') {
     const X = x - Math.sin(r) * .1, Z = z - Math.cos(r) * .1, h = gho || capt ? '': ocHal(e);
     ao(X, Z, 1.4, 1.2, r);
