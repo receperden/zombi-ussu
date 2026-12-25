@@ -64,6 +64,7 @@
  "avm/kat-planlari.js",
  "avm/modeller.js",
  "avm/kurulum.js",
+ "avm/kapilar.js",
  "avm/koridor-ve-siperler.js",
  "avm/oda-modelleri-1.js",
  "avm/oda-modelleri-2.js",

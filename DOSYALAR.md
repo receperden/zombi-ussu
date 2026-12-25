@@ -89,6 +89,7 @@ Bütün yollar `kaynak/` klasörünün içindedir.
 | `kat-planlari.js` | Üç katın planı: koridorlar, dükkânlar, odalar |
 | `modeller.js` | Yürüyen merdiven, bariyer, asansör, bowling modelleri |
 | `kurulum.js` | AVM dünyasının kurulması, dış alan, merdiven geçişleri |
+| `kapilar.js` | Açılıp kapanan kapılar: hangileri, çizimi, zombinin kırması |
 | `koridor-ve-siperler.js` | Koridor eşyaları ve barikatlar |
 | `oda-modelleri-1.js` | Tuvalet, giyim, ayakkabı, elektronik, müzik, optik modelleri |
 | `oda-modelleri-2.js` | Kuyumcu, spor, oyuncak, eczane, lokanta, ofis, av modelleri |

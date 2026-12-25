@@ -6,7 +6,7 @@ function nav(side) {
   if (old && old.v === G.cv) return old;
   const w = G.w, h = G.h, n = w * h, p = new Uint8Array(n), c = new Float32Array(n), o = new Uint8Array(n),
     z = new Int16Array(n).fill(-1);
-  for (let i = 0; i < n; i++) p[i] = solid(G.cells[i], side) ? 0: 1;
+  for (let i = 0; i < n; i++) p[i] = solid(G.cells[i], side) && !G.cells[i].kap ? 0: 1;
   for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) {
     let k = 0;
     for (let b = -1; b < 2; b++)

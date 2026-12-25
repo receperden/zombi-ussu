@@ -143,7 +143,9 @@ function icDuvar(b, sk) {
       kutu(h ? 1: .72, .2, h ? .72: 1, x + .5, YUK - .1, y + .5, '#5a4330', [C[0], C[1], C[2] + 2]);
       /* açık kapı kanadı: duvara dayanık */
       const yn = rn() < .5 ? 1: -1, a = (1.25 + rn() * .25) * yn, u = .4;
-      if (b.kpb && b.kpb.has(x + ',' + y)) {
+      if (b.akp && b.akp.has(x + ',' + y)) {
+        /* kanadı ayrı çizilir: avKapCiz */
+      } else if (b.kpb && b.kpb.has(x + ',' + y)) {
         /* barikatlı kapı kapalı durur; kalın ki duvar kesilince içi boş görünmesin */
         for (const [y0, y1]of[[.03, ALC], [ALC, 1.98]])
           kutu(h ? .92: .54, y1 - y0, h ? .54: .92, x + .5, (y0 + y1) / 2, y + .5, kc, C)
@@ -302,6 +304,7 @@ function icDuvar(b, sk) {
     g2.setIndex(ix);
     ekle(g2, icAf)
   }
+  if (b.akp) avKapCiz(b, gr);
   sc.add(gr);
   sk.ic = gr
 }

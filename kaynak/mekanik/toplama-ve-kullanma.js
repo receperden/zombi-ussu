@@ -194,6 +194,7 @@ function usable() {
       if (d < m) {m = d; b = e}
     }
   }
+  if (G.kpl) b = avKapYakin(b ? m: 86) || b;
   return b
 }
 function use() {
@@ -205,6 +206,7 @@ function use() {
   if (e != P.kp) look(P, um(e));
   if (e.tz) return tzKul(e);
   if (e.sil) return silAl(e);
+  if (e.t == 'avkapi') return avKapKul(e);
   if (yerde(e)) {
     P.toolT = 0;
     if (gain(YRD[e.t], e.n, cx(e), cy(e) - 20)) {

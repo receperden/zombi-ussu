@@ -43,7 +43,7 @@ function secBul() {
   if (G.secT > time && G.secT < time + .1) return;
   G.secT = time + .06;
   const e = usable();
-  G.sec = e && !e.tz && !e.hk && !(e.nat && isRes(e)) && e.t != 'cali' && e.t != 'tarla' ? e: null
+  G.sec = e && !e.tz && !e.hk && !(e.nat && isRes(e)) && e.t != 'cali' && e.t != 'tarla' && e.t != 'avkapi' ? e: null
 }
 function secCiz() {
   const e = G.sec;

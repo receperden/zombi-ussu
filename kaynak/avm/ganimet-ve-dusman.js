@@ -46,6 +46,7 @@ function avmPlan() {
   avEk();
   if (G.ek2) avSiper();
   avKapBar(1);
+  avKapKur();
   odaModel();
   avBow();
   avWc();
@@ -386,6 +387,7 @@ function avTasi(L2, v, ad) {
 }
 function avmTik(dt) {
   if (!G.avm) return;
+  avKapTik(dt);
   const x = P.x / T - AVX, wy = P.y / T, L = avKt(wy), y = wy - AVY[L];
   if (!G.gc && P.hp > 0 && !(P.down > 0) && !(time < (G.gcT || 0)))
     for (const g of AVG)
