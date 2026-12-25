@@ -306,7 +306,37 @@ function avmUnits() {
   grp(0, ['raider'], 50, 73, 2, 2, 'foe', zn(0, 40, 60, 24, 19));
   grp(2, ['raider', 'guard'], 118, 22, 5, 3, 'foe', zn(2, 95, 19, 40, 8));
   grp(2, ['guard'], 152, 70, 4, 3, 'foe', zn(2, 137, 63, 24, 17));
-  grp(-1, ['raider', 'raider', 'guard'], 82, 21, 5, 3, 'foe', {zone: {x: 52, y: 18, w: 60, h: 10}})
+  grp(-1, ['raider', 'raider', 'guard'], 82, 21, 5, 3, 'foe', {zone: {x: 52, y: 18, w: 60, h: 10}});
+  avYiyen()
+}
+/* yerdekini yiyenler: her katta en çok iki. Yeni zombi gelmez, oradaki yürüyenlerden seçilir */
+function avYiyen() {
+  const sec = [];
+  for (const L of[0, 1, 2]) {
+    const A = G.units.filter(u => u.type == 'walker' && u.y / T >= AVY[L] && u.y / T < AVY[L] + AH &&
+      u.x / T >= AVX && u.x / T < AVX + AW);
+    for (let n = 0; n < 2 && A.length;) {
+      const u = A.splice(R() * A.length | 0, 1)[0];
+      if (sec.some(v => dist(u, v) < 25 * T)) continue;
+      /* ceset boylu boyunca boş yere yatar, zombi yanında çömelir */
+      for (let k = 0; k < 12; k++) {
+        const a = R() * 6.283, s = Math.sin(a), c = Math.cos(a), mx = u.x + c * 34, my = u.y - s * 34;
+        let bos = 1;
+        for (let i = -2; i < 3 && bos; i++) if (blocked(mx + s * i * 21, my + c * i * 21, 15, 'zed')) bos = 0;
+        if (!bos) continue;
+        const o = unit(R() < .5 ? 'raider': 'guard', mx + s * 40, my + c * 40, 'zed', {ang: a, hp: 0});
+        G.units.pop();
+        o.ra = a;
+        G.fx.push({k: 'c', u: o, l: 2, les: 1});
+        u.ang = u.yan = Math.atan2(mx - u.x, my - u.y);
+        u.yem = u.cr = u.siz = 1;
+        herd([u]);
+        sec.push(u);
+        n++;
+        break
+      }
+    }
+  }
 }
 /* katlar arası geçiş: ekran kısa süre kararır. Peşindeki zombiler ve silahlılar da az sonra aynı yerden gelir */
 const avEl = document.createElement('div');

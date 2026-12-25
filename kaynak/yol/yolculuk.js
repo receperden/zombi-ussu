@@ -1,8 +1,10 @@
 /* KONU: Yoldaki ilerleme, çizim ve yazılar */
 /* yerdekini yiyen zombi: yaklaşınca başını kaldırır, sonra üstüne gelir */
 function yemTik(u, dt) {
+  /* AVM'de ses duyan yemeyi bırakır; duvarın ardındaki ya da arkadan çömelerek gelen geç fark edilir */
+  if (G.avm && u.fark == null && (u.awake || u.md != 'roam')) {u.yem = u.cr = 0; return }
   u.vx = u.vy = 0;
-  const d = dist(u, P);
+  const d = dist(u, P), gor = !G.avm || los(u, P);
   if (u.fark != null) {
     u.ang = angTo(u, P);
     if ((u.fark -= dt) < .55) u.cr = 0;
@@ -16,12 +18,12 @@ function yemTik(u, dt) {
     }
     return
   }
-  u.ang = -2.2;
+  u.ang = u.yan ?? -2.2;
   if ((u.yt = (u.yt || 0) - dt) <= 0) {
     u.yt = rnd(.7, 1.4);
-    if (d < 9 * T) snd('et', u, .45, .7)
+    if (d < 9 * T && gor) snd('et', u, .45, .7)
   }
-  if (P.hp > 0 && (d < 4.7 * T || u.hp < u.max)) {u.fark = u.hp < u.max ? .6: 1.25; snd('zgor', u)}
+  if (P.hp > 0 && (gor && d < (G.avm && P.cr ? 1.5: 4.7) * T || u.hp < u.max)) {u.fark = u.hp < u.max ? .6: 1.25; snd('zgor', u)}
 }
 /* zemin: asfalt, kumlu kenar, sonda toprak patika */
 function yolBoya(k, b, MU, WE) {

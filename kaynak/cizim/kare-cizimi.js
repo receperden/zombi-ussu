@@ -340,9 +340,11 @@ function draw() {
       f.kt ??= f.les ? time - 99: time;
       /* cesedin altındaki kan yavaş yavaş yayılır */
       const ke = time - f.kt, kb = ke < .4 ? 0: (1 - .8 * Math.exp(-(ke - .4) / 3.5)) * Math.min(1, f.l * .6);
-      if (kb > 0)
-        put('blood3', f.u.x / T - Math.sin(f.u.ra || 0) * .75, .03, f.u.y / T - Math.cos(f.u.ra || 0) * .75, f.u.x,
-          kb * (BEAST[f.u.type] ? 1.4: 2.2), undefined, undefined, 0, 0, kanRenk(ke * .6));
+      if (kb > 0) {
+        const kx = f.u.x / T - Math.sin(f.u.ra || 0) * .75, kz = f.u.y / T - Math.cos(f.u.ra || 0) * .75;
+        put('blood3', kx, .03 + Math.max(zemAt(kx, kz), zemAt(f.u.x / T, f.u.y / T)), kz, f.u.x,
+          kb * (BEAST[f.u.type] ? 1.4: 2.2), undefined, undefined, 0, 0, kanRenk(ke * .6))
+      }
       f.u.hit = 0;
       const o0 = 5 - f.l, dn = f.u.dn;
       f.dn ??= dn && Math.abs(time - o0 - dn.t) < .05 ? dn.d + DNB: 0;
