@@ -3,6 +3,18 @@
 Tarayıcıda çalışan, zombi temalı hayatta kalma oyunu. İki kişi, ikisi de Claude ile, aynı anda geliştiriyor.
 Kullanıcıyla Türkçe ve sade konuş. Oyundaki bütün yazılar Türkçedir.
 
+## En büyük kural: oyunu yorma
+
+Oyun telefonda akıcı kalacak. Her yeni eşya, harita, efekt ve özellik buna göre yapılır; güzel görünse bile telefonu zorlayan şey olduğu gibi eklenmez.
+
+1. Ölçüt telefon Samsung A54. Hedef: ev 60, metro ve şehir 45, AVM 40 FPS; en kötü anlar 30'un altına nadiren insin.
+2. Hafif model ve küçük doku kullan. Aynı eşyayı yeniden kullan, aynı malzemeyi paylaştır. Görünmeyecek kadar küçük ayrıntı ekleme.
+3. Yeni gerçek zamanlı ışık, gölge ya da bütün ekrana uygulanan efekt ekleme. Lamba ışığı baştan hesaplanan ışık haritasına işlenir.
+4. Görünmeyen şey çizilmez, uzaktaki canlı ve eşya her karede hesaplanmaz. Her karede yeni nesne ya da dizi üretme.
+5. Çizimi ya da haritayı etkileyen işten önce ve sonra hızı ölç, telefonun Düşük, Orta ve Yüksek ayarında bak. Belirgin yavaşlatıyorsa hafiflet; hafiflemiyorsa eklemeden önce kullanıcıya sor.
+6. Hız için görüntüyü ya da oynanışı gözle görülür biçimde bozacaksan önce kullanıcıya sor.
+7. Bilgisayardaki hız telefonu göstermez. Kesin sonuç telefondaki rapordur: Ayarlar > Görüntü > Hız ölçümü.
+
 ## Birbirinin işini bozmamak için
 
 1. İşe başlamadan önce: `git checkout main`, `git pull`, sonra `git checkout -b kisa-is-adi`. `main` dalına doğrudan gönderme.
