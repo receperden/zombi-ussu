@@ -104,13 +104,17 @@ for (const k of SEBK) {
 }
 IT.mor = {n: 'Mor yaprak', w: 1, h: 1, s: 10, kg: .05, v: 80, ot: 1, d: 'Metroda Mümtaz alır, çok satınca fiyatı düşer'};
 IT.tmor.d = 'Yalnız serada yetişir';
-IT.bronz = {n: 'Bronz', w: 1, h: 1, s: 10, kg: .5, v: 30, d: 'Kayadan çıkar, metroda Mümtaz alır'};
-IT.demir = {n: 'Demir', w: 1, h: 1, s: 10, kg: .5, v: 20, d: 'Kayadan çıkar, metroda Mümtaz alır'};
-IT.altin = {n: 'Altın', w: 1, h: 1, s: 10, kg: .3, v: 300, d: 'Çok nadir çıkar, metroda Mümtaz iyi para verir'};
+/* md: maden; değerli eşyaların toplu satışına girmez, tek tek satılır */
+IT.bronz = {n: 'Ham bakır', w: 1, h: 1, s: 10, kg: .5, v: 30, md: 1, d: 'Kayadan çıkar, eritme fırınında bronz külçe olur'};
+IT.demir = {n: 'Ham demir', w: 1, h: 1, s: 10, kg: .5, v: 20, md: 1, d: 'Kayadan çıkar, eritme fırınında demir külçe olur'};
+IT.altin = {n: 'Ham altın', w: 1, h: 1, s: 10, kg: .3, v: 300, md: 1, d: 'Çok nadir çıkar, eritme fırınında altın külçe olur'};
+IT.kbronz = {n: 'Bronz külçe', w: 1, h: 1, s: 10, kg: .8, v: 70, md: 1, d: '2. seviye kurşun geçirmez zırh için'};
+IT.kdemir = {n: 'Demir külçe', w: 1, h: 1, s: 10, kg: .8, v: 50, md: 1, d: '3. seviye kurşun geçirmez zırh için'};
+IT.kaltin = {n: 'Altın külçe', w: 1, h: 1, s: 10, kg: .5, v: 660, md: 1, d: '4. seviye kurşun geçirmez zırh için, metroda Mümtaz iyi para verir'};
 IT.olta = {n: 'Olta', w: 1, h: 3, s: 1, kg: .8, d: 'Su kenarında balık tutarsın'};
 IT.balik = {n: 'Çiğ balık', w: 1, h: 1, s: 5, kg: .4, d: 'Çiğ yenmez, ocakta pişirilir'};
 let ZMN = () => Date.now();
-const EVK = {arma: 1, malz: 1, posta: 1, sebil: 1, radyo: 1, tarla: 1, varil: 1, ocak: 1, tabak: 1, kumes: 1, lamba: 1};
+const EVK = {arma: 1, malz: 1, posta: 1, sebil: 1, radyo: 1, tarla: 1, varil: 1, ocak: 1, tabak: 1, eritme: 1, kumes: 1, lamba: 1};
 {
   const y = (k, n, h, o = {}, kg = .3) =>
     IT[k] = {n, w: 1, h: 1, s: 5, kg, d: `Açlığı ${h}${o.thi?', susuzluğu '+o.thi:''} giderir`, use: {hun: h, ...o}};

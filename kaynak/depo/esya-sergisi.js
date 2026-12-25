@@ -2,15 +2,16 @@
 /* ---- eşya sergisi: geniş asfalt yolda bütün dekorlar ---- */
 /* yeni eklenen her şey önce SON EKLENENLER bölümüne konur. sg_ ile başlayanlar sergiParca içinde kurulur */
 const SERGI = [["SON EKLENENLER",
-  [["sg_bronz", "Bronz kayası"], ["sg_demir", "Demir kayası"], ["sg_altin", "Altın kayası"], ["sg_ibronz", "Bronz"],
-    ["sg_idemir", "Demir"], ["sg_ialtin", "Altın"], ["sg_sera", "Mor yaprak serası"], ["sg_tarla", "Mor yaprak tarlası"],
+  [["sg_bronz", "Bakır kayası"], ["sg_demir", "Demir kayası"], ["sg_altin", "Altın kayası"], ["sg_ibronz", "Ham bakır"],
+    ["sg_idemir", "Ham demir"], ["sg_ialtin", "Ham altın"], ["sg_sera", "Mor yaprak serası"], ["sg_tarla", "Mor yaprak tarlası"],
     ["sg_mor", "Mor yaprak bitkisi"], ["sg_imor", "Mor yaprak"], ["sg_tmor", "Mor yaprak tohumu"],
     ["golet", "Balık göleti (dene)"], ["sg_olta", "Olta"], ["sg_balik", "Çiğ balık"],
     ["sg_pbalik", "Pişmiş balık"], ["sg_hderi", "Ham deri"], ["sg_tabak", "Tabaklama tezgâhı"],
     ["sg_ceket", "Deri ceket (dene)"], ["sg_deldiven", "Deri eldiven (dene)"], ["sg_cizme", "Deri çizme (dene)"],
     ["sg_packd", "Deri çanta (dene)"], ["sg_kz1", "Kurşun geçirmez zırh 1 (dene)"],
     ["sg_vest", "Kurşun geçirmez zırh 2 (dene)"], ["sg_kz3", "Kurşun geçirmez zırh 3 (dene)"],
-    ["sg_kz4", "Kurşun geçirmez zırh 4 (dene)"]],
+    ["sg_kz4", "Kurşun geçirmez zırh 4 (dene)"], ["sg_eritme", "Eritme fırını"],
+    ["sg_ikbronz", "Bronz külçe"], ["sg_ikdemir", "Demir külçe"], ["sg_ikaltin", "Altın külçe"]],
   400],
   ["YERİNE GELENLER",
   [["tupKafes", "Tüp dolabı"], ["lastikY", "Lastik yığını"], ["kirikT", "Kırık tahtalar"],
@@ -182,7 +183,8 @@ function sergiParca() {
         new THREE.Quaternion().setFromAxisAngle(new V3(0, 1, 0), r), new V3(s, s, s)))})))
   }, tarla = [['tarT1'], ...DIR.map(d => ['tarK', 0, 0, 0, d[2]]),
     ...EKN.mor.flatMap(([a, b], i) => [['e_mor', a, .12, b, i * 1.7], ['m_mor', a, .12, b, i * 1.7]])];
-  for (const k in MINR) {kur('sg_' + k, [['ore_' + k + 1, 0, 0, 0, .6, 1.4]]); kur('sg_i' + k, [['i_' + k, 0, 0, 0, 0, .6]])}
+  for (const k in MINR) {kur('sg_' + k, [['ore_' + k + 1, 0, 0, 0, .6, 1.4]]); kur('sg_i' + k, [['i_' + k, 0, 0, 0, 0, .6]]); kur('sg_ik' + k, [['i_k' + k, 0, 0, 0, .4, .6]])}
+  kur('sg_eritme', [['eritme'], ['eritmeA']]);
   kur('sg_tarla', tarla);
   kur('sg_sera', [...tarla, ['serC'], ['serY'], ['serY', 0, 0, 0, PI], ['serU'], ['serU', 0, 0, 0, PI],
     ...[-.5, .5].flatMap(a => [-.5, .5].map(b => ['serD', a, 0, b]))]);

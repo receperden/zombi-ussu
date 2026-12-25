@@ -94,6 +94,7 @@
  "karakter/karakter-cizimi.js",
  "model/arabalar.js",
  "model/yer-ve-ayak.js",
+ "model/eritme-firini.js",
  "model/kan.js",
  "cizim/kareler.js",
  "cizim/goruntu-efektleri.js",

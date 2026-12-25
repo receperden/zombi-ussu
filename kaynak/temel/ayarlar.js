@@ -1,6 +1,8 @@
 /* KONU: Can, hasar, maliyet ve denge sayıları: duvarlar, birimler, gidilebilen yerler */
 /* deri işleri: 0 = yalnız sergide, 1 = oyunda (mekanik/deri.js) */
 const DERI = 0;
+/* madenler ve eritme fırını: 0 = yalnız sergide, 1 = oyunda (mekanik/maden.js) */
+const MADEN = 0;
 const TURRETS = false;
 // taretler şimdilik kapalı; true yapınca geri gelir
 const DEF = { // inşa edilebilir yapılar
@@ -10,6 +12,7 @@ posta: {n: 'Posta kutusu',
   dtelli: {n: 'Dikenli tel', hp: [60], cost: [{wood: 2, metal: 3}]},
   varil: {n: 'Yağmur varili', hp: [90], cost: [{wood: 8, metal: 2, yaprak: 4}]},
   tabak: {n: 'Tabaklama tezgâhı', hp: [100], cost: [{wood: 24, ip: 2}]},
+  eritme: {n: 'Eritme fırını', hp: [160], cost: [{stone: 24, metal: 8}]},
   ocak: {n: 'Ocak', hp: [160], cost: [{stone: 12, metal: 4}]},
   kumes: {n: 'Tavuk kümesi', hp: [90], cost: [{wood: 16, metal: 2}], w2: 1},
   sera: {n: 'Sera', hp: [1], cost: [{wood: 2, metal: 3, yaprak: 6}]}, hali: {n: 'Halı', hp: [1], cost: [{cloth: 3}]},

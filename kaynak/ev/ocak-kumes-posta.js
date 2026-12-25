@@ -104,7 +104,7 @@ function evIsik(dt) {
     return
   }
   let b = null, m = 13, o = null, mo = 14;
-  for (const e of G.cells) if (e && !e.of && (e.t == 'lamba' && e.on || e.t == 'ocak' && ocHal(e) == 'pis')) {
+  for (const e of G.cells) if (e && !e.of && (e.t == 'lamba' && e.on || e.t == 'ocak' && ocHal(e) == 'pis' || e.t == 'eritme' && erHal(e) == 'is')) {
     const d = Math.hypot(e.x + .5 - P.x / T, e.y + .5 - P.y / T);
     if (d < m) {m = d; b = e}
     if (e.t == 'ocak' && d < mo) {mo = d; o = e}

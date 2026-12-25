@@ -5,11 +5,11 @@ const ACIK = new Set(['wall', 'door', 'floor', 'chest', 'arma', 'table', 'chair'
   kilit = k => k == 'cati' || !ACIK.has(k) && !(S && (S.dk || S.ar && S.ar[k])), kilSoz = k => `${DEF[k].n} kilitli`;
 const CATS = [['Yapı', ['wall', 'pencere', 'door', 'fence', 'citkapi', 'floor', 'spike']],
   ['Depo', ['chest', 'msandik', 'rack', 'kitaplik', 'mraf', 'ward', 'fridge', 'cop']],
-  ['Tezgahlar', ['bench', 'malz', 'arma', ...(DERI ? ['tabak']: [])]], ['Mobilya', ['bed', 'sofa', 'table', 'chair', 'sebil', 'ocak', 'radyo']],
+  ['Tezgahlar', ['bench', 'malz', 'arma', ...(DERI ? ['tabak']: []), ...(MADEN ? ['eritme']: [])]], ['Mobilya', ['bed', 'sofa', 'table', 'chair', 'sebil', 'ocak', 'radyo']],
   ['Tarım', ['tarla', 'sera', 'varil', 'kumes']], ['Güvenlik', ['dtelli']],
   ['Dekorasyon', ['hali', 'lamba', 'perde', 'tablo']]],
   PAINTS = new Set(['wall', 'fence', 'floor', 'spike', 'tarla', 'cati', 'hali', 'sera', 'dtelli']);
-const BINF = {tabak: `Ham deriyi ${TBS / 60} dakikada işler, bir seferde ${TBN} tane`, cati: 'Kapalı odayı tek dokunuşla kaplar', citkapi: 'Sana açılır, zombi üstünden atlayabilir',
+const BINF = {eritme: `${ERO} ham madeni 1 külçe yapar, bir seferde ${ERN} külçe`, tabak: `Ham deriyi ${TBS / 60} dakikada işler, bir seferde ${TBN} tane`, cati: 'Kapalı odayı tek dokunuşla kaplar', citkapi: 'Sana açılır, zombi üstünden atlayabilir',
   dtelli: 'Düşmanı yavaşlatır, en fazla ' + 10 + ' tane', varil: 'Yağmur yağınca dolar, suyu ocakta kaynatılır',
   ocak: 'Et ve sebze pişirirsin, daha çok doyurur', kumes: 'İki kare kaplar, zamanla yumurta verir',
   sera: 'Tarlanın üstüne kurulur, yarı kat hızlı büyütür', hali: 'Yan yana serince büyük halı olur',
@@ -25,14 +25,14 @@ const BINF = {tabak: `Ham deriyi ${TBS / 60} dakikada işler, bir seferde ${TBN}
   door: 'Sana açılır, düşmana kapalı kalır', spike: 'Üstüne basan düşmanı yaralar', chest: 'Eşyalarını saklar',
   turret: 'Düşmana ateş eder', up: 'Yapının bir üst seviyesini gösterir', mv: 'Yeni yerini göster',
   sec: 'Eşya seç ya da kurulu bir yapıya dokun', del: 'Yapıyı kaldırır, malzemenin yarısı geri gelir'},
-  TURN = ['posta', 'varil', 'ocak', 'tabak', 'kumes', 'lamba', 'malz', 'arma', 'msandik', 'kitaplik', 'mraf', 'cop', 'sebil',
+  TURN = ['posta', 'varil', 'ocak', 'tabak', 'eritme', 'kumes', 'lamba', 'malz', 'arma', 'msandik', 'kitaplik', 'mraf', 'cop', 'sebil',
     'radyo', 'bench', 'chest', 'rack', 'fridge', 'ward', 'bed', 'sofa', 'table', 'chair'];
 /* çevrilmediyse sırtını duvara verir */
 const TK = () => tool == 'mv' && build && build.mv ? build.mv.t: tool;
 const autoR = (x, y) => build.r ?? Math.round(benchR({x, y}) / Math.PI * 2 + 4) % 4;
 /* ==== katmanlar: çatı S.rf, halı S.hl; asılan parçalar e.pr perde, e.tb tablo, e.sr sera ==== */
 const EKK = new Set(['cati', 'hali', 'perde', 'tablo', 'sera']),
-  EKT = new Set(['posta', 'citkapi', 'dtelli', 'varil', 'ocak', 'tabak', 'kumes', 'lamba']), DTL = 10,
+  EKT = new Set(['posta', 'citkapi', 'dtelli', 'varil', 'ocak', 'tabak', 'eritme', 'kumes', 'lamba']), DTL = 10,
   rfV = (x, y) => !!(S.rf && S.rf[x + ',' + y]), dtSay = () => G.cells.filter(e => e && e.t == 'dtelli').length;
 const duvarK = (x, y) => {const e = at(x, y); return !!e && !e.nat && (e.t == 'wall' || e.t == 'door')};
 /* duvarın uzandığı eksen: 0 = doğu-batı, 1 = kuzey-güney, null = köşe */

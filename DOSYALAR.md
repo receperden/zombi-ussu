@@ -72,7 +72,7 @@ Bütün yollar `kaynak/` klasörünün içindedir.
 | `balik.js` | Balık tutma: oltayı at, şamandıra batınca çek, dengeyi tut |
 | `deri.js` | Deri: ham deri, tabaklama tezgâhı, deri kıyafet ve çanta, sergide giyip deneme. `DERI` anahtarı `ayarlar.js` içinde |
 | `zirh.js` | Kurşun geçirmez zırhın dört seviyesi (25, 50, 75, 100 mavi), mavi bar ve tamir bedeli |
-| `maden.js` | Mineraller: bronz, demir, altın; hangi haritada kaç tane çıktığı |
+| `maden.js` | Mineraller (bakır, demir, altın), hangi haritada kaç tane çıktığı ve eritme fırını. `MADEN` anahtarı `ayarlar.js` içinde |
 | `kanama.js` | Kanama: bandaj sarana kadar can azalır |
 | `olum.js` | Ölünce ne olur |
 | `fener.js` | El feneri, karanlık, ışığın duvarda kesilmesi |
@@ -148,6 +148,7 @@ Bütün yollar `kaynak/` klasörünün içindedir.
 | `arastirma-masasi.js` | Araştırma masasının modeli |
 | `malzeme-tezgahi.js` | Malzeme tezgâhının modeli |
 | `balik-esyalari.js` | Olta, balık, şamandıra ve gölet modelleri |
+| `eritme-firini.js` | Eritme fırını ve külçe modelleri |
 | `deri-esyalari.js` | Ham deri, tabaklama tezgâhı, deri çanta modelleri, deri kıyafetlerin boyası |
 | `ev-yapilari.js` | Tel, varil, sera, ocak, kümes, halı, lamba, posta kutusu |
 | `cati-ve-dukkan-esyalari.js` | Çatı, bitki, ofis, kafe ve oyun salonu eşyaları |

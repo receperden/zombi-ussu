@@ -36,6 +36,7 @@ function evYazi(e) {
   if (e.t == 'posta') {const n = posYeni(); return n ? `Postayı oku (${n})`: 'Posta kutusu'}
   if (e.t == 'lamba') return e.on ? 'Lambayı söndür': 'Lambayı yak';
   if (e.t == 'tabak') return tbYazi(e);
+  if (e.t == 'eritme') return erYazi(e);
   if (e.t == 'ocak') {
     const h = ocHal(e);
     return !h ? 'Ocağı kullan':
@@ -118,6 +119,7 @@ $('tohm').onclick = ev => {
   if (!b || !e) return;
   tohKapa();
   const k = b.dataset.k;
+  if (e.t == 'eritme') return void(k && !build && P.hp > 0 && erKoy(e, k));
   if (e.t == 'ocak') return void(k && !build && P.hp > 0 && (k == 'su' ? suKay(e): ocPis(e, k)));
   if (k && !G.act && !build && P.hp > 0 && tarHal(e) == 'ek') tarIs(e, 'ek', 1, k)
 };

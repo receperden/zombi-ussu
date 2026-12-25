@@ -215,7 +215,7 @@ function ticCiz() {
       se = tic.s && tic.s.y == y && (y ? tic.s.o.q0 == o.q0: tic.s.o == o);
     return `<button class="it${se?' sel':''}${!y&&!f?' yk':''}${kl?' kl':''}" data-t="${y}" data-i="${i}" aria-label="${IT[o.k].n}, ${f?lira(f):'almıyor'}" title="${IT[o.k].n}" style="left:${o.x*c}px;top:${o.y*c}px;width:${w*c}px;height:${h*c}px">${icon(o.k,o.r)}${f?`<u>${f<1?'¼':Math.round(f)} ₺</u>`:''}${o.n>1?`<b>${o.n}</b>`:''}</button>`
   }).join('') + '</div>';
-  const o = tic.s, dg = S.bag.i.filter(q => q.k == 'para' || tic.k == 'mumtaz' && IT[q.k].v && !IT[q.k].ot),
+  const o = tic.s, dg = S.bag.i.filter(q => q.k == 'para' || tic.k == 'mumtaz' && IT[q.k].v && !IT[q.k].ot && !IT[q.k].md),
     dt = dg.reduce((n, q) => n + q.n * satF(q, tic.k), 0);
   let D;
   if (!o)
@@ -236,7 +236,7 @@ $('tic').onclick = e => {
     let n = 0;
     for (const q of[...S.bag.i])
       if (q.k == 'para' ||
-        tic.k == 'mumtaz' && IT[q.k].v && !IT[q.k].ot) {n += q.n * satF(q, tic.k); S.bag.i.splice(S.bag.i.indexOf(q), 1)}
+        tic.k == 'mumtaz' && IT[q.k].v && !IT[q.k].ot && !IT[q.k].md) {n += q.n * satF(q, tic.k); S.bag.i.splice(S.bag.i.indexOf(q), 1)}
     ode(n);
     snd('parca');
     tic.s = null;
