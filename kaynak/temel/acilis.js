@@ -109,6 +109,27 @@ function isitCiz() {
   for (const [o, k, v]of H.reverse()) o[k] = v;
   isS.push([G.kind, t1, performance.now() - t0 | 0, p0, gl.info.programs.length])
 }
+/* AVM'nin bütün katlarının içi perde arkasında birer kez çizilir: ışıkları ve eşyaları hazır olur, merdivende takılmaz */
+function katHazir() {
+  if (!G.avm) return;
+  const y0 = {x: P.x, y: P.y}, t0 = time, c0 = {...cam}, git = (x, y) => {
+    P.x = cam.x = x;
+    P.y = cam.y = y;
+    G.nc = null
+  };
+  try {
+    for (const L of[0, 1, 2]) {
+      const g = AVG.find(g => g.L2 == L), [x, y] = avYer(L, ...g.v);
+      git(x * T, y * T);
+      /* çatı ve kabuk yavaş yavaş kaybolur: hem solarken hem kapalıyken çizilsin */
+      for (const d of[0, .05, .3]) {time += d; draw()}
+    }
+  } catch(e) {console.warn('kat', e)}
+  git(y0.x, y0.y);
+  time = t0;
+  Object.assign(cam, c0);
+  draw()
+}
 async function perdeyle(t, f, res) {
   const L = $('load'), t0 = performance.now();
   if (res) {
@@ -122,7 +143,8 @@ async function perdeyle(t, f, res) {
     await f();
     cam.x = P.x;
     cam.y = P.y;
-    draw()
+    draw();
+    katHazir()
   } catch(e) {
     console.error(e);
     perdeAc('Bir hata oldu: ' + e.message + '. Bu yazıyı bana gönder.', 1);
@@ -251,6 +273,7 @@ async function start(d) {
   save();
   if (back) say(back, 8);
   draw();
+  katHazir();
   perdeKapat();
   $('load').classList.remove('ilk');
   OLC.yuk = performance.now();
