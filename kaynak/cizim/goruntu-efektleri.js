@@ -94,10 +94,10 @@ function sight(dt) {
   g.fill();
   vmt.needsUpdate = true
 }
-/* telefonda Düşük ve Orta: gölge ve yansıma ucuz yoldan. Düşük'te parlama ve kenar yumuşatma da kapalı; Orta'da görüntü daha net, parlama küçük resimde */
-const hafif = () => phone && qual > 0;
+/* telefonda gölge ve yansıma her ayarda ucuz yoldan, parlama küçük resimde. Düşük'te parlama ve kenar yumuşatma kapalı; Orta ve Yüksek'te ucuz kenar yumuşatma; Yüksek'te en net görüntü */
+const hafif = () => phone;
 function hafifUyg() {
-  const h = hafif(), t = h ? THREE.BasicShadowMap: THREE.PCFSoftShadowMap;
+  const h = hafif(), t = phone ? THREE.BasicShadowMap: THREE.PCFSoftShadowMap;
   bloom.enabled = !h || qual < 2;
   grade.uniforms.yu.value = h && qual < 2 ? 1: 0;
   comp.reset(h ? new THREE.WebGLRenderTarget(4, 4, {type: THREE.HalfFloatType}): RT.clone());
@@ -112,7 +112,7 @@ function hafifUyg() {
 function resize() {
   W = innerWidth;
   H = innerHeight;
-  const h = hafif(), d = Math.min(devicePixelRatio || 1, phone ? 1.5: 2) * [1, phone ? .9: .8, .62][qual] * (TST.k == 'yari' ? .5: 1);
+  const h = hafif(), d = Math.min(devicePixelRatio || 1, phone ? 1.5: 2) * (phone ? [1.17, .9, .62]: [1, .8, .62])[qual] * (TST.k == 'yari' ? .5: 1);
   cv.dpr = Math.min(h && qual > 1 ? 1.5: 2, devicePixelRatio || 1);
   cv.width = W * cv.dpr;
   cv.height = H * cv.dpr;
@@ -120,7 +120,7 @@ function resize() {
   gl.setSize(W, H, false);
   comp.setPixelRatio(d);
   comp.setSize(W, H);
-  bloom.setSize(W * d / (h ? 4: 2), H * d / (h ? 4: 2));
+  bloom.setSize(W * d / (phone ? 4: 2), H * d / (phone ? 4: 2));
   U.uRes.value.set(W * d, H * d);
   grade.uniforms.px.value.set(1 / (W * d), 1 / (H * d));
   eye.aspect = W / H

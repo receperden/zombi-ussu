@@ -401,7 +401,7 @@ function draw() {
   /* güneşin olmadığı yerde (karanlık depo) gölgesi de hesaplanmaz */
   sun.shadow.autoUpdate = !phone && cur.si > .004;
   if (phone) sun.shadow.needsUpdate = cur.si > .004 && !(nF++ % (cur.si < .5 ? 4: qual > 1 ? 3: 2))
-  if (hafif() && frameN % 2) torch.shadow.autoUpdate = false;
+  if (hafif() && qual > 0 && frameN % 2) torch.shadow.autoUpdate = false;
   if (TST.k == 'golge') sun.shadow.autoUpdate = sun.shadow.needsUpdate = torch.shadow.autoUpdate = false;
   const g = grade.uniforms;
   if (inv && (dollT -= 1) <= 0) {dollT = phone ? 14: 8; doll()}
