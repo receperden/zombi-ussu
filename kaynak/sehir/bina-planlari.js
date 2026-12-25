@@ -97,6 +97,11 @@ function icKur(b) {
     }
     od.push(pl.th && pl.th[i] || k || pl.oda[0] || 'depo')
   }
+  /* AVM: alet tezgâhı ağır model, bir odada en çok 2; fazlası hafif alet rafı olur */
+  if (G.avm) {
+    const say = {};
+    g.forEach((c, i) => {if (c == '>' && (say[rm[i]] = (say[rm[i]] || 0) + 1) > 2) g[i] = 'İ'})
+  }
   G.ic[b.id] = {g, rm, od, W, H};
   const dk = (k, x, y, r) => G.dk.push([k, b.x + x + .5, b.y + y + .5, r]), duv = c => c == '#' || c == '=',
     PI = Math.PI, bitti = new Set();
