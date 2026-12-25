@@ -3,6 +3,7 @@
 /* k: eşya, c: malzeme, n: kaç tane çıkar, x: yanında gelen mermi, t: hangi sekmede */
 const REC = [{k: 'axe', t: 0, c: {wood: 8, stone: 5}, s: 'Ağaç devirmek için şart.'},
   {k: 'pickaxe', t: 0, c: {wood: 8, metal: 6}, s: 'Taşı parçalayan ağır demir uç.'},
+  {k: 'olta', t: 0, c: {dal: 3, ip: 1}, s: 'Su kenarında sabırla beklersin, akşama balık var.'},
   {k: 'knife', t: 0, c: {metal: 4, bant: 1}, s: 'Hızlı ve sessiz. Arkadan yaklaşana göre.'},
   {k: 'bbat', t: 0, c: {kalas: 2, tutkal: 1}, s: 'Sert ağaçtan, vurduğunu geri savurur.'},
   {k: 'bat', t: 0, c: {bbat: 1, civi: 12}, s: 'Beyzbol sopasına çakılmış paslı çiviler.'},
@@ -71,7 +72,7 @@ const REC = [{k: 'axe', t: 0, c: {wood: 8, stone: 5}, s: 'Ağaç devirmek için 
 const BTB = () => bench && bench.mz ? [4]: [0, 1, 7, 2, 3, 5, 6],
   RTAB = ['Yakın dövüş', 'Ateşli', 'Giyim', 'Sağlık', 'Malzeme', 'Eklenti', 'Silahlarım', 'Tuzak'],
   RANK = ['pan', 'knife', 'axe', 'bbat', 'crowbar', 'machete', 'bat', 'sledge', 'pack0', 'pack1', 'pack2'];
-const STAT = {axe: () => [['+' + MELEE[1].d, 'Hasar'], ['Ağaç', 'keser']],
+const STAT = {olta: () => [['Balık', 'tutar']], axe: () => [['+' + MELEE[1].d, 'Hasar'], ['Ağaç', 'keser']],
   pickaxe: () => [['+' + MELEE[3].d, 'Hasar'], ['Taş', 'kırar']], bat: () => [['+' + MELEE[2].d, 'Hasar']],
   pistol: () =>
     [['+' + GUNS[1].d, 'Hasar'], [(1 / GUNS[1].cd).toFixed(1).replace('.', ','), 'Atış, saniyede'],

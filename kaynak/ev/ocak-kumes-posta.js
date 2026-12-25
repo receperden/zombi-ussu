@@ -30,8 +30,7 @@ function ocAc(e) {
   const ks = kirSu(), kl = ks.reduce((n, q) => n + q[1].su, 0);
   $('tohm').innerHTML = '<h4>Ocakta ne yapalım?<button data-k="" aria-label="Kapat">✕</button></h4><div class="ock">' +
     `<button data-k="su" ${ks.length && can({wood: 1})?'':'disabled'}>${icon('water')}<b>Su kaynat</b><small>${ks.length?lt(kl)+' kirli su':'kirli su yok'}</small></button>` +
-    /* balık henüz haritalarda tutulmuyor: menüde yalnız elinde balık varken görünür */
-    YEMK.filter(k => k != 'pbalik' || total('balik')).map(k =>
+    YEMK.map(k =>
       `<button data-k="${k}" ${ocOlur(k)?'':'disabled'}>${icon(k)}<b>${IT[k].n}</b><small>${YEM[k].su?'havuç, patates, domates, su':Object.entries(YEM[k].c).map(([q,n])=>n+' '+IT[q].n.toLocaleLowerCase('tr')).join(', ')}</small></button>`).join('') +
     '</div><p>Her seferinde 1 odun yakar</p>';
   $('tohm').hidden = false

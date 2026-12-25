@@ -112,7 +112,8 @@ function scene3() {
     add('sedan', -3.2, 39.1, 1, 1.35, {p: 0});
     add('van', 50.8, 38.4, 1, 1.75, {p: 1});
     add('hatch', 50.6, 16.5, 1, .5, {p: 4});
-    G.fireAt = [29.9, 24.9]
+    G.fireAt = [29.9, 24.9];
+    for (const g of G.gol || []) add('golet', g.x / T, g.y / T, 1, 0, {t: WHITE, big: 1, nao: 1})
   }
   if (K == 'yol') yolSus(add, lit, mv, add0);
   if (K == 'forest') {

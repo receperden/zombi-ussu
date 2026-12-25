@@ -35,7 +35,7 @@ function dagit(k) {
   const {w, h} = G, bos = (x, y, m) => {
     for (let a = -m; a <= m; a++) for (let b = -m; b <= m; b++) {
       const e = at(x + a, y + b);
-      if (a || b ? e && (!e.nat || m > 1 && (e.t == 'tree' || e.t == 'rock')): e || S.fl[(x + a) + ',' + (y + b)])
+      if (a || b ? e && (!e.nat || e.t == 'low' || m > 1 && (e.t == 'tree' || e.t == 'rock')): e || S.fl[(x + a) + ',' + (y + b)])
         return 0;
       if (S.fl[(x + a) + ',' + (y + b)]) return 0
     }
@@ -148,7 +148,7 @@ function regrow() {
       return true;
     for (let a = -2; a < 3; a++) for (let b = -2; b < 3; b++) {
       const e = at(x + a, y + b);
-      if (e && !e.nat || S.fl[(x + a) + ',' + (y + b)]) return true
+      if (e && (!e.nat || e.t == 'low') || S.fl[(x + a) + ',' + (y + b)]) return true
     }
     n--;
     t ? ky--: tr--;

@@ -447,7 +447,7 @@ function buildBench() {
   const lib0 = (p, k) => {
     for (const q of LIB[k]) A(p, q.g, q.m)
   };
-  const POSE = {shotgun: [-PI / 2, PI / 2, 0, .7], sniper: [-PI / 2, PI / 2, 0, .74],
+  const POSE = {olta: [-PI / 2, PI / 2, 0, .8], shotgun: [-PI / 2, PI / 2, 0, .7], sniper: [-PI / 2, PI / 2, 0, .74],
     rifle: [-PI / 2, PI / 2, 0, .68], knife: [-PI / 2, PI / 2, 0, .34], machete: [-PI / 2, PI / 2, 0, .56],
     bbat: [-PI / 2, PI / 2, 0, .62], crowbar: [-PI / 2, PI / 2, 0, .58], sledge: [-PI / 2, PI / 2, 0, .56],
     pan: [0, PI / 2, 0, .5], axe: [-PI / 2, PI / 2, 0, .56], pickaxe: [-PI / 2, PI / 2, 0, .5, .36],

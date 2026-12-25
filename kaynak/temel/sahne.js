@@ -45,6 +45,7 @@ function scene(kind, arg) {
       const e = nat(x, y, NT[t] == 'ore' ? 'rock': NT[t], YRD[NT[t]] ? 1: n);
       if (e) e.v = Math.min(v, .999)
     }
+    golEv();
     if (!S.dg) dagit(0);
     if (!S.cali) caliSac();
     if (!S.c30) caliAz(30);

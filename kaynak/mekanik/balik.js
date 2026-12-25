@@ -6,6 +6,29 @@ const golKoy = (x, y, rx, ry, h = 0) => (G.gol = G.gol || []).push({t: 'golet', 
 /* denge: basılı tutunca yeşil alan (p) yükselir, bırakınca iner. Balık (h) içinde kaldıkça halka dolar, dışında boşalır.
    kal, in: hızlanma; sur: sürtünme; bol: yeşil alanın yarı boyu, hz: balığın hızı ([küçük, büyük balık]); al, ver: saniyede kazanç, kayıp */
 const BLD = {kal: 2, in: 1.7, sur: 1.9, bol: [.17, .14], hz: [.32, .4], al: .21, ver: .22, bas: .35, alis: .8};
+/* evdeki gölet arsanın sol üst köşesinde durur. Oyuncunun yapısı varsa sıradaki köşeye geçer; yer bir kez seçilir (S.gol) */
+const GOLEV = [[6.5, 6], [41.5, 27], [41, 5], [7, 21]];
+function golEv() {
+  const K = ([a, b]) => {
+    const l = [];
+    for (let x = Math.floor(a - 4); x <= a + 4; x++) for (let y = Math.floor(b - 3); y <= b + 3; y++)
+      if (((x + .5 - a) / (GOLR[0] + .35)) **2 + ((y + .5 - b) / (GOLR[1] + .35)) **2 < 1) l.push([x, y]);
+    return l
+  }, bos = q => K(q).every(([x, y]) => !(at(x, y) && !at(x, y).nat) && !S.fl[x + ',' + y]);
+  const q = [S.gol, ...GOLEV].find(q => q && bos(q));
+  if (!q) return;
+  S.gol = q;
+  for (const [x, y]of K(q)) {
+    /* suyun dibindeki ağaç ve kaya taşların içine girmesin */
+    for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) {
+      const e = at(x + a, y + b);
+      if (e && (e.t == 'tree' || e.t == 'rock')) set(e.x, e.y, null)
+    }
+    set(x, y, null);
+    blk(x, y, 1)
+  }
+  golKoy(q[0] * T, q[1] * T, GOLR[0] * T, GOLR[1] * T)
+}
 /* sergide olta ödünç, tutulan balık çantaya girmez */
 const blOltam = () => G.kind == 'sergi' || cnt(S.bag, 'olta') > 0;
 function blYakin(m) {
