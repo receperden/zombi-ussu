@@ -479,6 +479,20 @@ function avKat(L) {
     for (let y = 1; y < AH - 1; y++)
       for (let x = 1; x < AW - 1; x++) if (g[y][x] == '.' && !Z[y * AW + x]) g[y][x] = 'B'
   }
+  /* önüne eşya gelen kapı: o eşya kalkar, kapı barikatla tutulur (avKapBar kurar) */
+  const kpb = [];
+  for (let y = 1; y < AH - 1; y++) for (let x = 1; x < AW - 1; x++) {
+    if (g[y][x] != '+') continue;
+    const d = [[1, 0], [-1, 0], [0, 1], [0, -1]].find(([a, b]) => !'.+:#=~'.includes(g[y + b][x + a]));
+    if (!d) continue;
+    const [a, b] = d, yer = [-1, 0, 1].filter(u => {
+      const X = x + a + (b ? u: 0), Y = y + b + (a ? u: 0);
+      if ('#=~+:$'.includes(g[Y][X])) return 0;
+      g[Y][X] = '.';
+      return 1
+    });
+    kpb.push({x, y, a, b, yer, od: od.find(o => x + a >= o.x && x + a < o.x + o.w && y + b >= o.y && y + b < o.y + o.h)})
+  }
   /* iki karelik eşyanın tek kalan yarısını kaldır */
   {
     const bt = new Set;
@@ -496,5 +510,5 @@ function avKat(L) {
       .sort((a, b) => a.w * a.h - b.w * b.h)[0] || {};
     g[y][x] = /kafe|lokanta/.test(o.tip) ? (x % 8 < 4 ? 'F': 'C'): o.k == 'yemek' || o.no == 49 ? 'C': o.k == 'personel' ? 'w': 'P'
   }
-  return {g, od}
+  return {g, od, kpb}
 }

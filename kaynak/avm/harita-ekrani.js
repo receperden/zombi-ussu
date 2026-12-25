@@ -112,7 +112,7 @@ function avTaban(g, L, s, ax, ay, aw, ah, cat = 0, seed = 5) {
     }
     for (let y = 0; y < AH; y++) for (let x = 0; x < AW; x++) {
       const c = q[y][x], X = Bx + x, Y = By + y;
-      if (c == '#') F('#d2c7ad', X + .04, Y + .04, .94, .94);
+      if (c == '#' || c == '+' && avB['A' + L].kpb.has(x + ',' + y)) F('#d2c7ad', X + .04, Y + .04, .94, .94);
         else if (c == '=') F('#7fb0bd', X, Y + .0, 1, 1), F('#2a3c42', X + .3, Y + .3, .4, .4);
           else if (c == ':' || c == '+')
             F('#e08a32', X + .05, Y + .05, .9, .9), c == ':' && F('#8a5420', X + .25, Y + .25, .5, .5)

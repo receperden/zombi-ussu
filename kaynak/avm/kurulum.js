@@ -36,11 +36,11 @@ const avOd = [], avP = {}, avB = {};
 function avHaz() {
   if (avP.A1) return;
   for (const L of[0, 1, 2]) {
-    const {g, od} = avKat(L), id = 'A' + L, th = {}, no = new Int16Array(AW * AH).fill(-1);
+    const {g, od, kpb} = avKat(L), id = 'A' + L, th = {}, no = new Int16Array(AW * AH).fill(-1);
     od.forEach((o, i) => {
       for (let y = o.y; y < o.y + o.h; y++) for (let x = o.x; x < o.x + o.w; x++) no[y * AW + x] = i
     });
-    avOd[L] = {od, no, g};
+    avOd[L] = {od, no, g, kpb};
     const GK2 = {koridor: 'avKor', servis: 'depo', merdiven: 'depo', asansor: 'depo', teknik: 'avTek',
       personel: 'camasir', otopark: 'avOto', lobi: 'avLobi', yemek: 'avYemek', ofis: 'ofis', depo: 'depo',
       mutfak: 'mutfak', wc: 'wc', fuaye: 'fuaye', salonS: 'salonS'},
@@ -72,7 +72,7 @@ function avHaz() {
       if (c == 'e' && o.lt) return o.lt == 'mutfak' ? 'elk': o.lt;
       return lt == '*' ? 'avm': lt
     }};
-    avB[id] = {id, kt: L, n: L == 1 ? 'Alışveriş merkezi': '', x: AVX, y: AVY[L], w: AW, h: AH, H: 5, hc: 5,
+    avB[id] = {id, kt: L, kpb: new Set(kpb.map(k => k.x + ',' + k.y)), n: L == 1 ? 'Alışveriş merkezi': '', x: AVX, y: AVY[L], w: AW, h: AH, H: 5, hc: 5,
       st: 'avm', c: [.8, .8, .78], in: 'avm', az: 1.9, tab: L == 1 ? 'ALIŞVERİŞ MERKEZİ': '',
       d: L == 1 ?
         [['s', 77], ['s', 79], ['s', 81], ['s', 83], ['n', 77], ['n', 79], ['n', 81], ['n', 83], ['n', 5],

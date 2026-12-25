@@ -44,6 +44,7 @@ function avmPlan() {
   }
   avEk();
   if (G.ek2) avSiper();
+  avKapBar();
   odaModel();
   avBow();
   avWc();
