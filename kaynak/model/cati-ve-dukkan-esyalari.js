@@ -198,7 +198,7 @@ function evIkon() {
     z0 = U.uP.value.z;
   U.uP.value.z = -99;
   for (const k of[...SEBK, ...SEBK.map(k => 't' + k), 'yumurta', 'pet', 'kpat', 'kmis', 'omlet', 'corba', 'plan',
-    'akagit', 'yaprak', 'kapan', 'tbomba', 'bronz', 'demir', 'altin', 'olta', 'balik']) {
+    'akagit', 'yaprak', 'kapan', 'tbomba', 'bronz', 'demir', 'altin', 'olta', 'balik', 'pbalik']) {
     const g = new THREE.Group();
     for (const p of LIB['i_' + k]) g.add(new THREE.Mesh(p.g, p.m));
     g.rotation.y = k[0] == 't' && SEB[k.slice(1)] ? .28: .3;

@@ -5,7 +5,8 @@ const SERGI = [["SON EKLENENLER",
   [["sg_bronz", "Bronz kayası"], ["sg_demir", "Demir kayası"], ["sg_altin", "Altın kayası"], ["sg_ibronz", "Bronz"],
     ["sg_idemir", "Demir"], ["sg_ialtin", "Altın"], ["sg_sera", "Mor yaprak serası"], ["sg_tarla", "Mor yaprak tarlası"],
     ["sg_mor", "Mor yaprak bitkisi"], ["sg_imor", "Mor yaprak"], ["sg_tmor", "Mor yaprak tohumu"],
-    ["golet", "Balık göleti (dene)"], ["sg_olta", "Olta"], ["sg_balik", "Çiğ balık"]],
+    ["golet", "Balık göleti (dene)"], ["sg_olta", "Olta"], ["sg_balik", "Çiğ balık"],
+    ["sg_pbalik", "Pişmiş balık"]],
   400],
   ["YERİNE GELENLER",
   [["tupKafes", "Tüp dolabı"], ["lastikY", "Lastik yığını"], ["kirikT", "Kırık tahtalar"],
@@ -185,6 +186,7 @@ function sergiParca() {
   kur('sg_imor', [['i_mor', 0, .12, 0, 0, .6]]);
   kur('sg_olta', [['i_olta', 0, .05, 0]]);
   kur('sg_balik', [['balikE', 0, .12, 0, PI / 2, 2]]);
+  kur('sg_pbalik', [['i_pbalik', 0, .02, 0, 0, .7]]);
   kur('sg_tmor', [['i_tmor', 0, 0, 0, .28, .7]])
 }
 /* yerleşim: boyuna göre yan yana, 56 kare genişlikte sıralar */

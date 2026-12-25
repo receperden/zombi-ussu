@@ -1,12 +1,12 @@
 /* KONU: Yemek pişirme, yumurta, lamba, posta kutusu */
 /* ==== ocak ==== */
 {
-  /* yatay telefonda altısı tek sıraya sığar */
+  /* yatay telefonda hepsi tek sıraya sığar */
   const st = document.createElement('style');
-  st.textContent = '@media(orientation:landscape){#tohm .ock{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}#tohm .ock button{width:auto;min-width:0}}';
+  st.textContent = '@media(orientation:landscape){#tohm:has(.ock){max-width:min(580px,calc(100vw - 130px))}#tohm .ock{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}#tohm .ock button{width:auto;min-width:0}}';
   document.head.append(st)
 }
-const YEM = {pet: {c: {meat: 1}}, kpat: {c: {patates: 1}}, kmis: {c: {misir: 1}},
+const YEM = {pet: {c: {meat: 1}}, pbalik: {c: {balik: 1}}, kpat: {c: {patates: 1}}, kmis: {c: {misir: 1}},
   omlet: {c: {yumurta: 2}}, corba: {c: {havuc: 1, patates: 1, domates: 1}, su: 1}},
   YEMK = Object.keys(YEM), PISS = 20;
 function ocHal(e) {return !e.oc ? '': ZMN() - e.oc.T < PISS * 1e3 ? 'pis': 'hazir'}
@@ -30,7 +30,8 @@ function ocAc(e) {
   const ks = kirSu(), kl = ks.reduce((n, q) => n + q[1].su, 0);
   $('tohm').innerHTML = '<h4>Ocakta ne yapalım?<button data-k="" aria-label="Kapat">✕</button></h4><div class="ock">' +
     `<button data-k="su" ${ks.length && can({wood: 1})?'':'disabled'}>${icon('water')}<b>Su kaynat</b><small>${ks.length?lt(kl)+' kirli su':'kirli su yok'}</small></button>` +
-    YEMK.map(k =>
+    /* balık henüz haritalarda tutulmuyor: menüde yalnız elinde balık varken görünür */
+    YEMK.filter(k => k != 'pbalik' || total('balik')).map(k =>
       `<button data-k="${k}" ${ocOlur(k)?'':'disabled'}>${icon(k)}<b>${IT[k].n}</b><small>${YEM[k].su?'havuç, patates, domates, su':Object.entries(YEM[k].c).map(([q,n])=>n+' '+IT[q].n.toLocaleLowerCase('tr')).join(', ')}</small></button>`).join('') +
     '</div><p>Her seferinde 1 odun yakar</p>';
   $('tohm').hidden = false

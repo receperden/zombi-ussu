@@ -54,7 +54,7 @@ const MTC = c => c.metal > 4 ? {...c, metal: Math.round(c.metal * .75)}: c;
 const STO = {rack: {w: 7, h: 4, m: 3},
   fridge: {w: 5, h: 5, m: 3,
     only: ['food', 'water', 'ksu', 'meat', 'fasulye', 'ton', 'makarna', 'ekmek', 'cips', 'cikolata', 'gazoz', 'enerji',
-      'meyve', 'domates', 'patates', 'havuc', 'misir', 'yumurta', 'pet', 'kpat', 'kmis', 'omlet', 'corba']},
+      'meyve', 'domates', 'patates', 'havuc', 'misir', 'yumurta', 'pet', 'kpat', 'kmis', 'omlet', 'corba', 'balik', 'pbalik']},
   ward: {w: 6, h: 4, m: 3}, msandik: {w: 8, h: 6, m: 4}, kitaplik: {w: 6, h: 4, m: 3}, mraf: {w: 8, h: 5, m: 3},
   cop: {w: 5, h: 3, m: 5}},
   D4 = [[1, 0], [0, -1], [-1, 0], [0, 1]], WLV = [1, 3, 4];

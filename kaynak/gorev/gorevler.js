@@ -1,6 +1,6 @@
 /* KONU: Fiyatlar, itibar, görevler ve ödüller */
 /* ==== PARA, ALIŞVERİŞ, GÖREV ==== */
-const FYT = {wood: 4, stone: 4, metal: 10, cloth: 8, food: 30, water: 25,
+const FYT = {pbalik: 48, wood: 4, stone: 4, metal: 10, cloth: 8, food: 30, water: 25,
   band: 35, ammo: 4, pick: 30, axe: 120, bat: 140, pistol: 600, smg: 1500, meat: 30, pickaxe: 150, helmet: 450,
   vest: 900, pants: 380, pack0: 160, pack1: 420, pack2: 950, belt: 260, shotgun: 1700, sniper: 4200, rifle: 3600,
   knife: 90, machete: 260, bbat: 110, crowbar: 140, sledge: 230, pan: 60, fasulye: 28, ton: 24, makarna: 32,
