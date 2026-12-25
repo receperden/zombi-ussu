@@ -197,7 +197,7 @@ function evIkon() {
   const was = gl.getRenderTarget(), cc = gl.getClearColor(new THREE.Color()).clone(), ca = gl.getClearAlpha(),
     z0 = U.uP.value.z;
   U.uP.value.z = -99;
-  for (const k of[...SEBK, ...SEBK.map(k => 't' + k), 'kmor', 'yumurta', 'pet', 'kpat', 'kmis', 'omlet', 'corba', 'plan',
+  for (const k of[...SEBK, ...SEBK.map(k => 't' + k), 'yumurta', 'pet', 'kpat', 'kmis', 'omlet', 'corba', 'plan',
     'akagit', 'yaprak', 'kapan', 'tbomba']) {
     const g = new THREE.Group();
     for (const p of LIB['i_' + k]) g.add(new THREE.Mesh(p.g, p.m));

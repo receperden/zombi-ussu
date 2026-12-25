@@ -40,7 +40,6 @@ function evYazi(e) {
     return !h ? 'Ocağı kullan':
       h == 'pis' ? `${e.oc.L ? 'Kaynıyor': 'Pişiyor'}, ${Math.max(1,Math.ceil(PISS-(ZMN()-e.oc.T)/1e3))} sn`: e.oc.L ? 'Temiz suyu al': 'Yemeği al'
   }
-  if (e.t == 'kask') return kasYazi(e);
   if (e.t == 'kumes') {const n = yumN(e.of || e); return n ? `Yumurta topla (${n})`: 'Yumurta yok'}
   const h = tarHal(e);
   return h == 'ek' ? 'Tohum ek':

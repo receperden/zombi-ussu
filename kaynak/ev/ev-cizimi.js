@@ -121,14 +121,6 @@ function ekMasa(e, x, z, ht) {
     const X = x - Math.sin(r) * .18, Z = z - Math.cos(r) * .18;
     ao(X, Z, .8);
     put('lamba' + (e.on && !capt ? 1: 0), X, 0, Z, r, 1, 1, 1, 0, 0, ht)
-  } else if (e.t == 'kask') {
-    const X = x - Math.sin(r) * .16, Z = z - Math.cos(r) * .16, h = gho ? '': capt ? 'hazir': kasHal(e);
-    ao(X, Z, 1.1, .6, r);
-    put('kask', X, 0, Z, r, 1, 1, 1, 0, 0, ht);
-    if (h) for (let i = 0, m = Math.ceil((capt ? 8: e.oc.n) / 2); i < m; i++) {
-      const u = -.3 + i * .2;
-      put(h == 'kur' ? 'asMor': 'asKmor', X + Math.cos(r) * u, 1.06, Z - Math.sin(r) * u, r + i * 1.3)
-    }
   } else if (e.t == 'ocak') {
     const X = x - Math.sin(r) * .1, Z = z - Math.cos(r) * .1, h = gho || capt ? '': ocHal(e);
     ao(X, Z, 1.4, 1.2, r);

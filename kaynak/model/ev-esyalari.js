@@ -429,15 +429,6 @@
     for (let i = 0; i < 5; i++) q.yp(0, 0, 0, -1.2 + i * .6, .95, .27, 1.05 + i % 2 * .15, .2, MORR[i % 3], .2);
     q.sp(0, -.18, 0, .22, .04, '#6b5a4a')
   });
-  const demet = (q, R0) => {
-    for (let i = 0; i < 11; i++)
-      q.yp(0, -.05, 0, i * 1.9, .34 + q.rn() * .08, .045, -1.15 - i % 3 * .13, .05, R0[i % 3], .4);
-    q.gm(new THREE.CylinderGeometry(.03, .035, .07, 8), 0, -.05, 0, '#cbb88a');
-    q.sp(0, -.03, 0, .06, .007, '#cbb88a')
-  };
-  bk('asMor', q => demet(q, MORR));
-  bk('asKmor', q => demet(q, ['#5b3f58', '#6d4a55', '#4c3550']));
-  bk('i_kmor', q => demet(q, ['#6a4766', '#7f5660', '#573c5c']));
   for (const k of SEBK) bk('i_t' + k, q => {
     const B2 = new THREE.BoxGeometry(1, 1, 1),
       c = {domates: '#b23a2a', havuc: '#cf7a2c', patates: '#a07c4a', misir: '#d0a733', mor: '#7d4a9e'}[k];

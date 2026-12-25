@@ -11,7 +11,7 @@ const AGAC = (() => {
       A('malz', D('Yapı', A('fence', A('citkapi'), A('pencere', A('spike')))),
         D('Depolama', A('kitaplik', A('ward', L('fridge')), A('rack', A('mraf', L('msandik')), A('cop')))),
         D('Mobilya', A('bed', A('sofa', L('radyo')), A('ocak', A('sebil')))),
-        D('Tarım', A('tarla', A('varil', L('sera', A('kask'))), A('kumes'))), D('Güvenlik', A('dtelli')),
+        D('Tarım', A('tarla', A('varil', L('sera')), A('kumes'))), D('Güvenlik', A('dtelli')),
         D('Dekorasyon', A('hali', A('perde'), A('tablo', A('lamba'))))))]},
     {id: 'bench', n: 'Çalışma masası',
       a: [D('Yakın dövüş',
