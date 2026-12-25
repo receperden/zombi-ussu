@@ -401,9 +401,10 @@ function draw() {
   /* güneşin olmadığı yerde (karanlık depo) gölgesi de hesaplanmaz */
   sun.shadow.autoUpdate = !phone && cur.si > .004;
   if (phone) sun.shadow.needsUpdate = cur.si > .004 && !(nF++ % (cur.si < .5 ? 4: qual > 1 ? 3: 2))
+  if (TST.k == 'golge') sun.shadow.autoUpdate = sun.shadow.needsUpdate = torch.shadow.autoUpdate = false;
   const g = grade.uniforms;
   if (inv && (dollT -= 1) <= 0) {dollT = phone ? 14: 8; doll()}
-  sight(1 / 60);
+  if (TST.k != 'gorus') sight(1 / 60);
   {
     const f = G.flash, q = f ? time - f.t: 9, v = g.pf.value;
     v.w = 0;
@@ -418,8 +419,8 @@ function draw() {
   g.tint.value.fromArray(cur.tint);
   g.sat.value = cur.sat * (1 - .2 * (G.kind == 'home' ? YG.k: 0));
   if (isR) isitCiz();
-  comp.render();
-  overlay()
+  if (TST.k != 'ucboyut') comp.render();
+  if (TST.k != 'yazi') overlay()
 }
 function rr(x, y, w, h, r, f) {
   c.fillStyle = f;

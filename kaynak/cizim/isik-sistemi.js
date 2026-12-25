@@ -77,6 +77,11 @@ if(miO.z>0.){vec3 mQ=cameraPosition-vViewPosition*mat3(viewMatrix)+normal*mat3(v
       'getPointDirectLightIrradiance( pointLight, geometry, directLight );\n#if UNROLLED_LOOP_INDEX == 0\ndirectLight.color*=miV;\n#elif UNROLLED_LOOP_INDEX == 2\ndirectLight.color*=mix(1.,miV,miF.w);\n#endif\n');
     C.lights_fragment_maps += '\n#if defined( STANDARD ) && defined( RE_IndirectSpecular )\nradiance*=miD;iblIrradiance*=miD;\n#endif\n'
   }
+  /* sönük, menzil dışı ya da gölgede kalan ışığın parlaklık hesabı atlanır; görüntü aynı kalır (telefonda ekran kartını rahatlatır) */
+  if (C.lights_fragment_begin.split('RE_Direct( directLight, geometry, material, reflectedLight );').length != 4)
+    throw Error('isik parcasi: RE_Direct');
+  C.lights_fragment_begin = C.lights_fragment_begin.replaceAll('RE_Direct( directLight, geometry, material, reflectedLight );',
+    'if(directLight.color!=vec3(0.)){RE_Direct( directLight, geometry, material, reflectedLight );}');
   C.lights_fragment_begin += `
 #if defined( STANDARD ) && defined( RE_IndirectDiffuse )
 irradiance*=miD;

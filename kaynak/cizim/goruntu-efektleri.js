@@ -89,7 +89,7 @@ function sight(dt) {
 function resize() {
   W = innerWidth;
   H = innerHeight;
-  const d = Math.min(devicePixelRatio || 1, phone ? 1.5: 2) * [1, .8, .62][qual];
+  const d = Math.min(devicePixelRatio || 1, phone ? 1.5: 2) * [1, .8, .62][qual] * (TST.k == 'yari' ? .5: 1);
   cv.dpr = Math.min(2, devicePixelRatio || 1);
   cv.width = W * cv.dpr;
   cv.height = H * cv.dpr;

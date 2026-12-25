@@ -104,6 +104,7 @@ function olcRapor(kisa) {
       `Üçgen: ${Math.round(h.uc/h.n/1e3)}k (en çok ${Math.round(h.ucM/1e3)}k) · çizim emri ${Math.round(h.ci/h.n)} (en çok ${h.ciM})`,
       `Canlı en çok: ${h.can} · geometri ${h.geo} · doku ${h.dok}`, `20 sn'lik FPS: ${h.sn.join(' ')||'kısa sürdü'}`)
   }
+  if (OLC.test) L.push('', `[Otomatik test] ${OLC.test[0]}`, ...OLC.test.slice(1));
   if (!Object.keys(OLC.h).length) L.push('', 'Henüz veri yok: raporu kapatıp biraz oyna.');
   const u = [...OLC.uz].sort((a, b) => b.ms - a.ms).slice(0, 10);
   L.push('', '[Takılmalar]', u.length ? '': 'yok');
@@ -155,12 +156,14 @@ function olcGoster() {
       s.textContent = ok ? 'Kopyalandı. Şimdi sohbete yapıştır.': 'Kopyalanamadı. Yazıya basılı tutup tümünü seç, kopyala.'
     }
     if (b == 'pay') try {await navigator.share({title: 'Hız raporu', text: a.value})} catch {}
+    if (b == 'tst') {k.hidden = true; last = performance.now(); tstBasla(); return }
     if (b == 'sil') {
       OLC.h = {};
       OLC.uz = [];
       OLC.kal = [];
       OLC.hata = [];
       OLC.once = null;
+      OLC.test = null;
       OLC.kay = 0;
       a.value = olcRapor();
       s.textContent = 'Sıfırlandı. Kapatıp oynamaya başla.'
