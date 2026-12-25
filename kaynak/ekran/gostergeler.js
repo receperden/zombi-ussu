@@ -96,7 +96,7 @@ function hud() {
                 e.sb != null ? suAcik(e) ? 'Şişeyi doldur': 'Sebilden iç':
                   P.auto ? 'Bırak':
                     e.nat && isRes(e) ?
-                      (hasTool(toolOf(e)) ? e.t == 'tree' ? 'Ağacı kes': e.t == 'ore' ? 'Madeni kır': 'Taşı kır':
+                      (hasTool(toolOf(e)) ? e.t == 'tree' ? 'Ağacı kes': e.t == 'ore' ? MINR[e.mn || 'demir'].ad: 'Taşı kır':
                         e.t == 'tree' ? 'Balta gerekli': 'Kazma gerekli'):
                       e.k == 'c' ? 'Üstünü ara':
                         e.sil ? 'Levyeyi al':

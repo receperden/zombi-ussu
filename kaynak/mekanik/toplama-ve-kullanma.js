@@ -32,7 +32,8 @@ function chopAt(b) {
 }
 function chopHit(b) {
   if (at(b.x, b.y) != b) return;
-  const tr = b.t == 'tree', or = b.t == 'ore', k = tr ? 'wood': or ? 'metal': 'stone',
+  const tr = b.t == 'tree', or = b.t == 'ore', mk = or ? b.mn || 'demir': '', mr = MINR[mk],
+    k = tr ? 'wood': or && !mr.az ? mk: 'stone',
     a = Math.atan2(cx(b) - P.x, cy(b) - P.y), hx = cx(b) - Math.sin(a) * (tr ? 9: 16),
     hy = cy(b) - Math.cos(a) * (tr ? 9: 16);
   if (tr && b.hd == null) for (let i = 0; i < 5; i++) {
@@ -45,7 +46,7 @@ function chopHit(b) {
   hark(P.x, P.y, 230, P);
   snd(tr ? 'balta': or ? 'maden': 'kazma');
   puff(hx, hy - 14, tr ? '#d9a866': '#b9b5aa', tr ? 7: 8);
-  puff(tr ? cx(b): hx, (tr ? cy(b): hy) - 14, tr ? '#5f7f3a': or ? '#ffb04a': '#ffd98a', tr ? 4: or ? 6: 3);
+  puff(tr ? cx(b): hx, (tr ? cy(b): hy) - 14, tr ? '#5f7f3a': or ? mr.renk: '#ffd98a', tr ? 4: or ? 6: 3);
   if (!calm) shake = Math.max(shake, tr ? 1.5: 2.5);
   if (!gain(k, 1, cx(b), cy(b) - 34)) {P.auto = null; return }
   b.n -= .8;
@@ -53,7 +54,7 @@ function chopHit(b) {
   set(b.x, b.y, null);
   G.field = null;
   P.auto = null;
-  if (or) {gain(k, 2, cx(b), cy(b) - 52); gain('stone', 3, cx(b), cy(b) - 70)} else {
+  if (or) {gain(mk, mr.son, cx(b), cy(b) - 52); gain('stone', 3, cx(b), cy(b) - 70)} else {
     gain(k, 3, cx(b), cy(b) - 52);
     if (b.t == 'tree') {
       const n = give('dal', 3);

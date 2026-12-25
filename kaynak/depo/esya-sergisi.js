@@ -1,6 +1,12 @@
 /* KONU: Bütün dekorların dizildiği deneme yolu */
 /* ---- eşya sergisi: geniş asfalt yolda bütün dekorlar ---- */
-const SERGI = [["YERİNE GELENLER",
+/* yeni eklenen her şey önce SON EKLENENLER bölümüne konur. sg_ ile başlayanlar sergiParca içinde kurulur */
+const SERGI = [["SON EKLENENLER",
+  [["sg_bronz", "Bronz kayası"], ["sg_demir", "Demir kayası"], ["sg_altin", "Altın kayası"], ["sg_ibronz", "Bronz"],
+    ["sg_idemir", "Demir"], ["sg_ialtin", "Altın"], ["sg_sera", "Mor yaprak serası"], ["sg_tarla", "Mor yaprak tarlası"],
+    ["sg_mor", "Mor yaprak bitkisi"], ["sg_imor", "Mor yaprak"], ["sg_tmor", "Mor yaprak tohumu"]],
+  400],
+  ["YERİNE GELENLER",
   [["tupKafes", "Tüp dolabı"], ["lastikY", "Lastik yığını"], ["kirikT", "Kırık tahtalar"],
     ["balya", "Saman balyası"], ["avKazan0", "Su kazanı"], ["avKazan1", "Makine dolabı"], ["avKazan2", "Su pompası"],
     ["tezgahAlet", "Alet tezgahı"], ["reyon1", "Manav kasaları dolu"], ["reyon2", "Manav kasaları yarım"],
@@ -161,9 +167,27 @@ async function sergiYukle() {
   }).catch(e => {sergiY = null; throw e});
   return sergiY
 }
+/* birkaç modelden kurulan sergi parçaları: [model, x, y, z, dönüş, boy] */
+function sergiParca() {
+  if (LIB.sg_sera) return;
+  const PI = Math.PI, kur = (ad, L) => {
+    LIB[ad] = L.flatMap(([k, x = 0, y = 0, z = 0, r = 0, s = 1]) => LIB[k].map(p => ({...p,
+      g: p.g.clone().applyMatrix4(new THREE.Matrix4().compose(new V3(x, y, z),
+        new THREE.Quaternion().setFromAxisAngle(new V3(0, 1, 0), r), new V3(s, s, s)))})))
+  }, tarla = [['tarT1'], ...DIR.map(d => ['tarK', 0, 0, 0, d[2]]),
+    ...EKN.mor.flatMap(([a, b], i) => [['e_mor', a, .12, b, i * 1.7], ['m_mor', a, .12, b, i * 1.7]])];
+  for (const k in MINR) {kur('sg_' + k, [['ore_' + k + 1, 0, 0, 0, .6, 1.4]]); kur('sg_i' + k, [['i_' + k, 0, 0, 0, 0, .6]])}
+  kur('sg_tarla', tarla);
+  kur('sg_sera', [...tarla, ['serC'], ['serY'], ['serY', 0, 0, 0, PI], ['serU'], ['serU', 0, 0, 0, PI],
+    ...[-.5, .5].flatMap(a => [-.5, .5].map(b => ['serD', a, 0, b]))]);
+  kur('sg_mor', [['e_mor', 0, 0, 0, 0, 1.6], ['m_mor', 0, 0, 0, 0, 1.6]]);
+  kur('sg_imor', [['i_mor', 0, .12, 0, 0, .6]]);
+  kur('sg_tmor', [['i_tmor', 0, 0, 0, .28, .7]])
+}
 /* yerleşim: boyuna göre yan yana, 56 kare genişlikte sıralar */
 function sergiPlan() {
   if (sergiP) return sergiP;
+  sergiParca();
   const it = [], bas = [];
   let y = 9, no = 0;
   const box = new THREE.Box3(), v = new V3(), EN = 54;

@@ -22,6 +22,7 @@
  "silah/mermi.js",
  "silah/dovus.js",
  "mekanik/toplama-ve-kullanma.js",
+ "mekanik/maden.js",
  "ev/tarla-su-radyo.js",
  "mekanik/olum.js",
  "mekanik/kanama.js",

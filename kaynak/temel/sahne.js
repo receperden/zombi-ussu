@@ -71,6 +71,7 @@ function scene(kind, arg) {
     scatter('bush', 24, 1);
     scatter('crate', 10, 1)
   }
+  madenKur(kind);
   if (kind == 'market') {
     // market binası + otopark
     for (let x = 5; x < 27; x++)

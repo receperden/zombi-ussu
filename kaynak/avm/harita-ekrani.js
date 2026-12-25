@@ -192,7 +192,7 @@ function avTaban(g, L, s, ax, ay, aw, ah, cat = 0, seed = 5) {
         }
       }
         else if (e.t == 'bush') F('#46552c', e.x + .1, e.y + .1, .8, .8);
-          else if (e.t == 'rock') F('#77736a', e.x + .1, e.y + .1, .8, .8)
+          else if (e.t == 'rock' || e.t == 'ore') F('#77736a', e.x + .1, e.y + .1, .8, .8)
     }
     const ar = (x, z, r, L, W, c) => {
       g.save();

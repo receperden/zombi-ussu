@@ -458,5 +458,6 @@
     }
   });
   for (const k in {ev: 1, mutfak: 1, shelf: 1, crate: 1})
-    SEBK.forEach(q => EKL[k].push(SEB[q].ot ? ['t' + q, 1, 1, .012]: ['t' + q, 1, 2, k == 'ev' ? .045: .03]));
+    /* mor yaprak tohumu şimdilik hiçbir yerden çıkmaz, bitki yalnız Eşya sergisinde */
+    SEBK.forEach(q => SEB[q].ot || EKL[k].push(['t' + q, 1, 2, k == 'ev' ? .045: .03]));
 }

@@ -175,30 +175,40 @@ for (let i = 1; i < 7; i++) LIB['kaya' + i] = LIB['rock' + i].map(p => {
   m.customProgramCacheKey = () => 'kaya';
   return {...p, m}
 });
-/* maden: kayanın yüzeyine gömülü paslı ve parlak demir parçaları */
-for (let i = 1; i < 7; i++) {
-  let sd = i * 7919;
-  const rn = () => (sd = sd * 16807 % 2147483647) / 2147483647, g = LIB['rock' + i][0].g.toNonIndexed(),
-    p = g.attributes.position, n = p.count / 3, A = [], B = [], a = new V3(), b = new V3(), c = new V3(),
-    N = new V3(), q = new THREE.Quaternion(), sp = [];
-  for (let t = 0; t < 900 && A.length + B.length < 17; t++) {
-    const f = (rn() * n | 0) * 3;
-    a.fromBufferAttribute(p, f);
-    b.fromBufferAttribute(p, f + 1);
-    c.fromBufferAttribute(p, f + 2);
-    N.copy(b).sub(a).cross(c.clone().sub(a)).normalize();
-    const o = a.clone().add(b).add(c).divideScalar(3);
-    if (o.y < .1 || N.y < -.05 || sp.some(s => s.distanceTo(o) < .13)) continue;
-    sp.push(o);
-    const s = .045 + rn() * .05;
-    q.setFromUnitVectors(new V3(0, 1, 0), N).multiply(new THREE.Quaternion().setFromAxisAngle(new V3(0, 1, 0),
-      rn() * 6));
-    (rn() < .55 ? A: B).push([new THREE.DodecahedronGeometry(1, 0),
-      new THREE.Matrix4().compose(o, q, new V3(s * (1 + rn() * 1.1), s * .42, s * (.7 + rn() * .6)))])
+/* mineraller: kayanın yüzeyine gömülü parçalar. Her mineral iki kaya biçimi ve tek ek örgü, telefona yük olmasın */
+{
+  const RNK = {bronz: ['#b0643a', .42, .55], demir: ['#41566b', .45, .45], altin: ['#e8b42e', .28, .6]};
+  let no = 0;
+  for (const k in RNK) {
+    const [c, ro, me] = RNK[k], m = MS({color: hx(c), roughness: ro, metalness: me, flatShading: true});
+    for (let i = 1; i < 3; i++) {
+      let sd = (i + no * 2 + 1) * 7919;
+      const rn = () => (sd = sd * 16807 % 2147483647) / 2147483647, g = LIB['rock' + i][0].g.toNonIndexed(),
+        p = g.attributes.position, n = p.count / 3, A = [], a = new V3(), b = new V3(), d = new V3(), N = new V3(),
+        q = new THREE.Quaternion(), sp = [];
+      for (let t = 0; t < 900 && A.length < (k == 'altin' ? 11: 16); t++) {
+        const f = (rn() * n | 0) * 3;
+        a.fromBufferAttribute(p, f);
+        b.fromBufferAttribute(p, f + 1);
+        d.fromBufferAttribute(p, f + 2);
+        N.copy(b).sub(a).cross(d.clone().sub(a)).normalize();
+        const o = a.clone().add(b).add(d).divideScalar(3);
+        if (o.y < .1 || N.y < -.05 || sp.some(s => s.distanceTo(o) < .13)) continue;
+        sp.push(o);
+        const s = .055 + rn() * .05;
+        q.setFromUnitVectors(new V3(0, 1, 0), N).multiply(new THREE.Quaternion().setFromAxisAngle(new V3(0, 1, 0),
+          rn() * 6));
+        A.push([new THREE.DodecahedronGeometry(1, 0),
+          new THREE.Matrix4().compose(o, q, new V3(s * (1 + rn() * 1.1), s * .5, s * (.7 + rn() * .6)))])
+      }
+      LIB['ore_' + k + i] = [...LIB['kaya' + i], geoM(merge(A), m)]
+    }
+    no++;
+    /* çanta resmi: üç parça ham mineral */
+    LIB['i_' + k] = [geoM(merge([[-.34, .26, .1, .36], [.34, .22, .16, .31], [.02, .62, -.05, .34]].map(([x, y, z, r], i) =>
+      [new THREE.DodecahedronGeometry(1, 0), new THREE.Matrix4().compose(new V3(x, y, z),
+        new THREE.Quaternion().setFromEuler(new THREE.Euler(i, i * 2 + no, i * .7)), new V3(r * 1.2, r * .85, r))])), m)]
   }
-  LIB['ore' + i] = [...LIB['kaya' + i],
-    geoM(merge(A), MS({color: hx('#8a4f2a'), roughness: .8, metalness: .15, flatShading: true})),
-    geoM(merge(B), MS({color: hx('#54575a'), roughness: .5, metalness: .3, flatShading: true}))]
 }
 LIB.notch = [geoM(new THREE.SphereGeometry(.5, 12, 8), MS({color: hx('#d8a765'), roughness: .9}), {cast: 0})];
 LIB.foot = [geoM(flatG, basic({map: ctex(cv2(128, 128, g => {

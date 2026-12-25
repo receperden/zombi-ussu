@@ -104,6 +104,9 @@ for (const k of SEBK) {
 }
 IT.mor = {n: 'Mor yaprak', w: 1, h: 1, s: 10, kg: .05, v: 80, ot: 1, d: 'Metroda Mümtaz alır, çok satınca fiyatı düşer'};
 IT.tmor.d = 'Yalnız serada yetişir';
+IT.bronz = {n: 'Bronz', w: 1, h: 1, s: 10, kg: .5, v: 30, d: 'Kayadan çıkar, metroda Mümtaz alır'};
+IT.demir = {n: 'Demir', w: 1, h: 1, s: 10, kg: .5, v: 20, d: 'Kayadan çıkar, metroda Mümtaz alır'};
+IT.altin = {n: 'Altın', w: 1, h: 1, s: 10, kg: .3, v: 300, d: 'Çok nadir çıkar, metroda Mümtaz iyi para verir'};
 let ZMN = () => Date.now();
 const EVK = {arma: 1, malz: 1, posta: 1, sebil: 1, radyo: 1, tarla: 1, varil: 1, ocak: 1, kumes: 1, lamba: 1};
 {
