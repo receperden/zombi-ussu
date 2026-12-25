@@ -37,7 +37,10 @@ const zirYaz = w => `${Math.ceil(zirKal(w) - 1e-6)}/${IT[w.k].zr}`;
 /* can çubuğunun sağına eklenen mavi parça: her bölme 25, seviye arttıkça uzar */
 {
   const st = document.createElement('style');
-  st.textContent = `#cub{margin-right:var(--zw,0px)}
+  st.textContent = `
+/* alçak ekranda üretim kartının başlığı Kapat düğmesinin altında kalmasın */
+@media (max-height:330px){#bench.low #bi h3{padding-right:64px;font-size:14px;letter-spacing:0;white-space:nowrap}}
+#cub{margin-right:var(--zw,0px)}
 #zrb{position:absolute;left:100%;top:-1px;bottom:-1px;width:var(--zw,0px);overflow:hidden;padding:3px 3px 3px 0;background:#0a0b09d9;border:1px solid #000;border-left:0;border-radius:0 3px 3px 0;box-shadow:1px 0 0 0 #ffffff1c}
 #zrb div{position:relative;height:100%;overflow:hidden;background:#141c24;box-shadow:inset 0 1px 3px #000}
 #zrb i,#zrb u{position:absolute;inset:0;transform-origin:left}
