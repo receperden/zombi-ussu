@@ -2,9 +2,9 @@
 /* DERI (temel/ayarlar.js) 0 iken bunların hiçbiri oyunda çıkmaz, yalnız sergide görünür. 1 yapınca ganimet, tarif, inşa ve yuvalar birlikte açılır */
 Object.assign(IT,
   {hderi: {n: 'Ham deri', w: 1, h: 1, s: 5, kg: .6, d: 'Domuz ve köpekten çıkar, tabaklama tezgâhında deri olur'},
-    ceket: {n: 'Deri ceket', w: 2, h: 2, s: 1, kg: 1.6, d: 'Hasarı %12 azaltır, yelekten hafif', eq: 'c', ar: .12},
-    deldiven: {n: 'Deri eldiven', w: 1, h: 1, s: 1, kg: .2, d: 'Hasarı %2 azaltır', eq: 'e', ar: .02},
-    cizme: {n: 'Deri çizme', w: 2, h: 2, s: 1, kg: .9, d: 'Hasarı %4 azaltır', eq: 'f', ar: .04},
+    ceket: {n: 'Deri ceket', w: 2, h: 2, s: 1, kg: 1.6, d: 'Canına 20 mavi zırh ekler, yelekten hafif', eq: 'c', zr: 20},
+    deldiven: {n: 'Deri eldiven', w: 1, h: 1, s: 1, kg: .2, d: 'Canına 5 mavi zırh ekler', eq: 'e', zr: 5},
+    cizme: {n: 'Deri çizme', w: 2, h: 2, s: 1, kg: .9, d: 'Canına 5 mavi zırh ekler', eq: 'f', zr: 5},
     packd: {n: 'Deri çanta', w: 2, h: 3, s: 1, kg: 1.1, d: '6 sıra yer, 40 kg taşır', eq: 'p'}});
 if (DERI) {
   EKL.pig = [['hderi', 1, 2, 1]];

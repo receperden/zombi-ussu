@@ -9,7 +9,7 @@ const GS = {pistol: {mg: 16, rl: 1.4, is: 62, er: 82, gv: 88, mz: 12, dy: 40, yy
 const SIL = k => {const e = IT[k] && IT[k].eq; return e == 'g' || e == 'm'},
   newW = k => ({k, du: 100, ...(IT[k].eq == 'g' ? {m: 0, ek: {}}: {})}), EW = s => {
   const k = S.eq[s];
-  if (!k || !SIL(k)) return null;
+  if (!k || !OZEL(k)) return null;
   const e = S.ew || (S.ew = {});
   if (!e[s] || e[s].k != k) e[s] = newW(k);
   return e[s]

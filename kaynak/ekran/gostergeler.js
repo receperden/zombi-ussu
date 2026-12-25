@@ -23,6 +23,7 @@ function hud() {
     txt('hps', Math.max(0, Math.ceil(P.hp)) + '/100');
     txt('sts', Math.ceil(P.st) + '/' + STM)
   }
+  zirHud();
   $('stb').style.transform = `scaleX(${P.st/STM})`;
   $('stw').className = 'cb' + (P.tired ? ' tired': '');
   for (const [i, v]of[['ene', P.tired ? Math.min(P.st / STM * 100, 25): Math.max(P.st / STM * 100, 26)], ['hun', S.hun], ['thi', S.thi]]) {

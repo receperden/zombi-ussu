@@ -119,7 +119,7 @@ function drawInv() {
     $('ivall').textContent = inv.cs ? 'Emin misin? Sil': 'Çöpü boşalt';
     $('ivall').disabled = !inv.box.i.length
   }
-  $('ivar').textContent = `Koruma %${Math.round(armor()*100)}`;
+  $('ivar').textContent = `Zırh ${Math.ceil(zirCan() - 1e-6)}/${zirUst()}`;
   for (const s in SLOT) {
     const el = $('sl-' + s), k = S.eq[s], [nm, no, gh] = SLOT[s];
     el.innerHTML = (no ? `<small>${no}</small>`: '') +
@@ -128,7 +128,7 @@ function drawInv() {
     el.title = k ? IT[k].n: nm;
     el.classList.toggle('sel', !!(sel && sel.slot == s));
     {
-      const w = 'mab'.includes(s) && EW(s);
+      const w = EW(s);
       if (w) el.insertAdjacentHTML('beforeend', (w.ek ? `<b>${w.m}</b>`: '') + sagB(w));
       el.ref = k ? {slot: s, it: {k, n: 1, r: 0, su: w || undefined}}: null
     }
@@ -290,7 +290,12 @@ function useItem(k, from, it) {
   const b = from ||
     (cnt(S.bag, k) ? S.bag: G.kind == 'home' && (cnt(S.store, k) ? S.store: boxes().find(q => cnt(q, k))) || null);
   if (!b) {say(`Çantanda ${IT[k].n.toLocaleLowerCase('tr')} yok.`); return false}
-  const az = (v.hun > 0 && S.hun <= 97) || (v.thi > 0 && S.thi <= 97) || (v.hp && P.hp < P.max) || (S.kn && KANB.includes(k)) ||
+  if (v.zr && zirUst() - zirCan() < 1) {
+    const t = zirUst() ? 'Zırhın zaten dolu.': 'Önce zırh giymelisin.';
+    inv ? say2(t): say(t);
+    return false
+  }
+  const az = v.zr || (v.hun > 0 && S.hun <= 97) || (v.thi > 0 && S.thi <= 97) || (v.hp && P.hp < P.max) || (S.kn && KANB.includes(k)) ||
     (v.st && P.st < STM - 10),
     no = v.ac ? '':
       v.ef && S.ef[v.ef[0]] > v.ef[1] * .4 ? 'Etkisi hâlâ sürüyor.':
@@ -309,6 +314,7 @@ function useItem(k, from, it) {
     return true
   }
   if (v.hp) P.hp = Math.min(P.max, P.hp + v.hp);
+  const zd = v.zr && zirDol(v.zr);
   if (KANB.includes(k)) kanDur();
   if (v.hun) S.hun = clamp(S.hun + v.hun, 0, 100);
   if (v.thi) S.thi = clamp(S.thi + v.thi, 0, 100);
@@ -318,7 +324,7 @@ function useItem(k, from, it) {
     let y = 44;
     for (const [t, c]of[[v.hun && `+${v.hun} yemek`, '#c5ec84'],
       [v.thi && `${v.thi>0?'+':''}${v.thi} su`, '#8fd0ee'], [v.hp && `+${v.hp} can`, '#c5ec84'],
-      [v.ef && EFN[v.ef[0]], '#f0d23c']])
+      [zd && `+${zd} zırh`, '#7cc0ff'], [v.ef && EFN[v.ef[0]], '#f0d23c']])
       if (t) {float(P.x, P.y - y, t, c); y += 18}
   }
   return true
