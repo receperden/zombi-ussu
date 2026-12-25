@@ -105,7 +105,7 @@ const eyeP = [[.033, 1.655, .1], [-.033, 1.655, .1]];
     up = (d) => new THREE.Quaternion().setFromUnitVectors(AY, d.clone().normalize());
   const blob = (ch, i, s, sink = .35, fl = 1) => {
     const [p, n] = vat(ch, i);
-    return {g: new THREE.IcosahedronGeometry(1, 2), at: i,
+    return {g: new THREE.IcosahedronGeometry(1, s > .06 ? 2: 1), at: i,
       m: new THREE.Matrix4().compose(p.addScaledVector(n, -s * sink), up(n), new V3(s, s * fl, s))}
   }, cone = (ch, i, d, r, h, sink = .01) => {
     const [p] = vat(ch, i), D = new V3(...d).normalize();
@@ -122,12 +122,10 @@ const eyeP = [[.033, 1.655, .1], [-.033, 1.655, .1]];
   /* NORMAL: üstü başı kanlı, bildiğimiz yürüyen ölü */
   {
     const c = variant('normal', 'zomb1', {}, () => {}, m => {
-      const uH = {value: new V3(1, 1, 1)};
-      m.userData.uH = uH;
+      const uZ = m.userData.uZ = zkU();
       paintFx(m, 'normal',
-        `float up=smoothstep(.93,.97,vR.y)*(1.-smoothstep(1.5,1.54,vR.y));float sh=up*smoothstep(-.004,.02,c.b-c.r+.012);c=mix(c,vec3(l)*uH*1.5+uH*.012,sh);
-  float n=n3(vR*9.)*.6+n3(vR*24.)*.4;float ch=smoothstep(.0,.06,vR.z)*(1.-smoothstep(.02,.15,abs(vR.x+.02)))*smoothstep(1.0,1.45,vR.y)*(1.-smoothstep(1.62,1.65,vR.y));float b=smoothstep(.62,.8,n*.8+n3(vR*70.)*.2+ch*.27);c=mix(c,mix(vec3(.09,.004,.003),vec3(.3,.01,.006),n3(vR*45.)),b*.9);c=mix(c,c*vec3(.55,.5,.4),smoothstep(.5,.75,n3(vR*5.+3.))*.6);`,
-        {u: {uH}, fh: 'uniform vec3 uH;\n'})
+        ZKN + `float n=n3(vY*9.)*.6+n3(vY*24.)*.4;float ch=smoothstep(.0,.06,vR.z)*(1.-smoothstep(.02,.15,abs(vR.x+.02)))*smoothstep(1.0,1.45,vR.y)*(1.-smoothstep(1.62,1.65,vR.y));float b=smoothstep(.62,.8,n*.8+n3(vR*70.)*.2+ch*.27);c=mix(c,mix(vec3(.09,.004,.003),vec3(.3,.01,.006),n3(vR*45.)),b*.9);c=mix(c,c*vec3(.55,.5,.4),smoothstep(.5,.75,n3(vR*5.+3.))*.6);`,
+        {u: uZ, fh: ZKF})
     });
     eyes(c, .0105, glow('#dfe6d0', .55))
   }
@@ -253,13 +251,10 @@ function rigFor(u, k) {
   const c = r.m.material.color;
   c.copy(LOOK[u.type][1]);
   if (u.col) c.lerp(hx(u.col).multiplyScalar(2), .28);
-  if (PLACED.has(u.type)) c.multiplyScalar(.8 + R() * .4);
+  if (PLACED.has(u.type)) c.multiplyScalar(u.ton || (u.ton = .8 + R() * .4));
   r.base = c.clone();
-  const H = r.m.material.userData.uH;
-  if (H) {
-    const q = [[.55, .75, 1.3], [1.25, .8, .55], [.75, 1.05, .6], [1.2, 1.15, 1.05], [.62, .62, .66]][R() * 5 | 0];
-    H.value.set(...q)
-  }
+  const H = r.m.material.userData.uZ;
+  if (H) zkGiy(u, H);
   return r
 }
 const PROTO = {cast: true, recv: true};

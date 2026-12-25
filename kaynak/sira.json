@@ -81,6 +81,7 @@
  "metro/sahne.js",
  "cizim/sahne-kurma.js",
  "karakter/hareketler.js",
+ "karakter/zombi-kiyafet.js",
  "karakter/zombi-gorunusu.js",
  "karakter/hayvan-gorunusu.js",
  "karakter/karakter-cizimi.js",

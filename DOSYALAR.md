@@ -167,6 +167,7 @@ Bütün yollar `kaynak/` klasörünün içindedir.
 | Dosya | İçinde ne var |
 |---|---|
 | `hareketler.js` | İskelet, yürüme ve silah tutma hareketleri |
+| `zombi-kiyafet.js` | Zombilerin kıyafet, ten, saç, yara, boy çeşitleri ve meslekleri |
 | `zombi-gorunusu.js` | Zombi türlerinin görünüşü |
 | `hayvan-gorunusu.js` | Köpek ve domuzun modeli |
 | `karakter-cizimi.js` | İnsan ve zombi çizimi (unit3) |

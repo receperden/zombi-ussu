@@ -5,7 +5,7 @@ function unit3(u, dead = 0) {
   if (BEAST[u.type]) return beast3(u, dead);
   const l = LOOK[u.type], me = u == P, z = PLACED.has(u.type),
     k0 = Array.isArray(l[0]) ? l[0][(u.pick ?? (u.pick = R() * 2 | 0))]: l[0], r = rigFor(u, k0), ch = r.ch,
-    sz = l[2] * (u.siz ?? (u.siz = me ? 1: rnd(.96, 1.04))), s = HU * sz;
+    sz = l[2] * (u.siz ?? (u.siz = me ? 1: z ? rnd(.92, 1.07): rnd(.96, 1.04))), s = HU * sz;
   r.f = frameN;
   const A = u.an ||
     (u.an = {ph: R(), t: R() * 9, v: 0, c: 0, ly: 0, mw: 0, tw: 0, lt: time, o: Vn(), q: Qn(), l: 0, w: 0, sw: 9,
@@ -437,6 +437,7 @@ function unit3(u, dead = 0) {
     }
   }
   const gE = me ? S.eq: u.eq;
+  if (u.kiy && u.kiy.sp) onBone(u.kiy.sp, HEAD, ch);
   if (r.k == 'player') dress(r, gE);
   if (gE) {
     if (gE.h) onBone('helmet', HEAD, ch);
