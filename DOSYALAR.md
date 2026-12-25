@@ -69,7 +69,7 @@ Bütün yollar `kaynak/` klasörünün içindedir.
 | `carpisma.js` | Neye çarpılır, nereden geçilir, tıklanan yere yürüme |
 | `atlama.js` | Engelden atlama ve tırmanma, çömelme |
 | `toplama-ve-kullanma.js` | Ağaç ve kaya kırma, vurma, arama, kullan düğmesi |
-| `balik.js` | Balık tutma: oltayı at, şamandıra batınca çek |
+| `balik.js` | Balık tutma: oltayı at, şamandıra batınca çek, dengeyi tut |
 | `maden.js` | Mineraller: bronz, demir, altın; hangi haritada kaç tane çıktığı |
 | `kanama.js` | Kanama: bandaj sarana kadar can azalır |
 | `olum.js` | Ölünce ne olur |
