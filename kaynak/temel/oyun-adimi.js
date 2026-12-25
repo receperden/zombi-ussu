@@ -112,6 +112,7 @@ function step(dt) {
       if (P.hp > 0 && !(P.down > 0)) chopHit(q.b)
     }
   }
+  blTik(dt);
   if (P.auto) {
     if (P.mv || P.hit > 0 || P.down > 0 || P.hp <= 0 || at(P.auto.x, P.auto.y) != P.auto) P.auto = null;
       else if (P.cd <= 0) chopAt(P.auto)

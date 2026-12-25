@@ -259,6 +259,7 @@ function unit3(u, dead = 0) {
         me ? (P.toolT > 0 ? P.tool: useGun ? GK[useGun]: MEL[S.melee]):
           u.type == 'solo' ? u.elde: u.type == 'guard' ? 'pistol': 'smg',
       gun = GK.indexOf(it) > 0, H1 = HOLD[it], act = me ? G.act: u.act || u.srg;
+    if (it == 'olta') blPoz();
     const rL = me ? P.rl: u.rlo, rlk = rL && gun ? Math.sin(clamp(rL.t / rL.d, 0, 1) * Math.PI): 0,
       aim = me ? P.aim > 0 && !P.rl: time - (u.shot || -9) < (u.type == 'solo' ? .5: 1.1) && !rL,
       runS = A.v > 3.6 && !aim;
@@ -425,6 +426,7 @@ function unit3(u, dead = 0) {
   if (wk && !dead && !(me ? G.act: u.act || u.srg) && !(u.down > 0)) {
     mW.compose(mP, mQ, one);
     putM(A.it, mD.multiplyMatrices(mU, mW));
+    if (me && A.it == 'olta') blUc.set(0, 0, 1.72).applyMatrix4(mD);
     if (GK.indexOf(A.it) > 0) {
       const ew = me ? useGun ? EW(gs()): null: u.w;
       (u.mz || (u.mz = new V3())).copy(muzOf(A.it));

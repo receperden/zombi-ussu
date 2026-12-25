@@ -98,7 +98,7 @@ function attack() {
   if (G.met && (!PLG || kon || tic)) return;
   if (PLG && !useGun) return say('Poligonda ateşli silah kullan. Ekrem ödünç verir.', 2);
   if (P.cd > 0 || P.hp <= 0 || build || P.vl) return;
-  G.act = null;
+  G.act = P.olt = null;
   if (useGun) return ates();
   const m = MELEE[S.melee], wk = P.tired ? .5: 1;
   P.swk = '';
@@ -168,6 +168,7 @@ const um = e => e.k ? (e.u || e): mid(e);
 function usable() {
   if (G.met) return metroYakin();
   if (P.kp) return P.kp;
+  if (P.olt) return P.olt.g;
   let b = null, m = 72;
   if (G.tz) for (const z of G.tz) if (!z.dl) {
     const d = tzUz(z, P.x, P.y);
@@ -196,6 +197,7 @@ function usable() {
     }
   }
   if (G.kpl) b = avKapYakin(b ? m: 86) || b;
+  if (G.gol) b = blYakin(b ? m: 62) || b;
   return b
 }
 function use() {
@@ -204,6 +206,7 @@ function use() {
   if (P.auto) {P.auto = null; return }
   const e = usable();
   if (!e) return;
+  if (e.t == 'golet') return blKul(e);
   if (e != P.kp) look(P, um(e));
   if (e.tz) return tzKul(e);
   if (e.sil) return silAl(e);

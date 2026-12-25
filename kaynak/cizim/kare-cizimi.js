@@ -323,6 +323,7 @@ function draw() {
     }
   }
   tzCiz(see);
+  blCiz();
   for (const f of G.fx) {
     if (f.kn) {
       const v = Math.hypot(f.vx, f.vy) / T, q = f.r * Math.min(1, f.l * 3);
@@ -583,6 +584,7 @@ function overlay() {
     }
   }
   posIsaret();
+  blIsaret();
   if (G.met) metroUst();
   const ring = (k, col) => {
     const p = proj(P.x, 1.75, P.y);

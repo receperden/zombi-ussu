@@ -59,6 +59,8 @@
  "model/arastirma-masasi.js",
  "model/malzeme-tezgahi.js",
  "model/ev-yapilari.js",
+ "model/balik-esyalari.js",
+ "mekanik/balik.js",
  "model/cati-ve-dukkan-esyalari.js",
  "cizim/ic-duvar-ve-tabela.js",
  "avm/dukkan-listesi.js",

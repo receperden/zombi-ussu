@@ -69,6 +69,7 @@ Bütün yollar `kaynak/` klasörünün içindedir.
 | `carpisma.js` | Neye çarpılır, nereden geçilir, tıklanan yere yürüme |
 | `atlama.js` | Engelden atlama ve tırmanma, çömelme |
 | `toplama-ve-kullanma.js` | Ağaç ve kaya kırma, vurma, arama, kullan düğmesi |
+| `balik.js` | Balık tutma: oltayı at, şamandıra batınca çek |
 | `maden.js` | Mineraller: bronz, demir, altın; hangi haritada kaç tane çıktığı |
 | `kanama.js` | Kanama: bandaj sarana kadar can azalır |
 | `olum.js` | Ölünce ne olur |
@@ -144,6 +145,7 @@ Bütün yollar `kaynak/` klasörünün içindedir.
 | `ev-esyalari.js` | Sandık, kitaplık, radyo, pencere, tarla bitkileri |
 | `arastirma-masasi.js` | Araştırma masasının modeli |
 | `malzeme-tezgahi.js` | Malzeme tezgâhının modeli |
+| `balik-esyalari.js` | Olta, balık, şamandıra ve gölet modelleri |
 | `ev-yapilari.js` | Tel, varil, sera, ocak, kümes, halı, lamba, posta kutusu |
 | `cati-ve-dukkan-esyalari.js` | Çatı, bitki, ofis, kafe ve oyun salonu eşyaları |
 | `villa-esyalari.js` | Villa ve bahçe eşyaları, trafik tabelaları |

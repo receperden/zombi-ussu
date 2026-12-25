@@ -152,6 +152,10 @@ const HOLD = {bat: {idle: PZ([-.23, -.27, .2], [-2.3, -.12, 0], 0), walk: PZ([-.
     crouch: PZ([-.13, -.17, .21], [.16, .18, 0], 1, 1, -.3), aim: PZ([-.12, -.055, .22], [0, 0, 0], 1, 1, -.42)}};
 HOLD.axe = HOLD.pickaxe = HOLD.bat;
 WP.pickaxe = WP.axe;
+/* olta: iki elle önde tutulur, açısını blPoz verir */
+WP.olta = {R: gr([0, .015, -.06], [-.3, .1, 1], [0, 1, 0]), L: gr([.03, .015, .16], [-.6, .2, .8], [0, 1, 0])};
+HOLD.olta = {idle: PZ([-.1, -.36, .26], [-.42, 0, 0], 1)};
+for (const k of['walk', 'run', 'crouch', 'aim']) HOLD.olta[k] = HOLD.olta.idle;
 /* yeni silahların modelleri: tutma yeri 0 noktası, namlu ya da uç +z, yukarı +y */
 {
   const X = new THREE.Euler(),

@@ -4,7 +4,8 @@
 const SERGI = [["SON EKLENENLER",
   [["sg_bronz", "Bronz kayası"], ["sg_demir", "Demir kayası"], ["sg_altin", "Altın kayası"], ["sg_ibronz", "Bronz"],
     ["sg_idemir", "Demir"], ["sg_ialtin", "Altın"], ["sg_sera", "Mor yaprak serası"], ["sg_tarla", "Mor yaprak tarlası"],
-    ["sg_mor", "Mor yaprak bitkisi"], ["sg_imor", "Mor yaprak"], ["sg_tmor", "Mor yaprak tohumu"]],
+    ["sg_mor", "Mor yaprak bitkisi"], ["sg_imor", "Mor yaprak"], ["sg_tmor", "Mor yaprak tohumu"],
+    ["golet", "Balık göleti (dene)"], ["sg_olta", "Olta"], ["sg_balik", "Balık"]],
   400],
   ["YERİNE GELENLER",
   [["tupKafes", "Tüp dolabı"], ["lastikY", "Lastik yığını"], ["kirikT", "Kırık tahtalar"],
@@ -182,6 +183,8 @@ function sergiParca() {
     ...[-.5, .5].flatMap(a => [-.5, .5].map(b => ['serD', a, 0, b]))]);
   kur('sg_mor', [['e_mor', 0, 0, 0, 0, 1.6], ['m_mor', 0, 0, 0, 0, 1.6]]);
   kur('sg_imor', [['i_mor', 0, .12, 0, 0, .6]]);
+  kur('sg_olta', [['i_olta', 0, .05, 0]]);
+  kur('sg_balik', [['balikE', 0, .12, 0, PI / 2, 2]]);
   kur('sg_tmor', [['i_tmor', 0, 0, 0, .28, .7]])
 }
 /* yerleşim: boyuna göre yan yana, 56 kare genişlikte sıralar */
@@ -234,6 +237,11 @@ function sergiKur() {
   for (const q of it) if (q.w > .55 && q.h > .35 && q.k != 'metroGir') {
     for (let a = Math.floor(q.x - q.w / 2 + .25); a < q.x + q.w / 2 - .25; a++)
       for (let b = Math.floor(q.y - q.d / 2 + .2); b < q.y + q.d / 2 - .2; b++) blk(a, b, 1)
+  }
+  G.gol = null;
+  for (const q of it) if (q.k == 'golet') {
+    q.yy = .04;
+    golKoy((q.x - q.cx) * T, (q.y - q.cz) * T, GOLR[0] * T, GOLR[1] * T, q.yy)
   }
   P.x = 30 * T;
   P.y = 5 * T;
