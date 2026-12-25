@@ -255,9 +255,8 @@ function avKat(L) {
       R(1, 40, 24, 1, '#');
       for (const y of[27, 28, 29, 30]) C(25, y, ':');
       R(25, 20, 1, 7, '=');
-      for (let y = 20; y < 39; y++) if (y % 4) C(1, y, 't');
-      for (const y of[26, 27]) for (let x = 5; x < 13; x++) if (x % 5) C(x, y, 't');
-      for (let x = 3; x < 13; x++) if (x % 4) C(x, 19, 't');
+      for (const y of[21, 22, 29, 30, 37, 38]) C(1, y, 't');
+      for (const x of[5, 6, 9, 10]) C(x, 19, 't');
       for (const x of[20, 21]) C(x, 37, 'K');
       C(22, 37, '$');
       C(24, 19, 'v');
