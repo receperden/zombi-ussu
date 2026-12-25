@@ -16,7 +16,7 @@ function madenKur(kind) {
 /* ==== eritme fırını. ERT: çıkan eşya: {g: giren, o: bir tane için kaç giren, s: tanesi kaç saniye}. Yeni tarif buraya bir satır.
    Bir seferde en çok ERN tane. e.oc = {k: çıkan, n, T, a: alınan}. Teker teker çıkar, çıkan hemen alınabilir ==== */
 const ERT = {kbronz: {g: 'bronz', o: 2, s: 60}, kdemir: {g: 'demir', o: 2, s: 60}, kaltin: {g: 'altin', o: 2, s: 60},
-  cam: {g: 'stone', o: 4, s: 30}}, ERK = Object.keys(ERT), ERN = 5, ERC = {wood: 2};
+  cam: {g: 'kcam', o: 2, s: 30}}, ERK = Object.keys(ERT), ERN = 5, ERC = {wood: 2};
 /* geçen saniye, çıkan, alınmayı bekleyen */
 const erGec = e => Math.max(0, (ZMN() - e.oc.T) / 1e3), erCik = e => Math.min(e.oc.n, erGec(e) / ERT[e.oc.k].s | 0),
   erBek = e => e.oc ? Math.max(0, erCik(e) - (e.oc.a || 0)): 0,

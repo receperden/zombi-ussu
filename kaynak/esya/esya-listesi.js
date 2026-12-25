@@ -111,7 +111,8 @@ IT.altin = {n: 'Ham altın', w: 1, h: 1, s: 10, kg: .3, v: 300, md: 1, d: 'Çok 
 IT.kbronz = {n: 'Bronz külçe', w: 1, h: 1, s: 10, kg: .8, v: 70, md: 1, d: '2. seviye kurşun geçirmez zırh için'};
 IT.kdemir = {n: 'Demir külçe', w: 1, h: 1, s: 10, kg: .8, v: 50, md: 1, d: '3. seviye kurşun geçirmez zırh için'};
 IT.kaltin = {n: 'Altın külçe', w: 1, h: 1, s: 10, kg: .5, v: 660, md: 1, d: '4. seviye kurşun geçirmez zırh için, metroda Mümtaz iyi para verir'};
-IT.cam = {n: 'Cam', w: 1, h: 1, s: 10, kg: .4, d: 'Eritme fırınında taştan yapılır, sera kurmak için'};
+IT.cam = {n: 'Cam', w: 1, h: 1, s: 10, kg: .4, d: 'Eritme fırınında kırık camdan yapılır, sera kurmak için'};
+IT.kcam = {n: 'Kırık cam', w: 1, h: 1, s: 10, kg: .3, d: 'Eritme fırınında cam olur'};
 IT.olta = {n: 'Olta', w: 1, h: 3, s: 1, kg: .8, d: 'Su kenarında balık tutarsın'};
 IT.balik = {n: 'Çiğ balık', w: 1, h: 1, s: 5, kg: .4, d: 'Çiğ yenmez, ocakta pişirilir'};
 let ZMN = () => Date.now();
@@ -180,8 +181,10 @@ for (const [t, ...l]of[['silah', ['sacma', 4, 8, .28], ['tufek', 10, 20, .24], [
   ['guard', ['tufek', 5, 10, .14], ['sacma', 2, 5, .1], ['tutamak', 1, 1, .03], ['lazer', 1, 1, .02]],
   ['raider', ['sacma', 2, 6, .14], ['tufek', 4, 10, .1], ['agizlik', 1, 1, .03], ['nokta', 1, 1, .02]]])
   EKL[t].push(...l);
+/* kırık cam: evler, mutfak, ofis, inşaat ve kasalar. AVM'ye şimdilik konmadı */
+for (const [t, n, c]of[['ev', 2, .14], ['mutfak', 2, .14], ['ofis', 2, .16], ['insaat', 3, .25], ['crate', 2, .14]]) EKL[t].push(['kcam', 1, n, c]);
 function ekLoot(t, p, r) {
-  for (const [k, a, b, c]of EKL[t] || []) p(k, a + r(b), c)
+  for (const [k, a, b, c]of EKL[t] || []) if (k != 'kcam' || !(G && G.avm)) p(k, a + r(b), c)
 }
 /* ==== silah özellikleri ==== her silah kendi kaydını taşır: k adı, du sağlamlık (0-100), m şarjördeki mermi, ek takılı eklentiler, jm tutukluk */
 {

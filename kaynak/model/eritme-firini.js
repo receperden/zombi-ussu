@@ -42,4 +42,12 @@
   LIB.i_cam = [geoM(L(.86, .96, .05), cam('#9fd3cf', .62)), geoM(L(.9, 1, .03), cam('#3f8f84', .5)),
     geoM(merge([-.16, .06, .2].map((x, i) => [new THREE.BoxGeometry(i == 1 ? .09: .04, .62, .004), new THREE.Matrix4().compose(new V3(x, .54, .2),
       new THREE.Quaternion().setFromEuler(new THREE.Euler(-.12, 0, -.75)), new V3(1, 1, 1))])), basic({color: hx('#ffffff'), transparent: true, opacity: .55}))]
+  /* kırık cam: sivri parçalar, resimde yüzü görünsün diye öne eğik durur. Köşeler x,y */
+  const kir = [[[-.5, .1], [-.06, .18], [-.3, .98]], [[-.02, .06], [.5, .16], [.12, .74]], [[-.34, .02], [.2, .0], [.02, .3]], [[.2, .62], [.46, .5], [.42, .96]]],
+    K = (b, k, z0) => merge(kir.map((q, i) => {
+      const s = new THREE.Shape(), X = (q[0][0] + q[1][0] + q[2][0]) / 3, Y = (q[0][1] + q[1][1] + q[2][1]) / 3;
+      q.forEach(([x, y], j) => s[j ? 'lineTo': 'moveTo'](X + (x - X) * b, Y + (y - Y) * b));
+      return [new THREE.ExtrudeGeometry(s, {depth: k, bevelEnabled: false}), new THREE.Matrix4().makeRotationX(-.5).setPosition(0, .02, i % 2 * .08 + z0)]
+    }));
+  LIB.i_kcam = [geoM(K(1.1, .03, 0), cam('#3f8f84', .75)), geoM(K(.86, .035, .02), cam('#c4ebe7', .85))]
 }

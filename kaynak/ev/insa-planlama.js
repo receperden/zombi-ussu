@@ -9,7 +9,7 @@ const CATS = [['Yapı', ['wall', 'pencere', 'door', 'fence', 'citkapi', 'floor',
   ['Tarım', ['tarla', 'sera', 'varil', 'kumes']], ['Güvenlik', ['dtelli']],
   ['Dekorasyon', ['hali', 'lamba', 'perde', 'tablo']]],
   PAINTS = new Set(['wall', 'fence', 'floor', 'spike', 'tarla', 'cati', 'hali', 'sera', 'dtelli']);
-const BINF = {eritme: 'Ham madeni külçe, taşı cam yapar', tabak: `Ham deriyi ${TBS / 60} dakikada işler, bir seferde ${TBN} tane`, cati: 'Kapalı odayı tek dokunuşla kaplar', citkapi: 'Sana açılır, zombi üstünden atlayabilir',
+const BINF = {eritme: 'Ham madeni külçe, kırık camı cam yapar', tabak: `Ham deriyi ${TBS / 60} dakikada işler, bir seferde ${TBN} tane`, cati: 'Kapalı odayı tek dokunuşla kaplar', citkapi: 'Sana açılır, zombi üstünden atlayabilir',
   dtelli: 'Düşmanı yavaşlatır, en fazla ' + 10 + ' tane', varil: 'Yağmur yağınca dolar, suyu ocakta kaynatılır',
   ocak: 'Et ve sebze pişirirsin, daha çok doyurur', kumes: 'İki kare kaplar, zamanla yumurta verir',
   sera: 'Tarlanın üstüne kurulur, yarı kat hızlı büyütür. Camı eritme fırınından çıkar', hali: 'Yan yana serince büyük halı olur',

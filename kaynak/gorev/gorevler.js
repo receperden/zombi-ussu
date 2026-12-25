@@ -1,6 +1,6 @@
 /* KONU: Fiyatlar, itibar, görevler ve ödüller */
 /* ==== PARA, ALIŞVERİŞ, GÖREV ==== */
-const FYT = {cam: 14, kz1: 380, kz3: 1700, kz4: 3200, pbalik: 48, hderi: 12, ceket: 340, deldiven: 90, cizme: 150, packd: 620, wood: 4, stone: 4, metal: 10, cloth: 8, food: 30, water: 25,
+const FYT = {cam: 14, kcam: 5, kz1: 380, kz3: 1700, kz4: 3200, pbalik: 48, hderi: 12, ceket: 340, deldiven: 90, cizme: 150, packd: 620, wood: 4, stone: 4, metal: 10, cloth: 8, food: 30, water: 25,
   band: 35, ammo: 4, pick: 30, axe: 120, bat: 140, pistol: 600, smg: 1500, meat: 30, pickaxe: 150, helmet: 450,
   vest: 900, pants: 380, pack0: 160, pack1: 420, pack2: 950, belt: 260, shotgun: 1700, sniper: 4200, rifle: 3600,
   knife: 90, machete: 260, bbat: 110, crowbar: 140, sledge: 230, pan: 60, fasulye: 28, ton: 24, makarna: 32,
@@ -21,7 +21,7 @@ const SINIF = {silah: k =>
   /^[gm]$/.test(IT[k].eq || '') || IT[k].ek || ['ammo', 'sacma', 'tufek', 'barut', 'silahp', 'pick'].includes(k),
   malz: k =>
     ['wood', 'stone', 'metal', 'elek', 'benzin', 'tutkal', 'bant', 'dtel', 'halat', 'hip', 'hurda', 'kalas', 'koli',
-      'tel', 'vida', 'vidak', 'yapis', 'civi', 'civik', 'dal', 'yaprak', 'axe', 'pickaxe', 'crowbar',
+      'cam', 'kcam', 'tel', 'vida', 'vidak', 'yapis', 'civi', 'civik', 'dal', 'yaprak', 'axe', 'pickaxe', 'crowbar',
       'sledge'].includes(k),
   yemek: k => !!IT[k].use && (IT[k].use.hun > 0 || IT[k].use.thi > 0) && !SISE(k),
   ilac: k => ['band', 'ilkyardim', 'agri', 'antib', 'vitamin', 'adrenalin'].includes(k),
