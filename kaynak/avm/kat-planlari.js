@@ -179,17 +179,20 @@ function avKat(L) {
       R(137, 41, 24, 1, '#');
       for (const y of[46, 47, 48, 49]) C(136, y, ':');
       R(136, 50, 1, 8, '=');
-      for (let y = 44; y < 60; y += 3) for (let x = 143; x < 158; x++) if (x != 150) C(x, y, y % 2 ? 'İ': '>');
-      for (let y = 42; y < 62; y++) if (y < 55 || y > 58) C(160, y, y % 3 ? 'İ': 'D');
-      for (let x = 139; x < 160; x++) if (x != 150 && x % 5) C(x, 61, x % 2 ? 'D': '<');
+      /* yapı market: doğusu kapalı duvar, alet tezgâhı tek sıra (ağır model) */
+      R(151, 42, 1, 20, '#');
+      R(152, 42, 9, 20, '~');
+      for (let y = 44; y < 60; y += 3) for (let x = 143; x < 149; x++) C(x, y, y == 56 ? '>': 'İ');
+      for (let y = 42; y < 62; y++) if (y < 55 || y > 58) C(150, y, y % 3 ? 'İ': 'D');
+      for (let x = 139; x < 149; x++) if (x % 5) C(x, 61, x % 2 ? 'D': '<');
       C(139, 51, 'K');
       C(139, 52, '$');
       C(139, 53, 'K');
       C(139, 56, '/');
       C(141, 59, '/');
-      O(137, 42, 24, 20, 'dk30', AVD[30][0], 'insaat',
+      O(137, 42, 14, 20, 'dk30', AVD[30][0], 'insaat',
         {no: 30, tip: 'yapi', deg: 2, renk: AVD[30][4], cep: [136, 46, 4, 3]});
-      C(150, 62, '+');
+      C(149, 62, '+');
       /* yönetim ve güvenlik */
       R(149, 1, 1, 17, '#');
       C(149, 5, '+');
@@ -268,7 +271,7 @@ function avKat(L) {
       C(23, 57, 'c');
       O(1, 41, 24, 21, 'dk50', AVD[50][0], 'lokanta',
         {no: 50, tip: 'bowling', deg: 1, renk: AVD[50][4], cep: [25, 48, 4, 2]});
-      /* sinema: fuaye, dört salon */
+      /* sinema: fuaye, tek salon; geri kalan yer duvarla kapalı boşluk (kalın dolgu çizgili çizilir) */
       R(99, 27, 29, 9, '.');
       for (let x = 99; x < 128; x++) C(x, 26, x > 108 && x < 118 ? ':': '=');
       R(99, 36, 29, 1, '#');
@@ -280,24 +283,14 @@ function avKat(L) {
         C(x + (x < 110 ? -1: 2), 27, 'P')
       }
       O(99, 27, 29, 9, 'fuaye', 'Perde Sineması fuayesi', 'mutfak', {sin: 1});
-      R(99, 37, 29, 17, '.');
-      R(99, 54, 29, 1, '#');
-      R(113, 37, 1, 17, '#');
-      for (const [x, w, n]of[[99, 14, 1], [114, 14, 2]]) {
-        for (let y = 41; y < 52; y += 2)
-          for (let i = 1; i < w - 1; i++) if (i != (w >> 1) && i != (w >> 1) - 1) C(x + i, y, 's');
-        C(x + (n == 1 ? 2: w - 3), 36, '+');
-        C(x + (w >> 1), 54, '+');
-        O(x, 37, w, 17, 'salonS', 'Salon ' + n, 'mutfak', {sin: 1, risk: 2})
-      }
-      R(137, 40, 24, 1, '#');
-      for (const [y, n]of[[19, 3], [41, 4]]) {
-        for (let j = y + 4; j < y + 19; j += 2)
-          for (let x = 139; x < 159; x++) if (x != 148 && x != 149 && x != 138) C(x, j, 's');
-        C(136, y + (n == 3 ? 9: 10), '+');
-        C(136, y + (n == 3 ? 10: 11), '+');
-        O(137, y, 24, 21, 'salonS', 'Salon ' + n, 'mutfak', {sin: 1, risk: n == 4 ? 3: 2})
-      }
+      R(99, 37, 29, 18, '#');
+      R(114, 37, 14, 17, '~');
+      R(99, 37, 14, 17, '.');
+      for (let y = 41; y < 52; y += 2) for (let i = 1; i < 13; i++) if (i != 6 && i != 7) C(99 + i, y, 's');
+      C(101, 36, '+');
+      C(106, 54, '+');
+      O(99, 37, 14, 17, 'salonS', 'Sinema salonu', 'mutfak', {sin: 1, risk: 2});
+      R(137, 19, 24, 43, '~');
       /* köşeler */
       for (const y of[2, 5, 12, 15])
         for (let x = 2; x < 19; x++) if (x % 5 && !(y == 5 && x > 16)) C(x, y, x % 2 ? 'D': 'B');

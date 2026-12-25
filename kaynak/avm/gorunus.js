@@ -348,7 +348,7 @@ function avm3(add0, add) {
       u.push(kb(.4, .012, .16, x + .5 + i * .62, .02, s > 0 ? y + h + .1: y - .1, i % 2 * .5));
     M(u, CM.czy)
   }
-  /* bowling: şerit, oluk, yaklaşma parkesi, lobut makinelerinin önü; sinema perdeleri */
+  /* bowling: şerit, oluk, yaklaşma parkesi, lobut makinelerinin önü; sinema perdesi */
   {
     const X = AVX, Z0 = AVY[2], D = bwDoku(), ser = [], yk = [], koyu = [], cel = [],
       pl = (l, x0, x1, z0, z1, h) =>
@@ -382,7 +382,7 @@ function avm3(add0, add) {
   }
   {
     const E = [];
-    for (const [x, y, w]of[[106, 38, 11], [121, 38, 11], [149, 20, 18], [149, 42, 18]])
+    for (const [x, y, w]of[[106, 38, 11]])
       E.push(kb(w, 1.9, .06, AVX + x, 1.35, AVY[2] + y - .55));
     M(E, CM.cz)
   }

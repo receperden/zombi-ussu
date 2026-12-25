@@ -495,8 +495,7 @@ function avDuzen2(dv, yr, su) {
   yr('seritB', 2, 111, 31, 2, 1, 0, .9);
   yr('seritB', 2, 114, 31, 2, 1, 0, .9);
   for (const x of[103, 121]) yr('v_kanepeY', 2, x, 33, 2, 1, 0, .9);
-  for (const [x, y]of[[99, 39], [112, 39], [114, 39], [127, 39]]) yr('hoparS', 2, x, y, 1, 1, 0, 1.7);
-  for (const y of[20, 42]) for (const x of[138, 159]) yr('hoparS', 2, x, y, 1, 1, 0, 1.7);
+  for (const [x, y]of[[99, 39], [112, 39]]) yr('hoparS', 2, x, y, 1, 1, 0, 1.7);
   /* yemek katı */
   dv('tepsiD', 1, 'G', 138, 34, 1, 1.4);
   dv('tepsiD', 1, 'G', 158, 34, 1, 1.4);
