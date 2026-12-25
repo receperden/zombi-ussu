@@ -71,7 +71,7 @@ function scene3() {
   extra.push(grid);
   /* süsler */
   const D = G.deco = [], K = G.kind,
-    add = (k, x, z, s = 1, ry = R() * 6.3, o) => D.push({k, x, z, s, ry, t: tints[R() * 12 | 0], ...o}),
+    add = (k, x, z, s = 1, ry = R() * 6.3, o) => D.push({k: hbit(k), x, z, s, ry, t: tints[R() * 12 | 0], ...o}),
     mk2 = K == 'market',
     exit = (x, z) => K != 'home' && K != 'yol' && !G.big && z > G.h - 2.3 && Math.abs(x - G.w / 2) < 2.4;
   const inside = (x, z) =>

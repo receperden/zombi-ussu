@@ -174,7 +174,7 @@ function cell3(e) {
         (1.26 + e.v * .3) * (.72 + .07 * e.n), (1.5 + e.v * .35) * (.68 + .08 * e.n), undefined, 0, 0, ht)
     }
     ao(x, z, 1.2);
-    return put(e.t, x, 0, z, e.t == 'crate' ? e.v * .9: q, 1, 1, 1, 0, 0, e.t == 'crate' ? ht: t)
+    return put(hbit(e.t), x, 0, z, e.t == 'crate' ? e.v * .9: q, 1, 1, 1, 0, 0, e.t == 'crate' ? ht: t)
   }
   if (e.of) return;
   if (e.t == 'cati') {put('catiK', x, 0, z, 0, 1); return }

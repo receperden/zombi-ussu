@@ -47,6 +47,7 @@
  "cizim/motor.js",
  "cizim/ekran-karti-onbellegi.js",
  "cizim/malzemeler.js",
+ "cizim/hafif-bitki.js",
  "model/duvar-ve-sandik.js",
  "cizim/orneklem-ve-zemin.js",
  "cizim/hava-ve-lamba.js",

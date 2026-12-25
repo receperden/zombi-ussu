@@ -121,6 +121,7 @@ Bütün yollar `kaynak/` klasörünün içindedir.
 | `toplu-cizim.js` | Aynı malzemeli modelleri tek emirle çizer (telefon hızı) |
 | `ekran-karti-onbellegi.js` | Aynı veriyi ekran kartına yeniden göndermez (telefon hızı) |
 | `malzemeler.js` | Ortak kaplamalar ve model kütüphanesi (LIB) |
+| `hafif-bitki.js` | Ev ve AVM için hafif ot, eğrelti ve çalı modelleri |
 | `orneklem-ve-zemin.js` | Aynı modelin toplu çizimi, zemin yüksekliği |
 | `hava-ve-lamba.js` | Gündüz, gece, sis, ateş, duman, toz |
 | `ic-duvar-ve-tabela.js` | İç duvar malzemeleri, oda zeminleri, afiş ve tabelalar |

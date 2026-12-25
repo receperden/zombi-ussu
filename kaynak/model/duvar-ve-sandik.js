@@ -270,4 +270,5 @@ for (const [k, h]of[['can', .03], ['bottle', .034], ['trash', .055]]) for (const
 }
 /* örneklenmiş çizim kovaları */
 const M = {}, WHITE = new THREE.Color(1, 1, 1),
-  SMALL = new Set(['can', 'bottle', 'paper', 'stick', 'weed', 'shrub', 'grassA', 'grassB', 'grassC', 'grassD']);
+  SMALL = new Set(['can', 'bottle', 'paper', 'stick', 'weed', 'shrub', 'grassA', 'grassB', 'grassC', 'grassD',
+    'weedh', 'shrubh', 'grassAh', 'grassBh', 'grassCh']);

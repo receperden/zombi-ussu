@@ -216,7 +216,7 @@ for (const [k, src, n]of[['cali0', 'shrub', phone ? 5: 7], ['cali1', 'bush', pho
         rn(i, 4) * 6.3)),
       new V3(z, z * .86, z))
   });
-  LIB[k] = (k == 'cali1' ? LIB.bush.slice(0, -1): LIB.shrub).map(p => ({...p, g: merge(M.map(m => [p.g, m]))}))
+  LIB[k] = (k == 'cali1' ? LIB.bushh.slice(0, -1): LIB.shrubh).map(p => ({...p, g: merge(M.map(m => [p.g, m]))}))
 }
 LIB.tezgah = [geoM(merge([kb(.96, .7, .6, 0, .36, 0)]), cm(mPlank, [1.1, .95, .8])),
   geoM(merge([kb(1, .05, .66, 0, .73, 0)]), CM.kerb)];
