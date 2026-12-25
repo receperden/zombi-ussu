@@ -31,6 +31,28 @@ function golEv() {
 }
 /* sergide olta ödünç, tutulan balık çantaya girmez */
 const blOltam = () => G.kind == 'sergi' || cnt(S.bag, 'olta') > 0;
+/* yem hakkı: gerçek saatle YEMS saniyede bir yeniden YEMH olur, birikmez. Süre ilk yem gidince başlar (S.yem = {n: kalan, t: başlangıç}).
+   Balık vurunca bir yem gider; kaçsa da geri gelmez. Sergide sınır yok */
+const YEMH = 10, YEMS = 7200;
+function yemHak() {
+  const y = S.yem;
+  if (!y) return YEMH;
+  const g = ZMN() - y.t;
+  if (g < 0) y.t = ZMN(); /* telefonun saati geri alınmış */
+  if (g >= YEMS * 1e3) {S.yem = null; return YEMH}
+  return y.n
+}
+function yemYe() {
+  if (G.kind == 'sergi') return;
+  const n = yemHak();
+  if (!S.yem) S.yem = {n, t: ZMN()};
+  S.yem.n = Math.max(0, n - 1)
+}
+const yemVar = () => G.kind == 'sergi' || yemHak() > 0;
+function yemSoz() {
+  const d = Math.max(1, Math.ceil((YEMS * 1e3 - ZMN() + S.yem.t) / 6e4)), a = d / 60 | 0, k = d % 60;
+  return `Yemin bitti. ${[a && a + ' saat', k && k + ' dakika'].filter(Boolean).join(' ')} sonra ${YEMH} yem gelir.`
+}
 function blYakin(m) {
   let b = null;
   for (const g of G.gol) {
@@ -40,7 +62,7 @@ function blYakin(m) {
   return b
 }
 const blYazi = g => P.olt ? P.olt.e == 'vur' ? 'Çek!': P.olt.e == 'den' ? 'Basılı tut': P.olt.e == 'bek' ? 'Oltayı topla': 'Bekle…':
-  blOltam() ? 'Balık tut': 'Olta gerekli';
+  !blOltam() ? 'Olta gerekli': G.kind == 'sergi' ? 'Balık tut': yemVar() ? `Balık tut (${yemHak()})`: 'Yem yok';
 /* suyun içinde, oyuncunun karşısında bir nokta */
 function blNokta(g) {
   for (let k = .2; k < 1; k += .05) {
@@ -52,6 +74,7 @@ function blNokta(g) {
 function blKul(g) {
   if (P.olt) return blCek();
   if (!blOltam()) return say('Balık tutmak için olta gerek.');
+  if (!yemVar()) return say(yemSoz(), 4);
   const n = blNokta(g);
   P.olt = {G, g, ...n, e: 'at', t: 0, d: BLS.at, x0: P.x, y0: P.y};
   P.swk = '';
@@ -121,7 +144,7 @@ function blDen(b, dt) {
     hud()
   } else if (b.il <= 0) {
     blHal(b, 'bos', BLS.bos);
-    say('Balık kaçtı.', 1.6);
+    say(yemVar() ? 'Balık kaçtı.': 'Balık kaçtı. ' + yemSoz(), yemVar() ? 1.6: 4);
     hud()
   }
 }
@@ -146,13 +169,16 @@ function blTik(dt) {
     b.hl = time
   } else if (b.e == 'bek') {
     blHal(b, 'vur', BLS.vur);
+    yemYe();
     b.hl = time;
     snd('su', b, 1, 1.35);
     puff(b.x, b.y - 14, '#bfe0ea', 6);
     titre(55)
   } else if (b.e == 'vur') {
-    say('Balık kaçtı.', 1.6);
-    blBekle(b)
+    if (yemVar()) {say('Balık kaçtı.', 1.6); blBekle(b)} else {
+      blHal(b, 'bos', BLS.bos);
+      say('Balık kaçtı. ' + yemSoz(), 4)
+    }
   } else {
     P.olt = null;
     P.toolT = 0;
