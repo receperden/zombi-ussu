@@ -73,6 +73,7 @@ function hud() {
   }
   hid('build', !build);
   if (toh && (build || inv || G.act || at(toh.x, toh.y) != toh || dist(P, mid(toh)) > 92)) tohKapa();
+  erTik();
   hid('kat', !build || !KT.on);
   if (build) onarYaz();
   hid('alarm', !(G.kind == 'raid' || G.wave));

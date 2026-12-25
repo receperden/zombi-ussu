@@ -119,7 +119,6 @@ $('tohm').onclick = ev => {
   if (!b || !e) return;
   tohKapa();
   const k = b.dataset.k;
-  if (e.t == 'eritme') return void(k && !build && P.hp > 0 && erKoy(e, k));
   if (e.t == 'ocak') return void(k && !build && P.hp > 0 && (k == 'su' ? suKay(e): ocPis(e, k)));
   if (k && !G.act && !build && P.hp > 0 && tarHal(e) == 'ek') tarIs(e, 'ek', 1, k)
 };
