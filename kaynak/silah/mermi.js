@@ -41,7 +41,12 @@ function noise(n) {
 }
 /* mermiyi ne durdurur: duvar, kapı, ağaç gövdesi, kaya, araç, raf. Taret yüksekte: kendi duvarlarının üstünden atar */
 function stops(x, y, side, hi) {
-  const e = at(x / T | 0, y / T | 0);
+  const e = at(x / T | 0, y / T | 0), K = kutAt(x, y);
+  if (K) {
+    const B = kutVar(K, x / T, y / T, KMER);
+    if (B) return B.e || B.w || (B.w = {x: x / T | 0, y: y / T | 0, t: 'car', nat: 1, kb: B});
+    if (e && e.km) return null
+  }
   if (!e) return null;
   if (e.t == 'brick' || e.yk) return e;
   if (e.pn) return null;
@@ -53,7 +58,11 @@ function stops(x, y, side, hi) {
 }
 /* a noktasından d yönüne merminin gidebildiği uzaklık */
 function reach(a, dx, dy, L, side, hi) {
-  for (let i = 6; i < L; i += 6) if (stops(a.x + dx * i, a.y + dy * i, side, hi)) return i;
+  for (let i = 6; i < L; i += 6) {
+    const x = a.x + dx * i, y = a.y + dy * i;
+    if (kutAt(x, y) && stops(x - dx * 3, y - dy * 3, side, hi)) return i - 3;
+    if (stops(x, y, side, hi)) return i
+  }
   return L
 }
 const see = (a, b, side, hi) => {
@@ -67,7 +76,7 @@ const BAK = 1.1,
   los = (a, b) => {
   const L = dist(a, b), n = Math.ceil(L / 10);
   for (let i = 1; i < n; i++)
-    if (wallB(at((a.x + (b.x - a.x) * i / n) / T | 0, (a.y + (b.y - a.y) * i / n) / T | 0))) return false;
+    if (gorE(a.x + (b.x - a.x) * i / n, a.y + (b.y - a.y) * i / n)) return false;
   return true
 };
 function sees(u) {

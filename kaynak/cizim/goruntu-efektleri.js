@@ -52,12 +52,20 @@ function sight(dt) {
   g.fillRect(0, 0, w, h);
   for (let i = 0; i <= N1; i++) {
     const a = (P.va || 0) - mx + 2 * mx * i / N1, x = Math.sin(a), y = Math.cos(a);
-    let d = 0, top = 0;
+    let d = 0, top = 0, kut = 0;
     while (d < 19 * T) {
       d += 9;
-      if (wallB(at((P.x + x * d) / T | 0, (P.y + y * d) / T | 0))) {
-        for (d -= 8; !wallB(at((P.x + x * d) / T | 0, (P.y + y * d) / T | 0));) d++;
-        const hx2 = P.x + x * d, hy = P.y + y * d;
+      if (gorE(P.x + x * d, P.y + y * d)) {
+        for (d -= 8; !gorE(P.x + x * d, P.y + y * d);) d++;
+        const hx2 = P.x + x * d, hy = P.y + y * d, K = kutAt(hx2, hy), B = K && kutVar(K, hx2 / T, hy / T, KGOR);
+        /* araç ve büyük eşya: gövdesi bütün görünür, karanlık arkasında başlar */
+        if (B) {
+          const d0 = d;
+          while (d < d0 + 10 * T && gorE(P.x + x * (d + 5), P.y + y * (d + 5))) d += 5;
+          top = B.h;
+          kut = 1;
+          break
+        }
         if (G.big || G.kind == 'yol') {
           const e = at(hx2 / T | 0, hy / T | 0), k = skins.find(k => inR(k.b, hx2 / T, hy / T));
           top = e && e.yk ? 2.8: k ? k.o > .5 ? k.b.H + .5: icBoy(k.b, hx2 / T, hy / T): e && e.sk ? 2.35: 1.35
@@ -68,7 +76,7 @@ function sight(dt) {
     }
     let q = proj(P.x + x * d, .35, P.y + y * d);
     if (top) {
-      const q2 = proj(P.x + x * (d - T * .6), top, P.y + y * (d - T * .6));
+      const q2 = proj(P.x + x * (d - (kut ? 0: T * .6)), top, P.y + y * (d - (kut ? 0: T * .6)));
       if (Math.hypot(q2.x - o.x, q2.y - o.y) > Math.hypot(q.x - o.x, q.y - o.y)) q = q2
     }
     pt.push([q.x * s, q.y * s])

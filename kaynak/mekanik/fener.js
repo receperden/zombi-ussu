@@ -54,11 +54,11 @@ function fenTara(x, y) {
     let kol = 0, X = X0, Y = Y0, tx = (sx > 0 ? X + 1 - x: x - X) * dx, ty = (sy > 0 ? Y + 1 - y: y - Y) * dy,
       t = 0, hit = -1, son = FNM;
     while (t < FNM) {
-      const e = X < 0 || Y < 0 || X >= G.w || Y >= G.h ? null: at(X, Y), k = fnDuv(e), t1 = Math.min(tx, ty);
+      const e = X < 0 || Y < 0 || X >= G.w || Y >= G.h ? null: at(X, Y), K = G.kt && X >= 0 && Y >= 0 && X < G.w ? G.kt[Y * G.w + X]: null, k = K && !(e && !e.km && fnDuv(e)) ? 2: fnDuv(e), t1 = Math.min(tx, ty);
       if (k == 2) {
         let b = 0;
         for (let q = t; q < t1; q += .05) {
-          const v = inceVar(e, (x + sx * q) * T, (y + sy * q) * T, 5);
+          const v = K ? kutVar(K, x + sx * q, y + sy * q, KFEN): inceVar(e, (x + sx * q) * T, (y + sy * q) * T, 5);
           if (v) {
             if (hit < 0) hit = q
           } else if (hit >= 0) {

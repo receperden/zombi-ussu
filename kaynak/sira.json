@@ -18,6 +18,7 @@
  "sehir/villalar.js",
  "temel/sahne.js",
  "mekanik/carpisma.js",
+ "mekanik/kutle.js",
  "mekanik/atlama.js",
  "silah/hasar.js",
  "silah/vurus-efektleri.js",

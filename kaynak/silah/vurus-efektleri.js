@@ -202,7 +202,7 @@ function tepK(a, g) {
   if (u > .16) {TPK.x *= .16 / u; TPK.z *= .16 / u}
 }
 function delikAt(s, w) {
-  if (w.t == 'shelf' || w.t == 'car' || w.of && w.of.t == 'car') {
+  if (!w.kb && (w.t == 'shelf' || w.t == 'car') || w.of && w.of.t == 'car') {
     const V = Math.hypot(s.vx, s.vy) || 1;
     if (w.t == 'shelf' || R() < .45) dagAt(w, s.x, s.y + 14, s.vx / V, s.vy / V, s.d > 30 ? 1.5: 1)
   }
@@ -244,7 +244,7 @@ function delikAt(s, w) {
         o.raycast(r, L)
     }); else {
       const C = capt = [];
-      try {cell3(w.of || w)} finally {capt = null}
+      try {w.kb ? putM(w.kb.k, w.kb.mx): cell3(w.of || w)} finally {capt = null}
       for (const [k, mx]of C) if (LIB[k]) for (const q of LIB[k]) if (!q.m.transparent && q.cast !== 0) {
         const o = new THREE.Mesh(q.g, q.m);
         o.matrixWorld.copy(mx);

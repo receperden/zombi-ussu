@@ -61,7 +61,12 @@ const inceKom = (e, a, b) => {
       n.t == 'wall' || n.t == 'door' || n.t == 'brick' ||
         e.t == 'fence' && !n.nat && (n.t == 'fence' || n.t == 'citkapi'))
 }, doluMu = (X, Y, s) => {
-  const e = at(X / T | 0, Y / T | 0);
+  const e = at(X / T | 0, Y / T | 0), K = kutAt(X, Y);
+  if (K) {
+    if (kutYur(K, X / T, Y / T, e, s)) return true;
+    if (e && e.km) return !!e.kd
+  }
+  if (e && e.t == 'tree' && e.nat) return Math.hypot(X - e.x * T - T / 2, Y - e.y * T - T / 2) < 15;
   return solid(e, s) && (!(e.ince && e.yon != null || e.t == 'fence') || inceVar(e, X, Y, 15)) &&
     (e.nat || G.kind != 'home' || !YAS[(e.of || e).t] || yasIc(e.of || e, X, Y))
 };
@@ -74,13 +79,19 @@ function aracBlk(x, z, ry, L, W, low) {
       const a = X + .1 + i * .2 - x, b = Y + .1 + j * .2 - z;
       if (Math.abs(a * q + b * c) < L / 2 && Math.abs(a * c - b * q) < W / 2) n++
     }
-    if (n > 9) blk(X, Y, low)
+    if (n > 9) {blk(X, Y, low); const e = at(X, Y); if (e && e.sk) e.ar = 1}
   }
 }
 function blocked(x, y, r, s) {
   if (x < r || y < r || x > G.w * T - r || y > G.h * T - r) return true;
   for (const [a, b]of[[-1, -1], [1, -1], [-1, 1], [1, 1]])
     if (doluMu(x + a * r * .75, y + b * r * .75, s)) return true;
+  /* ince eşya iki köşenin arasına girmesin */
+  if (s == 'me' && G.kt) {
+    const kut = (X, Y) => {const K = kutAt(X, Y); return K && kutYur(K, X / T, Y / T, at(X / T | 0, Y / T | 0), s)};
+    for (const [a, b]of DIR) if (kut(x + a * r, y + b * r)) return true;
+    if (kut(x, y)) return true
+  }
   return false
 }
 function move(u, dx, dy) {
@@ -95,8 +106,16 @@ function move(u, dx, dy) {
     u.y = clamp(u.y, u.r, G.h * T - u.r);
     return
   }
+  const X = u.x, Y = u.y;
   if (!blocked(u.x + dx, u.y, u.r, u.side)) u.x += dx;
-  if (!blocked(u.x, u.y + dy, u.r, u.side)) u.y += dy
+  if (!blocked(u.x, u.y + dy, u.r, u.side)) u.y += dy;
+  /* köşeye ya da eğik kenara sürtünce durma, kenar boyunca kay */
+  const L = Math.hypot(dx, dy);
+  if (u == P && G.kt && L > .2 && Math.hypot(u.x - X, u.y - Y) < L * .35)
+    for (const a of[.5, -.5, .95, -.95]) {
+      const c = Math.cos(a) * .8, q = Math.sin(a) * .8, A = X + dx * c - dy * q, B = Y + dx * q + dy * c;
+      if (!blocked(A, B, u.r, u.side)) {u.x = A; u.y = B; break}
+    }
 }
 function field(goals, side) {
   const n = G.w * G.h, d = new Float32Array(n).fill(1e9), q = [];
@@ -119,6 +138,11 @@ function field(goals, side) {
 }
 function clear(a, b, s, r = 13) {
   const L = dist(a, b), n = Math.ceil(L / 12);
+  /* tel çit gibi ince şeyler 12 piksellik adımın arasına düşebilir */
+  if (G.kt) for (let i = 4; i < L; i += 4) {
+    const X = a.x + (b.x - a.x) * i / L, Y = a.y + (b.y - a.y) * i / L, K = kutAt(X, Y);
+    if (K && kutYur(K, X / T, Y / T, at(X / T | 0, Y / T | 0), s)) return false
+  }
   for (let i = 1; i < n; i++) if (blocked(a.x + (b.x - a.x) * i / n, a.y + (b.y - a.y) * i / n, r, s)) return false;
   return true
 }

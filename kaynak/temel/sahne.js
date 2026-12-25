@@ -143,6 +143,7 @@ function scene(kind, arg) {
     }
   }
   paint();
+  kutHazir();
   yolYaz();
   cam.x = P.x;
   cam.y = P.y;

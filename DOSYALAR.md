@@ -67,6 +67,7 @@ Bütün yollar `kaynak/` klasörünün içindedir.
 | Dosya | İçinde ne var |
 |---|---|
 | `carpisma.js` | Neye çarpılır, nereden geçilir, tıklanan yere yürüme |
+| `kutle.js` | Eşya ve araçların gerçek şekli: yürüme, mermi, fener ve görüş buna göre kesilir |
 | `atlama.js` | Engelden atlama ve tırmanma, çömelme |
 | `toplama-ve-kullanma.js` | Ağaç ve kaya kırma, vurma, arama, kullan düğmesi |
 | `balik.js` | Balık tutma: oltayı at, şamandıra batınca çek, dengeyi tut |
