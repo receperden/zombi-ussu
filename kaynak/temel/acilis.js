@@ -139,14 +139,14 @@ async function perdeyle(t, f, res) {
 /* AVM'nin kaliteli eşyaları: yalnız AVM'ye gidince iner, gelmezse eskiler durur */
 let av2P = null;
 function av2Yukle() {
-  if (!av2P) av2P = glb('avm2.glb').then(g => {
+  if (!av2P) av2P = glb('avm3.glb').then(g => {
     const X = index(g);
     for (const n of new Set(Object.keys(X).map(n => n.replace(/_[0-9]+$/, '')).filter(n => /^v_/.test(n))))
       lib(n, X, new RegExp('^' + n + '(_[0-9]+)?$'), {s: 1});
     for (const [k, v]of[['camasirM', .6], ['klozet', .7], ['lavabo', .7], ['kasaBant', .6], ['mOcak', .8],
       ['kahve', .7]])
       for (const p of LIB['v_' + k]) p.m.color.multiplyScalar(v)
-  }).catch(e => {av2P = null; console.warn('avm2', e)});
+  }).catch(e => {av2P = null; console.warn('avm3', e)});
   return Promise.race([av2P, new Promise(k => setTimeout(k, 25000))])
 }
 let avmR = null;

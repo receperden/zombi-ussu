@@ -86,8 +86,31 @@ arbBoy.onBeforeCompile = s => {
       'float metalnessFactor=metalness*(1.-ps);')
 };
 arbBoy.customProgramCacheKey = () => 'arabaBoya';
-/* tip t, hasar h: 0 az, 1 cam kırık + lastik patlak, 2 kaput açık + teker yok */
-function arbYap(t, h) {
+/* hafif gövdenin kesit yerleri: yalnız biçimin değiştiği noktalar */
+function arbKesit(p, h, hz) {
+  const L = p.L, Z = [0, p.cw, p.rb, (p.cw - L) / 2];
+  for (const s of[-1, 1]) for (const d of[0, .02, .07, .2]) Z.push(s * (L - d));
+  for (const q of p.wz) for (const d of[0, .11, .2, .26, .288, .3]) Z.push(q - d, q + d);
+  if (h == 2) Z.push(hz[0] - .02, hz[0] + .02, hz[1] - .02, hz[1] + .02);
+  if (p.kasa) Z.push(p.kasa[0] - .02, p.kasa[0] + .02, p.kasa[1] - .02, p.kasa[1] + .02);
+  Z.sort((a, b) => a - b);
+  return Z.filter((z, i) => z >= -L && z <= L && (!i || z - Z[i - 1] > .008))
+}
+/* hafif arabada yere ve arabanın içine bakan, hiç görünmeyen yüzler atılır */
+function arbGorunen(k) {
+  const A = new V3(), B = new V3(), C = new V3(), I = [];
+  for (let i = 0; i < k.i.length; i += 3) {
+    A.fromArray(k.p, k.i[i] * 3);
+    B.fromArray(k.p, k.i[i + 1] * 3).sub(A);
+    C.fromArray(k.p, k.i[i + 2] * 3).sub(A);
+    B.cross(C).normalize();
+    if (B.y < -.8 || Math.abs(A.x) > .3 && A.y < .5 && B.x * Math.sign(A.x) < -.8) continue;
+    I.push(k.i[i], k.i[i + 1], k.i[i + 2])
+  }
+  return I
+}
+/* tip t, hasar h: 0 az, 1 cam kırık + lastik patlak, 2 kaput açık + teker yok; hf 1: ev ve AVM'nin hafif modeli */
+function arbYap(t, h, hf = 0) {
   const p = ARB[t], {L, W, bl} = p, rn = TOH(t.length * 31 + h * 17 + 5), bG = {p: [], i: []},
     kG = {p: [], c: [], i: []}, cG = {p: [], u: [], i: []}, ry = .25, rr = .29;
   const v = (G, x, y, z) => {G.p.push(x, y, z); return G.p.length / 3 - 1}, col = new THREE.Color();
@@ -96,9 +119,9 @@ function arbYap(t, h) {
     const kap = clamp((z + L) / (p.cw + L), 0, 1);
     return z < p.cw ? lerp(p.hd - .05, p.hd + .035, Math.sin(kap * 1.57)):
       z > p.rb ? lerp(p.dk, p.dk - .03, (z - p.rb) / (L - p.rb + .001)): bl
-  }, N = 74, Q = [];
+  }, Z = hf ? arbKesit(p, h, hz): arr(75, i => -L + 2 * L * i / 74), N = Z.length - 1, Q = [];
   for (let s = 0; s <= N; s++) {
-    const z = -L + 2 * L * s / N, e = (L - Math.abs(z)) / .2,
+    const z = Z[s], e = (L - Math.abs(z)) / .2,
       uc = e < 1 ? 1 - Math.sqrt(Math.max(0, 1 - (1 - e) * (1 - e))): 0,
       w = W * (1 - .075 * Math.pow(Math.abs(z) / L, 3) - .12 * uc), T0 = ust(z) - .13 * uc, sil = .2 + .07 * uc,
       ic = h == 2 && z > hz[0] && z < hz[1] ? .36: p.kasa && z > p.kasa[0] && z < p.kasa[1] ? .38: T0 + .004;
@@ -162,7 +185,7 @@ function arbYap(t, h) {
     k = (c, w, y1, d, x, y, z, rx, rY, rz) =>
       ekle(kG, new THREE.BoxGeometry(w, y1, d), M4(x, y, z, rx, rY, rz), col.set(c).convertSRGBToLinear().clone()),
     s = (c, r1, r2, l, x, y, z, rx, rY, rz, n = 14) =>
-      ekle(kG, new THREE.CylinderGeometry(r1, r2, l, n), M4(x, y, z, rx, rY, rz),
+      ekle(kG, new THREE.CylinderGeometry(r1, r2, l, hf ? Math.max(6, n * .6 | 0): n), M4(x, y, z, rx, rY, rz),
         col.set(c).convertSRGBToLinear().clone());
   const cub = (G, A, B, t1, t2, c) => {
     const d = new V3().subVectors(B, A), l = d.length(),
@@ -176,7 +199,7 @@ function arbYap(t, h) {
       [new V3(sd * wa, bl - .02, p.cw), new V3(sd * wt, p.ry, p.rf), new V3(sd * wt, p.ry - .01, p.rr),
         new V3(sd * wa * .98, bl - .02, p.rb)][i];
   {
-    const n = 10, m = 8, o = bG.p.length / 3, i0 = bG.i.length;
+    const n = hf ? 6: 10, m = hf ? 4: 8, o = bG.p.length / 3, i0 = bG.i.length;
     for (let i = 0; i <= n; i++) for (let j = 0; j <= m; j++) {
       const a = i / n * 2 - 1, b = j / m, ke = Math.max(Math.abs(a), Math.abs(b * 2 - 1));
       v(bG, a * (wt + .028), p.ry + .03 * (1 - a * a) + .018 * (1 - (b * 2 - 1) **2) - (ke > .99 ? .035: 0),
@@ -231,7 +254,7 @@ function arbYap(t, h) {
     k('#524131', .9, .36, .1, 0, .7, Math.min(kz + .9, p.rr + .2), .2)
   }
   k('#1a1a1b', W * 1.55, .13, .2, 0, bl - .05, p.cw + .17);
-  ekle(kG, new THREE.TorusGeometry(.1, .014, 5, 16), M4(-.25, bl + .06, p.cw + .32, -.5), col.set('#111').clone());
+  ekle(kG, new THREE.TorusGeometry(.1, .014, hf ? 3: 5, hf ? 8: 16), M4(-.25, bl + .06, p.cw + .32, -.5), col.set('#111').clone());
   /* tamponlar, ızgara, farlar, plaka */
   for (const f of[-1, 1]) {
     k('#3c3d3e', W * 1.86, .11, .09, 0, .31, f * (L + .012));
@@ -270,7 +293,7 @@ function arbYap(t, h) {
   if (h == 2) {
     /* açık kaput ve motor */
     const b = p.cw - .06, l = b + L - .14, a = .95;
-    const o = bG.p.length / 3, n = 6, i0 = bG.i.length;
+    const o = bG.p.length / 3, n = hf ? 3: 6, i0 = bG.i.length;
     for (let i = 0; i <= n; i++) for (let j = 0; j <= n; j++) {
       const x = (i / n * 2 - 1) * W * .82, d = j / n * l, e = .03 * (1 - (i / n * 2 - 1) **2);
       v(bG, x, p.hd + .03 + Math.sin(a) * d + Math.cos(a) * e, b - Math.cos(a) * d + Math.sin(a) * e)
@@ -298,10 +321,10 @@ function arbYap(t, h) {
     }
   }
   /* tekerlekler */
-  const lp = [[.13, -.075], [.2, -.088], [.236, -.08], [.252, -.055], [.254, 0], [.252, .055],
-    [.236, .08], [.2, .088], [.13, .075]].map(([a, b]) =>
+  const lp = (hf ? [[.13, -.075], [.236, -.08], [.254, 0], [.236, .08], [.13, .075]]: [[.13, -.075], [.2, -.088], [.236, -.08], [.252, -.055], [.254, 0], [.252, .055],
+    [.236, .08], [.2, .088], [.13, .075]]).map(([a, b]) =>
     new THREE.Vector2(a, b)),
-    lg = new THREE.LatheGeometry(lp, 22);
+    lg = new THREE.LatheGeometry(lp, hf ? 14: 22);
   let ti = 0;
   const yok = h == 2 ? rn() * 4 | 0: -1;
   for (const z of p.wz) for (const x of[-1, 1]) {
@@ -321,7 +344,7 @@ function arbYap(t, h) {
     s('#6a5a4c', .142, .142, .12, X, y, z, 0, 0, 1.57, 18);
     s('#8a8782', .1, .12, .02, X + x * .062, y, z, 0, 0, x * -1.57, 16);
     s('#3a322b', .04, .045, .03, X + x * .07, y, z, 0, 0, 1.57, 10);
-    for (let i = 0; i < 6; i++) {
+    if (!hf) for (let i = 0; i < 6; i++) {
       const a = i * 1.047;
       s('#141312', .017, .017, .012, X + x * .071, y + Math.sin(a) * .077, z + Math.cos(a) * .077, 0, 0, 1.57, 7)
     }
@@ -337,13 +360,17 @@ function arbYap(t, h) {
   };
   const b = son(bG);
   b.computeVertexNormals();
+  if (hf) kG.i = arbGorunen(kG);
   let kg = son(kG).toNonIndexed();
   kg.computeVertexNormals();
   const c = son(cG);
   c.computeVertexNormals();
-  LIB['ar_' + t + h] = [geoM(b, arbBoy, {tint: 1}), geoM(kg, arbPar), geoM(c, arbCam, {cast: 0, ro: 3})]
+  LIB['ar_' + t + h + (hf ? 'h': '')] = [geoM(b, arbBoy, {tint: 1}), geoM(kg, arbPar), geoM(c, arbCam, {cast: 0, ro: 3})]
 }
-for (const t in ARB) for (let h = 0; h < 3; h++) arbYap(t, h);
+for (const t in ARB) for (let h = 0; h < (t == 'hatch' ? 3: 6); h++) arbYap(t, h % 3, h > 2 ? 1: 0);
+LIB.ortuluArabah = LIB.ortuluAraba.map(q => ({...q, g: bitkiSade(q.g, q.g.index.count / 3 * .5 | 0)}));
+/* arabanın bu haritadaki adı: evde ve AVM'de hafifi; küçük arabanın modeli zaten hafif */
+const arbAd = n => LIB[n + 'h'] && (G.avm || G.kind == 'home') ? n + 'h': n;
 for (const m of[arbBoy, arbPar, arbCam]) MATS.add(m);
 const ARK = ['sedan', 'sedan', 'hatch', 'hatch', 'van', 'pikap'],
   ARR = ['#7d1f1a', '#2f5a6e', '#a59f8c', '#94742c', '#3f5a40', '#6b7276', '#23282d', '#8a4a26'].map(hx);
@@ -351,7 +378,7 @@ const ARK = ['sedan', 'sedan', 'hatch', 'hatch', 'van', 'pikap'],
 function araba3(k, x, z, ry, v, h) {
   const q = Math.abs(Math.sin(x * 12.9898 + z * 78.233) * 43758.5453) % 1,
     t = k == 'van' && q > .5 || k == 'hatch' && q > .8 ? 'pikap': k, d = q * 7 % 1 < .42 ? 0: q * 7 % 1 < .76 ? 1: 2,
-    n = 'ar_' + t + d;
+    n = arbAd('ar_' + t + d);
   ao(x, z, 2.1, 3.9, ry);
   put(n, x, 0, z, ry, 1, 1, 1, d == 1 ? .012: 0, d == 1 ? .028: d == 2 ? -.02: 0, h || ARR[(v ?? q) * 97 % 8 | 0],
     h || WHITE)

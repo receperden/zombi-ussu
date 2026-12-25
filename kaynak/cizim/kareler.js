@@ -164,7 +164,7 @@ function cell3(e) {
       return put('v_araba' + (e.v * 7919 % 3 | 0), x, 0, z, e.dir, 1, 1, 1, 0, 0, ht)
     }
     if (e.t == 'car')
-      return G.big && e.v > .76 ? (ao(x, z, 2.2, 4, e.dir), put('ortuluAraba', x, 0, z, e.dir, 1, 1, 1, 0, 0, ht)):
+      return G.big && e.v > .76 ? (ao(x, z, 2.2, 4, e.dir), put(arbAd('ortuluAraba'), x, 0, z, e.dir, 1, 1, 1, 0, 0, ht)):
         car3(CARS[e.v * 3 | 0], x, z, e.dir + (e.v * 13 % 1 - .5) * (e.pk ? .05: .16), PAINT[e.v * 61 % 6 | 0], ht);
     if (e.t == 'shelf') {ao(x, z, 1.3, .9); return put('shelf', x, 0, z, e.y % 2 ? 0: Math.PI, 1, 1, 1, 0, 0, ht)}
     if (e.t == 'rock' || e.t == 'ore') {
