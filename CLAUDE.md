@@ -3,9 +3,9 @@
 Tarayıcıda çalışan, zombi temalı hayatta kalma oyunu. İki kişi, ikisi de Claude ile, aynı anda geliştiriyor.
 Kullanıcıyla Türkçe ve sade konuş. Oyundaki bütün yazılar Türkçedir.
 
-## En büyük kural: oyunu yorma
+## En büyük kural: önce mobil performans
 
-Oyun telefonda akıcı kalacak. Her yeni eşya, harita, efekt ve özellik buna göre yapılır; güzel görünse bile telefonu zorlayan şey olduğu gibi eklenmez.
+Oyunu mobilde (Google Play) çıkarmayı düşünüyoruz. Bu yüzden her güncelleme, telefonda performansı en sağlıklı tutacak şekilde yapılır: FPS yüksek kalır, takılma ve bekleme artmaz. Bu kural yeni içerik eklemeye engel değildir; yeni eşya, harita, efekt ve özellikler eklenir, ama telefona uygun hazırlanır.
 
 1. Ölçüt telefon Samsung A54. Hedef: ev 60, metro ve şehir 45, AVM 40 FPS; en kötü anlar 30'un altına nadiren insin.
 2. Hafif model ve küçük doku kullan. Aynı eşyayı yeniden kullan, aynı malzemeyi paylaştır. Görünmeyecek kadar küçük ayrıntı ekleme.
