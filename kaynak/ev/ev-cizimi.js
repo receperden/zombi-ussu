@@ -137,11 +137,11 @@ function ekMasa(e, x, z, ht) {
     if (vit || h == 'is') put('presA', X, 0, Z, r, 1, 1, 1, 0, 0, ht);
     for (let i = 0; i < bk; i++) yer('presK', PRI[i], 0, PRI[i][3], ht)
   } else if (e.t == 'eritme') {
-    const X = x - Math.sin(r) * .1, Z = z - Math.cos(r) * .1, h = gho || capt ? '': erHal(e);
-    ao(X, Z, 1.4, 1.2, r);
+    const [a, b] = D4[e.r || 0], X = x + a * .5, Z = z + b * .5, h = gho || capt ? '': erHal(e);
+    ao(X, Z, 1.9, 1.7, r);
     put('eritme', X, 0, Z, r, 1, 1, 1, 0, 0, ht);
     if (h == 'is') put('eritmeA', X, 0, Z, r, 1, 1, 1, 0, 0, tc.setScalar(.85 + Math.sin(time * 11) * .13));
-    if (h && erBek(e)) put('i_' + e.oc.k, X + Math.cos(r) * ERK[0] + Math.sin(r) * ERK[2], ERK[1], Z - Math.sin(r) * ERK[0] + Math.cos(r) * ERK[2], r, .22, .22, .22)
+    if (h && erBek(e)) put('i_' + e.oc.k, X + Math.cos(r) * ERK[0] + Math.sin(r) * ERK[2], ERK[1], Z - Math.sin(r) * ERK[0] + Math.cos(r) * ERK[2], r, .3, .3, .3)
   } else if (e.t == 'ocak') {
     const X = x - Math.sin(r) * .1, Z = z - Math.cos(r) * .1, h = gho || capt ? '': ocHal(e);
     ao(X, Z, 1.4, 1.2, r);

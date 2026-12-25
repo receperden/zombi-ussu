@@ -216,7 +216,7 @@ $('kara').oninput = () => {
   katCiz(1)
 };
 /* kurulu yapıya dokununca açılan menü */
-const BOY = {posta: 1.1, ocak: .9, tabak: 1.4, eritme: 1.15, pres: 1.35, varil: 1, kumes: 1.1, lamba: 1.3,
+const BOY = {posta: 1.1, ocak: .9, tabak: 1.4, eritme: 1.4, pres: 1.35, varil: 1, kumes: 1.1, lamba: 1.3,
   citkapi: .9, dtelli: .4, malz: 1.3, arma: 1.7, mraf: 1.6, kitaplik: 1.6, sebil: 1.3, tarla: .2, wall: 2, door: 2,
   rack: 1.6, ward: 1.6, fridge: 1.6, spike: .4, fence: .9},
   evim = (x, y) => {const c = at(x, y), e = c && c.of && !c.nat ? c.of: c; return e && !e.nat && DEF[e.t] ? e: null};

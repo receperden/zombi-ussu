@@ -201,6 +201,17 @@ function half(e) {
   if (s && !e.box) e.box = mkbox(s.w, s.h, {m: s.m, ...(s.only ? {only: s.only}: {})});
   return e
 }
+/* tek karelikken kurulmuş eski fırın: ikinci karesi doluysa boş yöne döner, hiç yer yoksa sandığa iade edilir */
+function eskiFirin() {
+  const kr = q => [[q.x, q.y], ...(DEF[q.t] && DEF[q.t].w2 ? [[q.x + D4[q.r || 0][0], q.y + D4[q.r || 0][1]]]: [])];
+  for (const e of S.home.filter(e => e.t == 'eritme')) {
+    const D = S.home.filter(q => q != e).flatMap(kr), r0 = e.r || 0,
+      r = [r0, (r0 + 1) % 4, (r0 + 3) % 4, (r0 + 2) % 4].find(r => !D.some(([a, b]) => a == e.x + D4[r][0] && b == e.y + D4[r][1]));
+    if (r != null) {e.r = r; continue}
+    S.home = S.home.filter(q => q != e);
+    for (const k in DEF.eritme.cost[0]) S.stash[k] += DEF.eritme.cost[0][k]
+  }
+}
 function raze(e) {
   for (const c of G.cells) if (c && c.of == e) set(c.x, c.y, null);
   set(e.x, e.y, null);

@@ -36,6 +36,7 @@ function scene(kind, arg) {
     }
   };
   if (kind == 'home') {
+    eskiFirin();
     for (const e of S.home)
       half(Object.assign(bld(e.x, e.y, e.t, e.lv, 'me', e.hp),
         {r: e.r, box: e.box, pn: e.pn, sb: e.sb, sT: e.sT, on: e.on, ek: e.ek, pr: e.pr, tb: e.tb, sr: e.sr,

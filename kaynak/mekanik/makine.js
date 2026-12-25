@@ -67,11 +67,13 @@ function erCiz() {
     (h ? '<span id="ert"></span>': `<button id="erb" class="hot" ${n && can(M.yak) ? '': 'disabled'}>${!n ? 'Malzeme yetmiyor': can(M.yak) ? M.bas: 'Odun yetmiyor'}</button>${M.yak.wood ? `<span>${M.yak.wood} odun yakar</span>`: ''}`) +
     `</div><button id="era" class="ek${bek ? ' al': ' sol'}" ${bek ? '': 'disabled'} aria-label="${bek ? bek + ' ' + kc(k) + ' al': kc(k)}">${icon(k)}<b>${h ? bek: n}</b></button></div>`
 }
+/* iki kareliğin yakın yarısına bakılır */
+const erUzak = e => {const [a, b] = DEF[e.t].w2 ? D4[e.r || 0]: [0, 0], m = mid(e); return Math.min(dist(P, m), dist(P, {x: m.x + a * T, y: m.y + b * T}))};
 /* her göstergede bir: uzaklaşınca kapanır, yeni bir tane çıkınca yenilenir, ok dolar */
 function erTik() {
   const e = erE;
   if (!e) return;
-  if (build || inv || G.act || P.hp <= 0 || at(e.x, e.y) != e || dist(P, mid(e)) > 92) return erKapa();
+  if (build || inv || G.act || P.hp <= 0 || at(e.x, e.y) != e || erUzak(e) > 92) return erKapa();
   const h = erHal(e), y = [h, erBek(e), h ? erCik(e): erK, Object.values(erT(e)).map(q => total(q.g)), total('wood')].join();
   if (y != erY) {erY = y; erCiz()}
   if (h) {

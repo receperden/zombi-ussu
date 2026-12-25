@@ -1,8 +1,10 @@
 /* KONU: Eritme fırını ve külçe modelleri */
 /* tuğla kubbe: gerçek dokulu model, assets/firin.* dosyasından gelir. Yüzü +z, önünde külçe kalıbı */
-const ERB = 1.14, ERK = [-.064, .066, .484].map(v => v * ERB);
+/* ERB: boyu (en, yükseklik, derinlik); iki kare kaplar */
+const ERB = [1.5, 1.6, 1.28], ERK = [-.064, .066, .484].map((v, i) => v * ERB[i]);
 function firinKur(X) {
-  lib('eritme', X, /^n_firin(_\d+)?$/, {s: ERB})
+  lib('eritme', X, /^n_firin(_\d+)?$/, {s: 1});
+  for (const p of LIB.eritme) p.g.scale(...ERB)
 }
 {
   const PI = Math.PI;
@@ -24,7 +26,7 @@ function firinKur(X) {
     [-.035, .315, .12, .026, '#ffc44a'], [.035, .32, .1, .024, '#ffb63a']]) ek(new THREE.ConeGeometry(r, h, 6), x, .11 + h / 2, z, c);
   for (let i = 0; i < 9; i++) ek(new THREE.IcosahedronGeometry(.02 + i % 3 * .004, 0), -.112 + i * .028, .115, .335 + i % 2 * .018, i % 3 ? '#e0480e': '#ffa02e', i, i);
   for (const d of[-.1, 0, .1]) ek(new THREE.BoxGeometry(.07, .008, .095), -.064 + d, .066, .484, d ? '#ff7a1e': '#ffb03a');
-  LIB.eritmeA = [geoM(birles(kor).scale(ERB, ERB, ERB), basic({vertexColors: true}), {cast: 0})];
+  LIB.eritmeA = [geoM(birles(kor).scale(...ERB), basic({vertexColors: true}), {cast: 0})];
   /* külçeler: üçlü yığın */
   const kul = new THREE.CylinderGeometry(.52, .71, 1, 4).rotateY(PI / 4).toNonIndexed();
   for (const [k, c, ro, me] of[['bronz', '#b8743c', .34, .6], ['demir', '#a3adb5', .32, .6], ['altin', '#f2c03a', .24, .65]]) {

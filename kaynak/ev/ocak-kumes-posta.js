@@ -110,10 +110,10 @@ function evIsik(dt) {
     if (e.t == 'ocak' && d < mo) {mo = d; o = e}
   }
   if (b) {
-    const l = b.t == 'lamba', r = benchR(b);
+    const l = b.t == 'lamba', r = benchR(b), f = b.t == 'eritme', [p, q] = f ? D4[b.r || 0].map(v => v * .5): [0, 0], u = f ? .95: .6;
     bulb.intensity = (l ? 1.5: .9 + Math.sin(time * 13) * .12) * Math.min(1, 13 - m);
-    bulb.position.set(b.x + .5 + yasO(b)[0] + (l ? -Math.sin(r) * .18: Math.sin(r) * .6), l ? 1.35: .4,
-      b.y + .5 + yasO(b)[1] + (l ? -Math.cos(r) * .18: Math.cos(r) * .6))
+    bulb.position.set(b.x + .5 + p + yasO(b)[0] + (l ? -Math.sin(r) * .18: Math.sin(r) * u), l ? 1.35: .4,
+      b.y + .5 + q + yasO(b)[1] + (l ? -Math.cos(r) * .18: Math.cos(r) * u))
   }
   for (const s of buhar) {
     s.visible = !!o;
