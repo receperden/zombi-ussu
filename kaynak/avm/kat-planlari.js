@@ -132,7 +132,9 @@ function avKat(L) {
       }
       for (let x = 2; x < 22; x++) C(x, 19, x % 5 == 0 ? '.': 'R');
       for (let y = 22; y < 48; y += 3)
-        for (let x = 4; x < 18; x++) if (x != 10 && x != 11) C(x, y, y == 22 || y == 25 ? (x < 10 ? 'Y': 'G'): 'G');
+        for (let x = 4; x < 18; x++) if (x != 10 && x != 11 && (x > 9 || y > 25)) C(x, y, 'G');
+      /* manav: üçerli iki küme */
+      for (const x of[3, 4, 5, 8, 9, 10]) C(x, 24, 'Y');
       for (let y = 22; y < 49; y += 3) {
         if (y == 28 || y == 31 || y == 43 || y == 46) continue;
         C(21, y, 'K');

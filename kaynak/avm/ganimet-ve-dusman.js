@@ -226,7 +226,10 @@ function avPay() {
       /* seçilenler birbirine yapışmasın: altı adaydan en uzağı */
       while (S2.length < n && B.length) {
         let b = 0, m = -1;
-        for (let k = 0; k < 6; k++) {
+        /* hipermarkette ilk iki yer manava düşer: iki kümede de meyve görünür */
+        const Q = o.no == 1 && S2.length < 2 ? B.filter(e => e.mob == 'reyon' && e.x - AVX > 6 == !!S2.length): 0;
+        if (Q.length) b = B.indexOf(Q[R() * Q.length | 0]);
+        else for (let k = 0; k < 6; k++) {
           const j = R() * B.length | 0, d = Math.min(9, ...S2.map(q => Math.hypot(q.x - B[j].x, q.y - B[j].y))) + R();
           if (d > m) m = d, b = j
         }
