@@ -62,6 +62,11 @@
     }
     LIB.dtt = [G2([[tel, new THREE.Matrix4()], ...D], dk)]
   }
+  /* kurutma askısı: iki ayak, iki sırık, ip */
+  LIB.kask = [G2([...[-1, 1].flatMap(a => [ub(.045, 1.16, .045, a * .44, .57, .09, .16), ub(.045, 1.16, .045, a * .44, .57, -.09, -.16),
+    ub(.035, .035, .3, a * .44, .3, 0)]), ub(1, .045, .045, 0, 1.12, 0, 0, 0, 0, 1)], fu2),
+    G2([sil(.008, .008, .86, 0, 1.07, 0, 5)].map(([g, m]) => [g, new THREE.Matrix4().makeTranslation(0, 1.07, 0).multiply(new THREE.Matrix4().makeRotationZ(PI / 2))]).concat([-1, 1].map(a => hal(.035, .009, a * .4, 1.12, 0, 0, PI / 2))),
+      mm('#b9a677', .95, 0))];
   /* yağmur varili ve suyu (ayrı çizilir, seviyesi oynar) */
   {
     const c = [];

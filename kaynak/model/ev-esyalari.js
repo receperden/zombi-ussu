@@ -410,9 +410,37 @@
     }
     for (let j = 0; j < 6; j++) q.yp(0, -.02, 0, j * 1.05, .85, .15, 1.12, .22, j % 2 ? '#7fa04a': '#93b45c', .25)
   });
+  /* mor yaprak: geniş, kalp biçimli mor yapraklar (uydurma bitki) */
+  const MORR = ['#7d4a9e', '#6a3a8c', '#8f5cb0'];
+  bk('e_mor', q => {
+    q.sp(0, 0, 0, .5, .014, '#6b5a4a');
+    for (let i = 0; i < 5; i++) for (let j = 0; j < 4; j++) {
+      const a = j * 1.571 + i * .78 + q.rn() * .2;
+      q.yp(0, .07 + i * .1, 0, a, .27 - i * .035, .085 - i * .011, .55, .75, MORR[(i + j) % 3], .3)
+    }
+  });
+  bk('m_mor', q => {
+    for (let i = 0; i < 6; i++) {
+      const a = i * 1.047, r = i % 2 * .03;
+      q.gm(new THREE.SphereGeometry(1, 5, 4), Math.sin(a) * r, .5 + i * .022, Math.cos(a) * r, '#e6cf7a', .017, .02, .017)
+    }
+  });
+  bk('i_mor', q => {
+    for (let i = 0; i < 5; i++) q.yp(0, 0, 0, -1.2 + i * .6, .95, .27, 1.05 + i % 2 * .15, .2, MORR[i % 3], .2);
+    q.sp(0, -.18, 0, .22, .04, '#6b5a4a')
+  });
+  const demet = (q, R0) => {
+    for (let i = 0; i < 11; i++)
+      q.yp(0, -.05, 0, i * 1.9, .34 + q.rn() * .08, .045, -1.15 - i % 3 * .13, .05, R0[i % 3], .4);
+    q.gm(new THREE.CylinderGeometry(.03, .035, .07, 8), 0, -.05, 0, '#cbb88a');
+    q.sp(0, -.03, 0, .06, .007, '#cbb88a')
+  };
+  bk('asMor', q => demet(q, MORR));
+  bk('asKmor', q => demet(q, ['#5b3f58', '#6d4a55', '#4c3550']));
+  bk('i_kmor', q => demet(q, ['#6a4766', '#7f5660', '#573c5c']));
   for (const k of SEBK) bk('i_t' + k, q => {
     const B2 = new THREE.BoxGeometry(1, 1, 1),
-      c = {domates: '#b23a2a', havuc: '#cf7a2c', patates: '#a07c4a', misir: '#d0a733'}[k];
+      c = {domates: '#b23a2a', havuc: '#cf7a2c', patates: '#a07c4a', misir: '#d0a733', mor: '#7d4a9e'}[k];
     q.gm(B2, 0, .55, 0, '#d9ceb0', .72, 1.02, .07);
     q.gm(B2, 0, .97, .006, c, .72, .18, .075);
     q.gm(B2, 0, .1, .006, c, .72, .09, .075);
@@ -432,11 +460,12 @@
       q.gm(kure, -.06, .46, z, '#bb945c', .2, .14, .07, 0, 0, .4);
       q.gm(kure, .12, .6, z, '#a8834f', .15, .11, .06, 0, 0, -.4)
     }
+    if (k == 'mor') for (const [x, r]of[[-.12, .5], [.12, -.5], [0, 0]]) q.gm(kure, x, .52 + (r ? 0: .1), z, r ? '#6a3a8c': '#8f5cb0', .1, .2, .05, 0, 0, r);
     if (k == 'misir') {
       q.gm(kure, 0, .54, z, '#e8bd3f', .1, .25, .07);
       for (const s of[-1, 1]) q.gm(kure, s * .09, .42, z + .02, '#7fa04a', .05, .2, .05, 0, 0, s * .3)
     }
   });
   for (const k in {ev: 1, mutfak: 1, shelf: 1, crate: 1})
-    SEBK.forEach((q, i) => EKL[k].push(['t' + q, 1, 2, k == 'ev' ? .045: .03]));
+    SEBK.forEach(q => EKL[k].push(SEB[q].ot ? ['t' + q, 1, 1, .012]: ['t' + q, 1, 2, k == 'ev' ? .045: .03]));
 }

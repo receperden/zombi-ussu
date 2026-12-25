@@ -128,7 +128,7 @@ function place(x, y) {
     }
   } else {
     snd(['wall', 'pencere', 'tarla', 'door', 'fence', 'floor', 'spike', 'bench', 'malz', 'arma', 'citkapi',
-      'kumes'].includes(tool) ?
+      'kumes', 'kask'].includes(tool) ?
       'kurodun': 'kuresya');
     pay(p.k);
     if (p.floor) S.fl[x + ',' + y] = 1; else {

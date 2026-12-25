@@ -184,6 +184,7 @@ const alF = k => Math.max(1, Math.round(fyt(k) * (1 - IND()))), satF = (o, kim) 
   if (k == 'para') return 50;
   const it = IT[k];
   if (K.al != 'hepsi' && !SINIF[K.al](k)) return 0;
+  if (it.ot) return K.al == 'hepsi' ? otF(k): 0;
   if (it.v) return Math.round(it.v * (K.al == 'hepsi' ? 1: 0));
   const w = o.su && o.su.k ? .35 + .65 * o.su.du / 100: 1;
   return Math.max(it.s >= 20 ? .25: 1, fyt(k) * (K.s + IND() * .5) * w)

@@ -12,7 +12,7 @@ function sebDol(e) {
 function tarGun(e) {
   const q = e.ek;
   if (!q) return null;
-  const t = ZMN(), d = Math.max(0, (t - q.T) / 1e3), u = Math.min(d, q.w);
+  const t = ZMN(), d = Math.max(0, (t - q.T) / 1e3), u = SEB[q.k].ot && !e.sr ? 0: Math.min(d, q.w);
   q.T = t;
   q.w -= u;
   q.p = Math.min(1, q.p + u / SEB[q.k].s * (e.sr ? 1.5: 1));
@@ -40,6 +40,7 @@ function evYazi(e) {
     return !h ? 'Ocağı kullan':
       h == 'pis' ? `${e.oc.L ? 'Kaynıyor': 'Pişiyor'}, ${Math.max(1,Math.ceil(PISS-(ZMN()-e.oc.T)/1e3))} sn`: e.oc.L ? 'Temiz suyu al': 'Yemeği al'
   }
+  if (e.t == 'kask') return kasYazi(e);
   if (e.t == 'kumes') {const n = yumN(e.of || e); return n ? `Yumurta topla (${n})`: 'Yumurta yok'}
   const h = tarHal(e);
   return h == 'ek' ? 'Tohum ek':
@@ -59,6 +60,7 @@ function tarIs(e, is, d, k) {
 }
 function tarKul(e) {
   const h = tarHal(e), q = e.ek;
+  if (h != 'ek' && h != 'hasat' && SEB[q.k].ot && !e.sr) return say(`${SEB[q.k].n} yalnız serada büyür. Tarlanın üstüne sera kur.`);
   if (h == 'bekle') {
     const k = Math.ceil((1 - q.p) * SEB[q.k].s / 60 / (e.sr ? 1.5: 1));
     return say(`${SEB[q.k].n} büyüyor, %${Math.floor(q.p*100)}. Sulu kalırsa ${k} dakikaya hazır.`)
@@ -74,7 +76,7 @@ function tarBit(e) {
   e.is = null;
   if (!i) return;
   const x = cx(e), y = cy(e) - 20, h = tarHal(e);
-  if (i.is == 'ek' && h == 'ek' && total('t' + i.k)) {
+  if (i.is == 'ek' && h == 'ek' && total('t' + i.k) && (!SEB[i.k].ot || e.sr)) {
     pay({['t' + i.k]: 1}, 1);
     e.ek = {k: i.k, p: 0, w: 0, T: ZMN()};
     snd('karis', mid(e));
@@ -89,9 +91,9 @@ function tarBit(e) {
     for (let j = 0; j < 8; j++) puff(x + rnd(-18, 18), y + rnd(4, 26), '#8fb8cc', 2);
     float(x, y, 'Sulandı', '#8fd0ee')
   } else if (i.is == 'hasat' && h == 'hasat') {
-    const k = e.ek.k, n = 3 + (R() < .5 ? 1: 0), a = give(k, n);
+    const k = e.ek.k, n = 3 + (!SEB[k].ot && R() < .5 ? 1: 0), a = give(k, n);
     if (!a) return say('Koyacak yerin yok.');
-    const t = 1 + (R() < .4 ? 1: 0);
+    const t = 1 + (R() < (SEB[k].ot ? .15: .4) ? 1: 0);
     give('t' + k, t);
     e.ek = null;
     snd('cali', mid(e), 1.1, 1.1);
@@ -105,8 +107,8 @@ let toh = null;
 function tohAc(e) {
   toh = e;
   $('tohm').innerHTML = '<h4>Ne ekelim?<button data-k="" aria-label="Kapat">✕</button></h4><div>' + SEBK.map(k => {
-    const n = total('t' + k);
-    return `<button data-k="${k}" ${n?'':'disabled'}>${icon(k)}<b>${SEB[k].n}</b><small>${n} tohum · ${SEB[k].s/60} dk</small></button>`
+    const n = total('t' + k), ot = SEB[k].ot;
+    return `<button data-k="${k}" ${n&&(!ot||e.sr)?'':'disabled'}>${icon(k)}<b>${SEB[k].n}</b><small>${n} tohum · ${ot&&!e.sr?'sera ister':Math.round(SEB[k].s/60/(e.sr?1.5:1))+' dk'}</small></button>`
   }).join('') + '</div>';
   $('tohm').hidden = false
 }

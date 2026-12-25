@@ -22,7 +22,9 @@
 #tdt{background:#1a1b15;border-radius:4px;padding:14px;min-height:300px;display:flex;flex-direction:column;gap:8px}#tdt .rs{height:110px;display:grid;place-items:center}#tdt .rs svg{max-width:210px;height:104px}#tdt h4{margin:0;font-size:22px;color:#fff}#tdt p{margin:0;font-size:17px;font-weight:500;color:#cfc9b2}#tdt .fy{font-size:26px;color:#f0d98a;font-weight:700;margin-top:auto}#tdt .ks button{flex:1}
 @media (max-width:760px){#mpara{top:auto;right:12px;top:84px;font-size:14px;padding:2px 9px}#mpara b{font-size:17px}
 #kon{padding:50px 10px 12px}#kon .kw{grid-template-columns:92px 1fr;gap:12px}#kon h3{font-size:24px}#kon p{font-size:18px;margin:8px 0 10px}#kon .kg{grid-column:1/-1}.ks button{flex:1 1 44%;font-size:17px;padding:6px 8px}
-#tic{padding:8px}#tic .ta{grid-template-columns:1fr;gap:10px;justify-items:center}#tic .tu b{font-size:22px}#tic .tu h3{font-size:21px}#tic .tu p{display:none}.tk .tv{max-height:31vh}#tdt{order:-1;width:100%;min-height:0;padding:8px 10px;position:sticky;top:0;z-index:2;display:grid;grid-template-columns:64px 1fr;gap:2px 10px;align-items:center}#tdt .rs{height:56px;grid-row:span 2}#tdt .rs svg{max-width:64px;height:54px}#tdt p{display:none}#tdt h4{font-size:19px}#tdt .fy{font-size:19px;margin:0}#tdt .ks{grid-column:1/-1}}`;
+#tic{padding:8px}#tic .ta{grid-template-columns:1fr;gap:10px;justify-items:center}#tic .tu b{font-size:22px}#tic .tu h3{font-size:21px}#tic .tu p{display:none}.tk .tv{max-height:31vh}#tdt{order:-1;width:100%;min-height:0;padding:8px 10px;position:sticky;top:0;z-index:2;display:grid;grid-template-columns:64px 1fr;gap:2px 10px;align-items:center}#tdt .rs{height:56px;grid-row:span 2}#tdt .rs svg{max-width:64px;height:54px}#tdt p{display:none}#tdt h4{font-size:19px}#tdt .fy{font-size:19px;margin:0}#tdt .ks{grid-column:1/-1}}
+@media(orientation:landscape) and (max-height:450px){#tic{padding:6px 8px}#tic .tu{margin-bottom:5px}#tic .tu .prt{width:40px}#tic .tu h3{font-size:20px}#tic .tu p{display:none}#tic .tu b{font-size:22px}#tic .ta{grid-template-columns:auto minmax(180px,250px) auto;gap:10px;justify-items:stretch}.tk .tv{max-height:none;overflow:hidden;width:max-content}.tk h4 span{font-size:13px;white-space:nowrap}#tdt{align-items:stretch;order:0;width:auto;min-height:0;padding:8px 10px;gap:4px;display:flex;position:sticky;top:0}#tdt .rs{height:50px;grid-row:auto}#tdt .rs svg{height:48px}#tdt h4{font-size:18px}#tdt p{font-size:14px;line-height:1.2}#tdt .fy{font-size:21px}}
+`;
   document.head.append(st);
   for (const [id, h]of[['mpara', 'top'], ['mbil', ''], ['kon', ''], ['tic', '']]) {
     const e = document.createElement('div');
@@ -192,8 +194,9 @@ function ticKapa() {
   u ? metroKonus(u, pick2(['Başka bir şey?', 'Hayırlı olsun.', 'İyi alışverişti.'])): konKapa()
 }
 function ticCiz() {
-  const K = KIM[tic.k], L = malGetir(tic.k), dar = innerWidth <= 760,
+  const K = KIM[tic.k], L = malGetir(tic.k), kis = innerHeight <= 450 && innerWidth > innerHeight, dar = innerWidth <= 760 && !kis,
     c = tic.c = dar ? Math.min(50, (innerWidth - 40) / 7 | 0):
+      kis ? Math.max(30, Math.min(40, (innerWidth - 292) / 14 | 0)):
       Math.max(38, Math.min(56, ((innerWidth - 390) / 14) | 0)),
     M = tic.b = mkbox(7, 4, {g: 1});
   L.forEach((q, i) => {
@@ -206,13 +209,13 @@ function ticCiz() {
       n -= m
     }
   });
-  M.h = Math.max(dar ? 3: 7, M.i.reduce((h, o) => Math.max(h, o.y + dim(o.k, o.r)[1]), 0));
+  M.h = Math.max(dar ? 3: kis ? 6: 7, M.i.reduce((h, o) => Math.max(h, o.y + dim(o.k, o.r)[1]), 0));
   const X = (b, y) => `<div class="grid" style="--c:${c}px;width:${b.w*c}px;height:${b.h*c}px">` + b.i.map((o, i) => {
     const [w, h] = dim(o.k, o.r), kl = y && o.q0[2] > S.mt.itb, f = y ? alF(o.k): satF(o, tic.k),
       se = tic.s && tic.s.y == y && (y ? tic.s.o.q0 == o.q0: tic.s.o == o);
     return `<button class="it${se?' sel':''}${!y&&!f?' yk':''}${kl?' kl':''}" data-t="${y}" data-i="${i}" aria-label="${IT[o.k].n}, ${f?lira(f):'almıyor'}" title="${IT[o.k].n}" style="left:${o.x*c}px;top:${o.y*c}px;width:${w*c}px;height:${h*c}px">${icon(o.k,o.r)}${f?`<u>${f<1?'¼':Math.round(f)} ₺</u>`:''}${o.n>1?`<b>${o.n}</b>`:''}</button>`
   }).join('') + '</div>';
-  const o = tic.s, dg = S.bag.i.filter(q => q.k == 'para' || tic.k == 'mumtaz' && IT[q.k].v),
+  const o = tic.s, dg = S.bag.i.filter(q => q.k == 'para' || tic.k == 'mumtaz' && IT[q.k].v && !IT[q.k].ot),
     dt = dg.reduce((n, q) => n + q.n * satF(q, tic.k), 0);
   let D;
   if (!o)
@@ -221,7 +224,7 @@ function ticCiz() {
     const y = o.y, k = o.o.k, n = y ? o.o.q0[1]: o.o.n, f = y ? alF(k): satF(o.o, tic.k),
       kl = y && o.o.q0[2] > S.mt.itb,
       A = n > 1 ? [1, ...(n >= 10 ? [10]: n >= 5 ? [5]: []), n].filter((v, i, a) => a.indexOf(v) == i): [1];
-    D = `<div class="rs">${icon(k)}</div><h4>${IT[k].n}</h4><p>${IT[k].d}${o.o.su&&o.o.su.k?`. Sağlamlık %${Math.round(o.o.su.du)}`:''}</p><div class="fy">${f?lira(Math.max(1,f)):kl?'':'Bunu almıyor'}${n>1&&f?' <small style="font-size:16px;color:#b5af96">tanesi</small>':''}</div>${kl?`<p>Bunu yabancıya satmıyor. En az <b>${RUT.find(q=>q[0]>=o.o.q0[2])[1]}</b> olmalısın.</p>`:f?`<div class="ks">${A.map((v,i)=>`<button data-n="${v}" class="${i==A.length-1&&!y||i==0&&y?'hot':''}" ${y&&S.para<Math.round(f*v)?'disabled':''}>${y?'Al':'Sat'}${v>1?' '+v:''}${v>1||y?'':''}</button>`).join('')}</div>`:''}`
+    D = `<div class="rs">${icon(k)}</div><h4>${IT[k].n}</h4><p>${IT[k].d}${o.o.su&&o.o.su.k?`. Sağlamlık %${Math.round(o.o.su.du)}`:''}</p><div class="fy">${f?lira(Math.max(1,f)):kl?'':'Bunu almıyor'}${n>1&&f?' <small style="font-size:16px;color:#b5af96">tanesi</small>':''}</div>${kl?`<p>Bunu yabancıya satmıyor. En az <b>${RUT.find(q=>q[0]>=o.o.q0[2])[1]}</b> olmalısın.</p>`:f?`<div class="ks">${A.map((v,i)=>`<button data-n="${v}" class="${i==A.length-1&&!y||i==0&&y?'hot':''}" ${y&&S.para<Math.round(f*v)?'disabled':''}>${y?'Al':'Sat'}${v>1?' '+v:''}${!y&&IT[k].ot?': '+lira(otTop(k,v)):''}</button>`).join('')}</div>${!y&&IT[k].ot?`<p>${otDol()>=1?'Fiyatı düştü, yarına toparlar.':'Sattıkça fiyatı düşer.'}</p>`:''}`:''}`
   }
   $('tic').innerHTML = `<div class="tu">${prt(K.p)}<div><h3>${tic.u.ad}</h3><p>${K.is}</p></div><b>${lira(S.para)}</b><button id="tkp">Kapat</button></div><div class="ta"><div class="tk"><h4>Çantan<span>${Math.round(load()*10)/10}/${capKg()} kg</span></h4><div class="tv">${X(S.bag,0)}</div>${dg.length?`<button id="tdg" class="hot" style="width:100%;margin-top:8px">${tic.k=='mumtaz'?'Değerlileri sat':'Nakit parayı ver'}: ${lira(dt)}</button>`:''}</div><div id="tdt">${D}</div>${K.mal.length?`<div class="tk"><h4>${tic.u.ad}<span>Şehre gidip gelince mal yenilenir</span></h4><div class="tv">${X(M,1)}</div></div>`:''}</div>`
 }
@@ -233,7 +236,7 @@ $('tic').onclick = e => {
     let n = 0;
     for (const q of[...S.bag.i])
       if (q.k == 'para' ||
-        tic.k == 'mumtaz' && IT[q.k].v) {n += q.n * satF(q, tic.k); S.bag.i.splice(S.bag.i.indexOf(q), 1)}
+        tic.k == 'mumtaz' && IT[q.k].v && !IT[q.k].ot) {n += q.n * satF(q, tic.k); S.bag.i.splice(S.bag.i.indexOf(q), 1)}
     ode(n);
     snd('parca');
     tic.s = null;
@@ -272,7 +275,7 @@ function ticYap(n) {
     n = Math.min(n, o.n);
     const w = o.su && o.su.k ? o.su: null;
     if (w && w.ek) for (const s in w.ek) if (w.ek[s]) ode(fyt(w.ek[s]) * .4);
-    ode(Math.max(1, f * n));
+    ode(IT[k].ot ? otSat(k, n): Math.max(1, f * n));
     o.n -= n;
     if (o.n < 1) {S.bag.i.splice(S.bag.i.indexOf(o), 1); tic.s = null}
   }

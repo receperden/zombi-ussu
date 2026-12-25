@@ -231,7 +231,7 @@ function bind(o) {
   /* ilk tohumlar */
   if (!o.tohum) {
     o.tohum = 1;
-    for (const k of SEBK) add(o.store, 't' + k, 3)
+    for (const k of SEBK) if (!SEB[k].ot) add(o.store, 't' + k, 3)
   }
   /* eski yığın şişeler tek tek, dolu şişeye döner */
   {

@@ -94,7 +94,7 @@ IT.metal.d = 'Silah, mermi ve sağlam yapılar için';
 /* sebzeler: yetişme süresi (sn), hasatta çıkan; w: bir sulama bu sürenin yarısını yetiştirir */
 const SEB = {havuc: {n: 'Havuç', s: 300, hun: 14},
   patates: {n: 'Patates', s: 420, hun: 20}, domates: {n: 'Domates', s: 540, hun: 12, thi: 8},
-  misir: {n: 'Mısır', s: 720, hun: 26}},
+  misir: {n: 'Mısır', s: 720, hun: 26}, mor: {n: 'Mor yaprak', s: 1800, ot: 1}}, /* ot: yalnız serada büyür, yenmez, satılır */
   SEBK = Object.keys(SEB);
 for (const k of SEBK) {
   const o = SEB[k];
@@ -102,8 +102,11 @@ for (const k of SEBK) {
     use: o.thi ? {hun: o.hun, thi: o.thi}: {hun: o.hun}};
   IT['t' + k] = {n: o.n + ' tohumu', w: 1, h: 1, s: 10, kg: .01, d: 'Sebze tarlasına ekilir'}
 }
+IT.mor = {n: 'Mor yaprak', w: 1, h: 1, s: 10, kg: .05, v: 30, ot: 1, d: 'Kurutma askısında kurutursan daha pahalı satılır'};
+IT.kmor = {n: 'Kuru mor yaprak', w: 1, h: 1, s: 10, kg: .02, v: 80, ot: 1, d: 'Metroda Mümtaz alır, çok satınca fiyatı düşer'};
+IT.tmor.d = 'Yalnız serada yetişir';
 let ZMN = () => Date.now();
-const EVK = {arma: 1, malz: 1, posta: 1, sebil: 1, radyo: 1, tarla: 1, varil: 1, ocak: 1, kumes: 1, lamba: 1};
+const EVK = {arma: 1, malz: 1, posta: 1, sebil: 1, radyo: 1, tarla: 1, varil: 1, ocak: 1, kumes: 1, lamba: 1, kask: 1};
 {
   const y = (k, n, h, o = {}, kg = .3) =>
     IT[k] = {n, w: 1, h: 1, s: 5, kg, d: `Açlığı ${h}${o.thi?', susuzluğu '+o.thi:''} giderir`, use: {hun: h, ...o}};

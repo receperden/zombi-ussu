@@ -45,6 +45,7 @@ Bütün yollar `kaynak/` klasörünün içindedir.
 | `insa-planlama.js` | Neyin nereye kurulabileceği |
 | `ev-cizimi.js` | Eve özel çizimler: halı, sera, tavuk, yağmur |
 | `ocak-kumes-posta.js` | Yemek pişirme, yumurta, lamba, posta kutusu |
+| `mor-yaprak.js` | Mor yaprak: kurutma askısı ve düşen satış fiyatı |
 | `insa-yerlestirme.js` | Yapı koyma, taşıma, döndürme |
 | `insa-katalogu.js` | İnşa kataloğu, hızlı çubuk, yapı menüsü |
 

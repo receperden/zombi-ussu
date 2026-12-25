@@ -229,6 +229,7 @@ function use() {
   if (e.t == 'malz') return openBench(1);
   if (e.t == 'lamba' && !e.nat) return lamAc(e);
   if (e.t == 'ocak' && !e.nat) return ocKul(e);
+  if (e.t == 'kask' && !e.nat) return kasKul(e);
   if (e.t == 'kumes') return yumAl(e.of || e);
   if (e.t == 'varil' && sebDol(e) < YUD)
     return say(rfV(e.x, e.y) ? 'Varil çatının altında, yağmur almıyor.': 'Varil boş. Yağmur yağınca dolar.');
