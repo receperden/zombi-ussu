@@ -1,8 +1,8 @@
 /* KONU: Can, hasar, maliyet ve denge sayıları: duvarlar, birimler, gidilebilen yerler */
 /* deri işleri: 0 = yalnız sergide, 1 = oyunda (mekanik/deri.js) */
 const DERI = 0;
-/* madenler ve eritme fırını: 0 = yalnız sergide, 1 = oyunda (mekanik/maden.js) */
-const MADEN = 0;
+/* eritme fırını: 0 = yalnız sergide, 1 = evde kurulur. Maden kayalarının haritadaki yeri ayrı: mekanik/maden.js MINS */
+const MADEN = 1;
 const TURRETS = false;
 // taretler şimdilik kapalı; true yapınca geri gelir
 const DEF = { // inşa edilebilir yapılar

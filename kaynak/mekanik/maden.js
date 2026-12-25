@@ -2,9 +2,9 @@
 /* ad: düğmede yazan, renk: kıvılcım, son: kaya bitince çıkan. az: her vuruşta taş verir, mineral yalnız sonunda çıkar */
 const MINR = {bronz: {ad: 'Bakırı kır', renk: '#d98a4a', son: 2}, demir: {ad: 'Demiri kır', renk: '#c9d0d6', son: 2},
   altin: {ad: 'Altını kır', renk: '#ffd45a', son: 2, az: 1}};
-/* haritadaki sıradan kayalardan bu kadarı mineralli olur. MADEN (temel/ayarlar.js) 0 iken
-   mineraller ve fırın yalnız Eşya sergisinde; 1 yapınca kayalar, inşa ve araştırma birlikte açılır */
-const MINS = MADEN ? {city: {demir: 5, bronz: 4, altin: 1}}: {};
+/* haritadaki sıradan kayalardan bu kadarı mineralli olur. Şimdilik boş: şehir haritası yenilenecek,
+   o yüzden şehre ve AVM'ye maden konmadı; kayalar yalnız Eşya sergisinde. Koymak için ör. city: {demir: 5, bronz: 4, altin: 1} */
+const MINS = {};
 function madenKur(kind) {
   const L = G.cells.filter(e => e && e.nat && e.t == 'rock' && !e.of);
   for (const k in MINS[kind]) for (let i = 0; i < MINS[kind][k] && L.length; i++) {

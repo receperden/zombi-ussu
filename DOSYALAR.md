@@ -72,7 +72,7 @@ Bütün yollar `kaynak/` klasörünün içindedir.
 | `balik.js` | Balık tutma: oltayı at, şamandıra batınca çek, dengeyi tut |
 | `deri.js` | Deri: ham deri, tabaklama tezgâhı, deri kıyafet ve çanta, sergide giyip deneme. `DERI` anahtarı `ayarlar.js` içinde |
 | `zirh.js` | Kurşun geçirmez zırhın dört seviyesi (25, 50, 75, 100 mavi), mavi bar ve tamir bedeli |
-| `maden.js` | Mineraller (bakır, demir, altın), hangi haritada kaç tane çıktığı ve eritme fırını. `MADEN` anahtarı `ayarlar.js` içinde |
+| `maden.js` | Mineraller (bakır, demir, altın), hangi haritada kaç tane çıktığı ve eritme fırını. Kayaların haritadaki yeri `MINS`, şimdilik boş |
 | `kanama.js` | Kanama: bandaj sarana kadar can azalır |
 | `olum.js` | Ölünce ne olur |
 | `fener.js` | El feneri, karanlık, ışığın duvarda kesilmesi |
