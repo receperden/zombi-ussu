@@ -20,24 +20,25 @@ function tarGun(e) {
   return q
 }
 function tarHal(e) {const q = tarGun(e); return !q ? 'ek': q.p >= 1 ? 'hasat': q.w > 0 ? 'bekle': 'sula'}
+/* tarla ve çorba için: önce kirli su gider, temizi içmeye kalır */
 const suBul = () =>
-  [S.bag, S.store, ...boxes()].flatMap(b => b.i).filter(o => o.k == 'water' && o.su >= YUD).sort((a, b) =>
-    a.su - b.su)[0];
+  [S.bag, S.store, ...boxes()].flatMap(b => b.i).filter(o => SISE(o.k) && o.su >= YUD).sort((a, b) =>
+    (b.k == 'ksu') - (a.k == 'ksu') || a.su - b.su)[0];
 function evYazi(e) {
   if (e.nat || e.k || !EVK[e.t]) return '';
   if (e.t == 'radyo') return e.on ? 'Radyoyu kapat': 'Radyoyu aç';
   if (e.t == 'sebil') return sebDol(e) < YUD ? 'Sebil doluyor': '';
   if (e.t == 'varil')
     return sebDol(e) < YUD ? yagiyor() && !rfV(e.x, e.y) ? 'Varil doluyor': 'Varil boş':
-      suAcik() ? 'Şişeyi doldur': 'Varilden iç';
+      suAcik(e) ? 'Şişeyi doldur': 'Kirli sudan iç';
   if (e.t == 'arma') return 'Araştır';
   if (e.t == 'malz') return 'Malzeme üret';
   if (e.t == 'posta') {const n = posYeni(); return n ? `Postayı oku (${n})`: 'Posta kutusu'}
   if (e.t == 'lamba') return e.on ? 'Lambayı söndür': 'Lambayı yak';
   if (e.t == 'ocak') {
     const h = ocHal(e);
-    return !h ? 'Yemek pişir':
-      h == 'pis' ? `Pişiyor, ${Math.max(1,Math.ceil(PISS-(ZMN()-e.oc.T)/1e3))} sn`: 'Yemeği al'
+    return !h ? 'Ocağı kullan':
+      h == 'pis' ? `${e.oc.L ? 'Kaynıyor': 'Pişiyor'}, ${Math.max(1,Math.ceil(PISS-(ZMN()-e.oc.T)/1e3))} sn`: e.oc.L ? 'Temiz suyu al': 'Yemeği al'
   }
   if (e.t == 'kumes') {const n = yumN(e.of || e); return n ? `Yumurta topla (${n})`: 'Yumurta yok'}
   const h = tarHal(e);
@@ -82,7 +83,7 @@ function tarBit(e) {
   } else if (i.is == 'sula' && h == 'sula') {
     const o = suBul();
     if (!o) return;
-    o.su = +(o.su - YUD).toFixed(2);
+    suAl(o);
     e.ek.w = SEB[e.ek.k].s * .52;
     snd('su', mid(e));
     for (let j = 0; j < 8; j++) puff(x + rnd(-18, 18), y + rnd(4, 26), '#8fb8cc', 2);
@@ -115,7 +116,7 @@ $('tohm').onclick = ev => {
   if (!b || !e) return;
   tohKapa();
   const k = b.dataset.k;
-  if (e.t == 'ocak') return void(k && !build && P.hp > 0 && ocPis(e, k));
+  if (e.t == 'ocak') return void(k && !build && P.hp > 0 && (k == 'su' ? suKay(e): ocPis(e, k)));
   if (k && !G.act && !build && P.hp > 0 && tarHal(e) == 'ek') tarIs(e, 'ek', 1, k)
 };
 /* radyo: cızırtı, uzak bir ıslık ve mors; müzik yok. Uzaklaştıkça kısılır */

@@ -10,7 +10,7 @@ const CATS = [['Yapı', ['wall', 'pencere', 'door', 'fence', 'citkapi', 'floor',
   ['Dekorasyon', ['hali', 'lamba', 'perde', 'tablo']]],
   PAINTS = new Set(['wall', 'fence', 'floor', 'spike', 'tarla', 'cati', 'hali', 'sera', 'dtelli']);
 const BINF = {cati: 'Kapalı odayı tek dokunuşla kaplar', citkapi: 'Sana açılır, zombi üstünden atlayabilir',
-  dtelli: 'Düşmanı yavaşlatır, en fazla ' + 10 + ' tane', varil: 'Yağmur yağınca dolar, açık havaya koy',
+  dtelli: 'Düşmanı yavaşlatır, en fazla ' + 10 + ' tane', varil: 'Yağmur yağınca dolar, suyu ocakta kaynatılır',
   ocak: 'Et ve sebze pişirirsin, daha çok doyurur', kumes: 'İki kare kaplar, zamanla yumurta verir',
   sera: 'Tarlanın üstüne kurulur, yarı kat hızlı büyütür', hali: 'Yan yana serince büyük halı olur',
   lamba: 'Yakıp söndürürsün', perde: 'Pencereye takılır', tablo: 'Düz duvara asılır', malz: 'İki kare kaplar',

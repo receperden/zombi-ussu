@@ -23,7 +23,7 @@ const SINIF = {silah: k =>
     ['wood', 'stone', 'metal', 'elek', 'benzin', 'tutkal', 'bant', 'dtel', 'halat', 'hip', 'hurda', 'kalas', 'koli',
       'tel', 'vida', 'vidak', 'yapis', 'civi', 'civik', 'dal', 'yaprak', 'axe', 'pickaxe', 'crowbar',
       'sledge'].includes(k),
-  yemek: k => !!IT[k].use && (IT[k].use.hun > 0 || IT[k].use.thi > 0) && k != 'water',
+  yemek: k => !!IT[k].use && (IT[k].use.hun > 0 || IT[k].use.thi > 0) && !SISE(k),
   ilac: k => ['band', 'ilkyardim', 'agri', 'antib', 'vitamin', 'adrenalin'].includes(k),
   giyim: k => /^[hclpw]$/.test(IT[k].eq || '') || ['cloth', 'carsaf', 'iplik', 'ip', 'deri'].includes(k), domates: 12,
   patates: 18, havuc: 13, misir: 23, tdomates: 8, tpatates: 8, thavuc: 8, tmisir: 8, yumurta: 8, pet: 60, kpat: 34,

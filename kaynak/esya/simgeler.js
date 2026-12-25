@@ -56,7 +56,7 @@ const IKO = {"w": 1880, "h": 1172,
     "water2": [1404, 960, 104, 104], "water3": [1512, 960, 104, 104], "water4": [1620, 960, 104, 104],
     "yapis": [1728, 960, 104, 104], "yuzuk": [0, 1068, 104, 104]}};
 IKO.k.pack = IKO.k.pack1;
-IKO.k.water = IKO.k.water3;
+IKO.k.water = IKO.k.ksu = IKO.k.water3;
 let IKU = 'assets/ikon.webp';
 const IKP = {}; /* büyük resim geç çözülüp boş görünmesin diye her ikon küçük resim olarak hazır tutulur */
 async function ikonKes() {

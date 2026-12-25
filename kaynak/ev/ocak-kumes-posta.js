@@ -1,23 +1,55 @@
 /* KONU: Yemek pişirme, yumurta, lamba, posta kutusu */
 /* ==== ocak ==== */
+{
+  /* yatay telefonda altısı tek sıraya sığar */
+  const st = document.createElement('style');
+  st.textContent = '@media(orientation:landscape){#tohm .ock{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}#tohm .ock button{width:auto;min-width:0}}';
+  document.head.append(st)
+}
 const YEM = {pet: {c: {meat: 1}}, kpat: {c: {patates: 1}}, kmis: {c: {misir: 1}},
   omlet: {c: {yumurta: 2}}, corba: {c: {havuc: 1, patates: 1, domates: 1}, su: 1}},
   YEMK = Object.keys(YEM), PISS = 20;
 function ocHal(e) {return !e.oc ? '': ZMN() - e.oc.T < PISS * 1e3 ? 'pis': 'hazir'}
+/* su kaynatma: 1 odunla en çok 4 kirli şişe birden */
+const KAYS = 4, kirSu = () =>
+  [S.bag, S.store, ...boxes()].flatMap(b => b.i.filter(o => o.k == 'ksu' && o.su > 0).map(o => [b, o])).slice(0, KAYS);
+function suKay(e) {
+  const L = kirSu();
+  if (ocHal(e) || !L.length || !can({wood: 1})) return;
+  pay({wood: 1});
+  for (const [b, o]of L) b.i = b.i.filter(q => q != o);
+  e.oc = {k: 'water', T: ZMN(), L: L.map(q => q[1].su)};
+  snd('su', mid(e));
+  say('Su ocakta kaynıyor.');
+  save();
+  hud()
+}
 const ocOlur = k => can({...YEM[k].c, wood: 1}) && (!YEM[k].su || !!suBul());
 function ocAc(e) {
   toh = e;
-  $('tohm').innerHTML = '<h4>Ne pişirelim?<button data-k="" aria-label="Kapat">✕</button></h4><div>' +
+  const ks = kirSu(), kl = ks.reduce((n, q) => n + q[1].su, 0);
+  $('tohm').innerHTML = '<h4>Ocakta ne yapalım?<button data-k="" aria-label="Kapat">✕</button></h4><div class="ock">' +
+    `<button data-k="su" ${ks.length && can({wood: 1})?'':'disabled'}>${icon('water')}<b>Su kaynat</b><small>${ks.length?lt(kl)+' kirli su':'kirli su yok'}</small></button>` +
     YEMK.map(k =>
       `<button data-k="${k}" ${ocOlur(k)?'':'disabled'}>${icon(k)}<b>${IT[k].n}</b><small>${YEM[k].su?'havuç, patates, domates, su':Object.entries(YEM[k].c).map(([q,n])=>n+' '+IT[q].n.toLocaleLowerCase('tr')).join(', ')}</small></button>`).join('') +
-    '</div><p>Her yemek 1 odun yakar</p>';
+    '</div><p>Her seferinde 1 odun yakar</p>';
   $('tohm').hidden = false
 }
 function ocKul(e) {
   const h = ocHal(e);
   if (!h) return ocAc(e);
   const k = e.oc.k;
-  if (h == 'pis') return say(`${IT[k].n} pişiyor, ${Math.max(1,Math.ceil(PISS-(ZMN()-e.oc.T)/1e3))} saniye kaldı.`);
+  if (h == 'pis') return say(`${e.oc.L ? 'Su kaynıyor': IT[k].n + ' pişiyor'}, ${Math.max(1,Math.ceil(PISS-(ZMN()-e.oc.T)/1e3))} saniye kaldı.`);
+  if (e.oc.L) {
+    let n = 0;
+    while (e.oc.L.length && give('water', 1, e.oc.L[0])) n += e.oc.L.shift();
+    if (!n) return say('Koyacak yerin yok.');
+    if (!e.oc.L.length) e.oc = null;
+    snd('su');
+    float(cx(e), cy(e) - 26, `+${lt(n)} temiz su`, '#8fd0ee');
+    save();
+    return hud()
+  }
   if (!give(k, 1)) return say('Koyacak yerin yok.');
   e.oc = null;
   snd('koy');
@@ -27,7 +59,7 @@ function ocKul(e) {
 }
 function ocPis(e, k) {
   if (ocHal(e) || !ocOlur(k)) return;
-  if (YEM[k].su) {const o = suBul(); o.su = +(o.su - YUD).toFixed(2)}
+  if (YEM[k].su) suAl(suBul());
   pay({...YEM[k].c, wood: 1});
   e.oc = {k, T: ZMN()};
   snd('koy', mid(e));

@@ -34,8 +34,9 @@ function setGear(s, k, w) {
 }
 const MAT = ['wood', 'stone', 'metal', 'cloth'], RES = ['wood', 'stone', 'metal', 'cloth', 'food'],
   mkbox = (w, h, o) => ({w, h, i: [], ...o}), dim = (k, r) => r ? [IT[k].h, IT[k].w]: [IT[k].w, IT[k].h];
-/* şişe tükenmez: o.su içindeki litredir (0-1) */
-const YUD = .25,
+/* şişe tükenmez: o.su içindeki litredir (0-1). water temiz, ksu kirli su; kirli şişe boşalınca yine water olur */
+const YUD = .25, SISE = k => k == 'water' || k == 'ksu',
+  suAl = o => {o.su = Math.max(0, +(o.su - YUD).toFixed(2)); if (o.su <= 0) o.k = 'water'},
   lt = n => String(+n.toFixed(2)).replace('.', ',') + ' L',
   suTop = b => b.i.reduce((n, o) => n + (o.k == 'water' ? o.su || 0: 0), 0),
   kgOf = b =>
@@ -68,8 +69,8 @@ const room = (k, su = 0) => Math.max(0, Math.floor((capKg() - kgOf(S.bag)) / (IT
 function add(b, k, n, su) {
   if (b.only && !b.only.includes(k)) return 0;
   n = Math.floor(n);
-  if (k == 'water' && su == null) su = (1 + (R() * 4 | 0)) * YUD;
-  if (b == S.bag) n = Math.min(n, room(k, k == 'water' ? su: 0));
+  if (SISE(k) && su == null) su = (1 + (R() * 4 | 0)) * YUD;
+  if (b == S.bag) n = Math.min(n, room(k, SISE(k) ? su: 0));
   let left = n;
   const s = stackOf(b, k);
   if (s > 1) for (const o of b.i) if (left > 0 && o.k == k && o.n < s && !o.q) {
@@ -81,7 +82,7 @@ function add(b, k, n, su) {
     const p = spot(b, k);
     if (!p) break;
     const m = Math.min(left, s);
-    b.i.push({k, n: m, ...p, ...(k == 'water' ? {su}: SIL(k) ? {su: su && su.k == k ? su: newW(k)}: {})});
+    b.i.push({k, n: m, ...p, ...(SISE(k) ? {su}: SIL(k) ? {su: su && su.k == k ? su: newW(k)}: {})});
     left -= m
   }
   return Math.max(0, n - left)
@@ -100,7 +101,8 @@ function rem(b, k, n) {
 function tidy(b) {
   const sw = {};
   for (const o of b.i) if (SIL(o.k))(sw[o.k] || (sw[o.k] = [])).push(o.su && o.su.k ? o.su: newW(o.k));
-  const sl = b.i.filter(o => o.k == 'water').map(o => o.su || 0).sort((a, c) => c - a), l = {};
+  const sl = {}, l = {};
+  for (const q of['water', 'ksu']) sl[q] = b.i.filter(o => o.k == q).map(o => o.su || 0).sort((a, c) => c - a);
   for (const o of b.i) l[o.k] = (l[o.k] || 0) + o.n;
   const old = b.i, h0 = b.h;
   b.i = [];
@@ -114,7 +116,7 @@ function tidy(b) {
       return false
     }
     const m = Math.min(l[k], s(k));
-    b.i.push({k, n: m, ...p, ...(k == 'water' ? {su: sl.shift() || 0}: SIL(k) ? {su: sw[k].shift() || newW(k)}: {})});
+    b.i.push({k, n: m, ...p, ...(SISE(k) ? {su: sl[k].shift() || 0}: SIL(k) ? {su: sw[k].shift() || newW(k)}: {})});
     l[k] -= m
   }
   return true

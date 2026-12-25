@@ -1,7 +1,10 @@
 /* KONU: Oyunu kaydetme ve kaldığın yerden başlama */
 /* ---- kayıt ---- */
 /* içindeki su kadar dolu çizilen şişe */
-const icSu = v => icon('water' + Math.round(clamp(v || 0, 0, 1) * 4));
+const icSu = (v, kir) => {
+  const h = icon('water' + Math.round(clamp(v || 0, 0, 1) * 4));
+  return kir ? h.replace('filter:none', 'filter:sepia(1) saturate(2) brightness(.72)'): h
+};
 /* son yer: harita, konum, yön ve can. Trende kapanırsa varılacak durak, ölünce ev yazılır */
 function yerAl() {
   if (!G || !P || !P.type) return S.yer;

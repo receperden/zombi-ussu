@@ -93,7 +93,7 @@ function hud() {
           yerde(e) ? e.t == 'dal' ? 'Odun topla': 'Taş topla':
             G.act ? 'Bekle…':
               evYazi(e) ? evYazi(e):
-                e.sb != null ? suAcik() ? 'Şişeyi doldur': 'Sebilden iç':
+                e.sb != null ? suAcik(e) ? 'Şişeyi doldur': 'Sebilden iç':
                   P.auto ? 'Bırak':
                     e.nat && isRes(e) ?
                       (hasTool(toolOf(e)) ? e.t == 'tree' ? 'Ağacı kes': e.t == 'ore' ? 'Madeni kır': 'Taşı kır':

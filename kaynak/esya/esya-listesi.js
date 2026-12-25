@@ -8,6 +8,8 @@ const IT = {wood: {n: 'Odun', w: 2, h: 1, s: 10, kg: .5, d: 'İnşaat ve üretim
   food: {n: 'Konserve', w: 1, h: 1, s: 5, kg: .4, d: 'Açlığı 35 giderir, 10 can verir', use: {hun: 35, hp: 10}},
   water: {n: 'Su şişesi', w: 1, h: 1, s: 1, kg: .1,
     d: '1 litre alır. Her içişte 0,25 litre gider, susuzluğu 15 azaltır', use: {thi: 15}},
+  ksu: {n: 'Kirli su', w: 1, h: 1, s: 1, kg: .1,
+    d: 'Yağmur varilinden. İçersen canın azalır, ocakta kaynat ya da tarlayı sula', use: {thi: 8}},
   band: {n: 'Bandaj', w: 1, h: 1, s: 5, kg: .1, d: '50 can verir, kanamayı durdurur', use: {hp: 50}},
   ammo: {n: 'Mermi', w: 1, h: 1, s: 60, kg: .01, d: 'Tabanca kullanır'},
   pick: {n: 'Maymuncuk', w: 1, h: 1, s: 5, kg: .05, d: 'Kapıyı sessizce açar'},

@@ -89,11 +89,11 @@ function itemEl(o, b) {
   d.className = 'it' + (o.q ? ' q': '') + (sel && sel.it == o ? ' sel': '');
   d.style.cssText = `left:${o.x*cell}px;top:${o.y*cell}px;width:${w*cell}px;height:${h*cell}px`;
   if (o.q) d.textContent = '?'; else {
-    d.innerHTML = (o.k == 'water' ? icSu(o.su): icon(o.k, o.r)) +
-      (o.k == 'water' ? `<b>${lt(o.su)}</b>`:
+    d.innerHTML = (SISE(o.k) ? icSu(o.su, o.k == 'ksu'): icon(o.k, o.r)) +
+      (SISE(o.k) ? `<b>${lt(o.su)}</b>`:
         o.n > 1 ? `<b>${o.n}</b>`: o.su && o.su.k ? (o.su.ek ? `<b>${o.su.m}</b>`: '') + sagB(o.su): '');
     d.setAttribute('role', 'button');
-    d.setAttribute('aria-label', `${IT[o.k].n} ${o.k=='water'?lt(o.su):o.n}`)
+    d.setAttribute('aria-label', `${IT[o.k].n} ${SISE(o.k)?lt(o.su):o.n}`)
   }
   d.ref = {box: b, it: o};
   return d
@@ -154,12 +154,12 @@ function drawInv() {
     if (sel.slot) bt.push(['un', 'Çıkar']); else {
       bt.push(['mv', inBag ? (inv.t == 'ground' ? 'Yere bırak': 'Aktar'): 'Al']);
       if (d.eq) bt.push(['eq', d.eq == 'm' || d.eq == 'g' ? 'Kuşan': 'Giy']);
-      if (d.use && (inBag || own())) bt.push(['us', o.k == 'water' ? 'İç': d.use.kur ? 'Kur': 'Kullan']);
+      if (d.use && (inBag || own())) bt.push(['us', SISE(o.k) ? 'İç': d.use.kur ? 'Kur': 'Kullan']);
       if (o.n > 1) bt.push(['sp', 'Böl'])
     }
     if (o.su && o.su.m > 0) bt.push(['bo', 'Mermiyi al']);
     if (sel.slot && inv) bt.push(['mv', inv.t == 'ground' ? 'Yere bırak': 'Aktar']);
-    i.innerHTML = `<p><b>${d.n}${o.k=='water'?' · '+(o.su?lt(o.su):'boş'):o.n>1?' ×'+o.n:''}</b> ${d.d}. ${(d.kg*o.n+(+o.su||0)).toFixed(1).replace('.',',')} kg</p><div>${bt.map(([a,t],j)=>`<button data-i="${a}" class="${j?'':'hot'}">${t}</button>`).join('')}</div>`
+    i.innerHTML = `<p><b>${d.n}${SISE(o.k)?' · '+(o.su?lt(o.su):'boş'):o.n>1?' ×'+o.n:''}</b> ${d.d}. ${(d.kg*o.n+(+o.su||0)).toFixed(1).replace('.',',')} kg</p><div>${bt.map(([a,t],j)=>`<button data-i="${a}" class="${j?'':'hot'}">${t}</button>`).join('')}</div>`
   }
 }
 const clash = () =>
@@ -228,48 +228,62 @@ function equip(ref, s) {
   return true
 }
 /* bir yudum: önce en az kalan şişe biter, şişe çantada kalır */
-function drink(from, it) {
+function drink(from, it, kir) {
   if (P.hp <= 0 || P.down > 0) return false;
-  const t = q => q.i.filter(o => o.k == 'water' && o.su > 0).sort((a, b) => a.su - b.su)[0],
+  const t = q => q.i.filter(o => o.k == (kir ? 'ksu': 'water') && o.su > 0).sort((a, b) => a.su - b.su)[0],
     o = it ? it.su > 0 && it:
       t(from || S.bag) || !from && G.kind == 'home' && (t(S.store) || boxes().map(t).find(Boolean)),
     de = m => {inv ? say2(m): say(m); return false};
   if (!o) return de(cnt(S.bag, 'water') || it ? 'Şişen boş. Bir sebil bulup doldur.': 'Çantanda su yok.');
   if (S.thi > 97) return de('Susamadın.');
-  o.su = Math.max(0, +(o.su - YUD).toFixed(2));
+  suAl(o);
+  if (kir) return kirIc();
   S.thi = Math.min(100, S.thi + IT.water.use.thi);
   float(P.x, P.y - 44, `+${IT.water.use.thi} su`, '#8fd0ee');
   return true
 }
-/* sebil: çantadaki şişeleri doldurur, şişe yoksa biraz içirir */
-const suAcik = () => S.bag.i.some(o => o.k == 'water' && o.su < 1);
+/* kirli su susuzluğu az giderir, can götürür ama öldürmez */
+function kirIc() {
+  S.thi = Math.min(100, S.thi + IT.ksu.use.thi);
+  P.hp = Math.max(Math.min(P.hp, 1), P.hp - 8);
+  float(P.x, P.y - 44, `+${IT.ksu.use.thi} su`, '#b7a46a');
+  const m = 'Kirli su mideni bozdu. Önce ocakta kaynat.';
+  inv ? say2(m): say(m, 3);
+  return true
+}
+/* sebil ve varil: çantadaki şişeleri doldurur, şişe yoksa biraz içirir. Varilin suyu kirlidir, temiz suyun üstüne konmaz */
+const suKap = (o, e) => o.su < 1 && (e && e.t == 'varil' ? o.k == 'ksu' || o.k == 'water' && !(o.su > 0): o.k == 'water'),
+  suAcik = e => S.bag.i.some(o => suKap(o, e));
 function sebil(e) {
   let n = 0, agir = 0;
-  for (const o of S.bag.i.filter(o => o.k == 'water' && o.su < 1).sort((a, b) => b.su - a.su)) {
+  for (const o of S.bag.i.filter(o => suKap(o, e)).sort((a, b) => b.su - a.su)) {
     const yer = Math.floor((capKg() - kgOf(S.bag) + 1e-6) / YUD) * YUD, m = Math.min(1 - o.su, e.sb - n, yer);
     if (yer < Math.min(1 - o.su, YUD)) agir = 1;
     if (m <= 0) continue;
     o.su = +(o.su + m).toFixed(2);
+    if (e.t == 'varil') o.k = 'ksu';
     n += m
   }
   if (n) {
     e.sb = +(e.sb - n).toFixed(2);
     snd('su');
-    float(cx(e), cy(e) - 26, `+${lt(n)} su`, '#8fd0ee');
+    float(cx(e), cy(e) - 26, `+${lt(n)} ${e.t == 'varil' ? 'kirli su': 'su'}`, e.t == 'varil' ? '#b7a46a': '#8fd0ee');
     if (e.sb <= 0) say(e.t == 'varil' ? 'Varilin suyu bitti.': 'Sebilin suyu bitti.')
   }
     else if (agir) say('Çantan çok ağır, su almıyor.');
       else if (S.thi > 97) say(cnt(S.bag, 'water') ? 'Şişelerin dolu.': 'Susamadın. Şişen olsaydı doldururdun.');
         else {
     e.sb = Math.max(0, +(e.sb - YUD).toFixed(2));
-    S.thi = Math.min(100, S.thi + 15);
     snd('su');
-    float(P.x, P.y - 44, '+15 su', '#8fd0ee')
+    if (e.t == 'varil') kirIc(); else {
+      S.thi = Math.min(100, S.thi + 15);
+      float(P.x, P.y - 44, '+15 su', '#8fd0ee')
+    }
   }
   hud()
 }
 function useItem(k, from, it) {
-  if (k == 'water') return drink(from, it);
+  if (SISE(k)) return drink(from, it, k == 'ksu');
   const v = IT[k] && IT[k].use;
   if (!v || P.hp <= 0 || P.down > 0) return false;
   if (v.kur) return tzBasla(k, from);
@@ -422,7 +436,7 @@ $('ivall').onclick = () => {
   if (own()) {
     let f = 0;
     for (const k of puts()) {
-      if (k == 'water') {
+      if (SISE(k)) {
         for (const o of S.bag.i.filter(o => o.k == k))
           if (add(inv.box, k, 1, o.su)) S.bag.i = S.bag.i.filter(q => q != o); else f++;
         continue
