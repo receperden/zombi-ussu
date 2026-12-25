@@ -88,7 +88,7 @@ function olcRapor(kisa) {
     `Çekirdek: ${n.hardwareConcurrency||'?'} · Bellek: ${n.deviceMemory?n.deviceMemory+' GB':'?'}`,
     `Ekran: ${innerWidth}x${innerHeight} · yoğunluk ${devicePixelRatio} · dokunmatik ${phone?'evet':'hayır'}`,
     `İçeride: ${top==window?'sekme':'çerçeve (uygulama ya da Claude sayfası)'}`);
-  L.push('', '[Ayarlar]', `Kalite: ${AU.v.q==null?'otomatik':'elle'} ${['yüksek','orta','düşük'][qual]} · Efekt: ${S.efz?'az':'çok'}`,
+  L.push('', '[Ayarlar]', `Kalite: ${phone?'telefon':AU.v.q==null?'otomatik':'elle'} ${['yüksek','orta','düşük'][qual]} · Efekt: ${S.efz?'az':'çok'}`,
     `Kalite düşüşleri: ${OLC.kal.join(', ')||'yok'}`);
   const r = performance.getEntriesByType('resource');
   L.push('', '[Açılış]', `Oyuna kadar: ${(OLC.yuk/1e3).toFixed(1)} sn · dosya ${r.length} · inen ${(r.reduce((a,e)=>a+(e.transferSize||0),0)/1048576).toFixed(1)} MB`,

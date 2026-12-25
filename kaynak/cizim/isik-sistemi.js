@@ -57,11 +57,11 @@ const MI = {A: {value: null}, B: {value: null}, K: {value: new THREE.Vector4(0, 
   P0.customProgramCacheKey = function() {return (this._obc || '').toString()};
   C.lights_pars_begin += '\n#ifdef STANDARD\nuniform sampler2D miA,miB,miR;uniform vec4 miK,miO,miF;\n' + FNK +
     '\n#endif\n';
+  const yer = (k, a, b) => {
+    if (!C[k].includes(a)) throw Error('isik parcasi: ' + a);
+    C[k] = C[k].replace(a, b)
+  };
   {
-    const yer = (k, a, b) => {
-      if (!C[k].includes(a)) throw Error('isik parcasi: ' + a);
-      C[k] = C[k].replace(a, b)
-    };
     yer('lights_fragment_begin', 'geometry.normal = normal;',
       `geometry.normal = normal;
 float miD=1.,miV=1.;
@@ -82,6 +82,18 @@ if(miO.z>0.){vec3 mQ=cameraPosition-vViewPosition*mat3(viewMatrix)+normal*mat3(v
     throw Error('isik parcasi: RE_Direct');
   C.lights_fragment_begin = C.lights_fragment_begin.replaceAll('RE_Direct( directLight, geometry, material, reflectedLight );',
     'if(directLight.color!=vec3(0.)){RE_Direct( directLight, geometry, material, reflectedLight );}');
+  /* telefonda Düşük ayar (gölge türü BASIC): gölge kenarı 16 yerine 4 örnekle, mat yüzeyin yansıması ayrı okuma yapmadan */
+  yer('shadowmap_pars_fragment', 'shadow = texture2DCompare( shadowMap, shadowCoord.xy, shadowCoord.z );',
+    `vec2 sP=shadowCoord.xy*shadowMapSize-.5,sF=fract(sP);sP=(floor(sP)+.5)/shadowMapSize;vec2 sT=1./shadowMapSize;
+shadow=mix(mix(texture2DCompare(shadowMap,sP,shadowCoord.z),texture2DCompare(shadowMap,sP+vec2(sT.x,0.),shadowCoord.z),sF.x),
+mix(texture2DCompare(shadowMap,sP+vec2(0.,sT.y),shadowCoord.z),texture2DCompare(shadowMap,sP+sT,shadowCoord.z),sF.x),sF.y);`);
+  yer('lights_fragment_maps',
+    'radiance += getLightProbeIndirectRadiance( geometry.viewDir, geometry.normal, material.specularRoughness, maxMipLevel );',
+    `
+#if defined( USE_SHADOWMAP ) && defined( SHADOWMAP_TYPE_BASIC ) && defined( STANDARD ) && defined( ENVMAP_TYPE_CUBE_UV )
+if(material.specularRoughness>.35)radiance+=iblIrradiance*.31831;else
+#endif
+radiance += getLightProbeIndirectRadiance( geometry.viewDir, geometry.normal, material.specularRoughness, maxMipLevel );`);
   C.lights_fragment_begin += `
 #if defined( STANDARD ) && defined( RE_IndirectDiffuse )
 irradiance*=miD;

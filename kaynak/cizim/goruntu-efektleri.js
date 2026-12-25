@@ -86,11 +86,25 @@ function sight(dt) {
   g.fill();
   vmt.needsUpdate = true
 }
+/* telefonda Düşük ayar: parlama ve kenar yumuşatma kapalı, gölge ve yansıma ucuz yoldan */
+const hafif = () => phone && qual > 1;
+function hafifUyg() {
+  const h = hafif(), t = h ? THREE.BasicShadowMap: THREE.PCFSoftShadowMap;
+  bloom.enabled = !h;
+  comp.reset(h ? new THREE.WebGLRenderTarget(4, 4, {type: THREE.HalfFloatType}): RT.clone());
+  W = 0;
+  if (gl.shadowMap.type == t) return;
+  gl.shadowMap.type = t;
+  const f = m => {if (m) m.needsUpdate = true};
+  for (const m of MATS) f(m);
+  for (const k in LIB) if (Array.isArray(LIB[k])) for (const q of LIB[k]) f(q.m);
+  sc.traverse(o => {for (const m of[].concat(o.material || [])) f(m)})
+}
 function resize() {
   W = innerWidth;
   H = innerHeight;
   const d = Math.min(devicePixelRatio || 1, phone ? 1.5: 2) * [1, .8, .62][qual] * (TST.k == 'yari' ? .5: 1);
-  cv.dpr = Math.min(2, devicePixelRatio || 1);
+  cv.dpr = Math.min(hafif() ? 1.5: 2, devicePixelRatio || 1);
   cv.width = W * cv.dpr;
   cv.height = H * cv.dpr;
   gl.setPixelRatio(d);

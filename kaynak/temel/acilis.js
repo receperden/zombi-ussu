@@ -204,7 +204,7 @@ function kare(t) {
   const o1 = OLC.on ? performance.now(): 0;
   draw();
   if (OLC.on && TST.S) tstKare(raw, performance.now() - o0); else if (OLC.on) olcKare(raw, o1 - o0, performance.now() - o1);
-  if (AU.v.q == null && raw > .034 && raw < .3) {
+  if (!phone && AU.v.q == null && raw > .034 && raw < .3) {
     if (++slow > 70 && qual < 2) {
       qual++;
       slow = 0;
@@ -244,6 +244,7 @@ async function start(d) {
   try {degisKur(index(await degG))} catch(e) {console.warn('degis', e)}
   perdeAc('Dünya hazırlanıyor, ilk açılış biraz sürebilir…');
   await bekle(60);
+  grafUyg();
   await metroYukle();
   if (S.yer && S.yer.k == 'avm') await av2Yukle();
   yerBasla();
@@ -252,7 +253,6 @@ async function start(d) {
   draw();
   perdeKapat();
   $('load').classList.remove('ilk');
-  if (AU.v.q) grafUyg();
   OLC.yuk = performance.now();
   if (OLC.on) olcAc(1);
   if (d && d.S && S.mt.gir) $('ana').hidden = true; else anaAc();
