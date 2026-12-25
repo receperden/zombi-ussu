@@ -42,9 +42,10 @@ function avmPlan() {
     const e = at(AVX + x, AVY[1] + y);
     if (e) e.yk = 1
   }
+  avKapBar(0);
   avEk();
   if (G.ek2) avSiper();
-  avKapBar();
+  avKapBar(1);
   odaModel();
   avBow();
   avWc();

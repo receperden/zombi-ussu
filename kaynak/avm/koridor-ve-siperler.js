@@ -213,18 +213,22 @@ function avSiper() {
   kur(2, 91, 43, 3, [['raf', 0, 0, 2], ['koli', 2, 0], ['tabure', 1, 1.6, 0], ['yerSise', 2.2, 1.4, 0, 1]]);
   G.sip = S1
 }
-/* kapı barikatları: yan yatmış raf ya da dolap, üstünde ve yanında yığın; üstünden atlanmaz */
-function avKapBar() {
+/* kapı barikatları: yan yatmış raf ya da dolap, üstünde ve yanında yığın; üstünden atlanmaz.
+   Önce (0) yerleri tutulur ki siper ve bank gelmesin, sonra (1) eşyası dizilir */
+function avKapBar(cizim) {
   const PI = Math.PI, rn = TOH(5117);
   for (const L of[0, 1, 2]) for (const {x, y, a, b, yer, od}of avOd[L].kpb) {
     const X = AVX + x, Y = AVY[L] + y, q = b > 0 ? 0: a < 0 ? 1: b < 0 ? 2: 3;
-    blk(X, Y);
-    for (const u of yer) blk(X + a + (b ? u: 0), Y + b + (a ? u: 0), 1);
+    if (!cizim) {
+      blk(X, Y);
+      for (const u of yer) blk(X + a + (b ? u: 0), Y + b + (a ? u: 0), 1);
+      continue
+    }
     if (!LIB.v_forklift || !G.ek2) continue;
     const kur = (k, u, v, r = 0, t = 0, h = 0, s = 1) => {
       const [p, w] = q == 1 ? [-v, u]: q == 2 ? [-u, -v]: q == 3 ? [v, -u]: [u, v];
       G.ek2.push([k, X + a + .5 + p, .09 + h, Y + b + .5 + w, r - q * PI / 2 + (rn() - .5) * .08, t, s])
-    }, tur = od && od.no ? 0: od && /ofis|yemek/.test(od.k) ? 1: 2;
+    }, tur = !od || /ofis|yemek|koridor/.test(od.k) ? 1: od.no && od.tip != 'yapi' ? 0: 2;
     kur(tur ? 'dolapA': 'mrk1', 0, -.08, .05 + (q == 1 || q == 2 ? PI: 0), 'z');
     kur('koli1', -.42, -.1, .25, 0, .98);
     kur('boxT', .38, -.06, 1.2, 0, .98, 1.1);

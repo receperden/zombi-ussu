@@ -144,9 +144,9 @@ function icDuvar(b, sk) {
       /* açık kapı kanadı: duvara dayanık */
       const yn = rn() < .5 ? 1: -1, a = (1.25 + rn() * .25) * yn, u = .4;
       if (b.kpb && b.kpb.has(x + ',' + y)) {
-        /* barikatlı kapı kapalı durur */
+        /* barikatlı kapı kapalı durur; kalın ki duvar kesilince içi boş görünmesin */
         for (const [y0, y1]of[[.03, ALC], [ALC, 1.98]])
-          kutu(h ? .92: .06, y1 - y0, h ? .06: .92, x + .5, (y0 + y1) / 2, y + .5, kc, C)
+          kutu(h ? .92: .54, y1 - y0, h ? .54: .92, x + .5, (y0 + y1) / 2, y + .5, kc, C)
       } else if (h) {
         const X = x + .08 + Math.cos(a) * u, Z = y + .5 + yn * .2 + Math.abs(Math.sin(a)) * u * yn;
         for (const [y0, y1]of[[.03, ALC], [ALC, 1.98]]) kutu(.8, y1 - y0, .045, X, (y0 + y1) / 2, Z, kc, C, -a);

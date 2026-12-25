@@ -9,6 +9,8 @@ const AVSIP = [[1, 48, 19, 10, 7],
 const AVOTO = [[[73, 47], [18, 73]],
   [[147, 19], [157, 19], [129, 28], [32, 42], [64, 35], [24, 69], [66, 71], [127, 9], [114, 71]],
   [[79, 9], [83, 71], [99, 29], [127, 29], [24, 19], [19, 41], [129, 28], [32, 42], [39, 71]]];
+/* arkası boş (kapalı) alanların barikatlı kapıları [x, y, a, b]; a, b: barikatın durduğu yön */
+const AVKPB = [[], [[151, 56, -1, 0]], [[121, 54, 0, 1], [136, 28, -1, 0], [136, 53, -1, 0]]];
 function avKat(L) {
   const g = Array.from({length: AH},
     (_, y) => Array.from({length: AW}, (_, x) => !x || !y || x == AW - 1 || y == AH - 1 ? '#': '.')),
@@ -481,9 +483,11 @@ function avKat(L) {
   }
   /* önüne eşya gelen kapı: o eşya kalkar, kapı barikatla tutulur (avKapBar kurar) */
   const kpb = [];
+  for (const [x, y]of AVKPB[L]) g[y][x] = '+';
   for (let y = 1; y < AH - 1; y++) for (let x = 1; x < AW - 1; x++) {
     if (g[y][x] != '+') continue;
-    const d = [[1, 0], [-1, 0], [0, 1], [0, -1]].find(([a, b]) => !'.+:#=~'.includes(g[y + b][x + a]));
+    const z = AVKPB[L].find(q => q[0] == x && q[1] == y),
+      d = z ? z.slice(2): [[1, 0], [-1, 0], [0, 1], [0, -1]].find(([a, b]) => !'.+:#=~'.includes(g[y + b][x + a]));
     if (!d) continue;
     const [a, b] = d, yer = [-1, 0, 1].filter(u => {
       const X = x + a + (b ? u: 0), Y = y + b + (a ? u: 0);
