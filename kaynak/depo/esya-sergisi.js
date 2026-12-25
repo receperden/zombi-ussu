@@ -187,7 +187,7 @@ function sergiParca() {
   for (const k in MINR) {kur('sg_' + k, [['ore_' + k + 1, 0, 0, 0, .6, 1.4]]); kur('sg_i' + k, [['i_' + k, 0, 0, 0, 0, .6]]); kur('sg_ik' + k, [['i_k' + k, 0, 0, 0, .4, .6]])}
   kur('sg_eritme', [['eritme'], ['eritmeA']]);
   kur('sg_icam', [['i_cam', 0, 0, 0, .4, .6]]);
-  kur('sg_pres', [['pres'], ['presT'], ['presK']]);
+  kur('sg_pres', [['pres'], ['presT', ...PRT], ['presA'], ...PRI.map(p => ['presK', p[0], p[1], p[2]])]);
   kur('sg_ihkagit', [['i_hkagit', 0, .02, 0, .4, .6]]);
   kur('sg_ikcam', [['i_kcam', 0, 0, 0, .4, .6]]);
   kur('sg_tarla', tarla);

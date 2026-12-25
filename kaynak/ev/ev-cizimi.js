@@ -130,9 +130,12 @@ function ekMasa(e, x, z, ht) {
     const X = x - Math.sin(r) * .1, Z = z - Math.cos(r) * .1, h = gho || capt ? '': erHal(e);
     ao(X, Z, 1.3, 1, r);
     put('pres', X, 0, Z, r, 1, 1, 1, 0, 0, ht);
-    /* basarken tabla iner kalkar */
-    put('presT', X, h == 'is' ? -.13 * Math.max(0, Math.sin(time * 1.8)): 0, Z, r, 1, 1, 1, 0, 0, ht);
-    if (h && erBek(e)) put('presK', X, 0, Z, r)
+    /* basarken teker döner ve kağıt merdaneden geçer; basılanlar ipe asılır */
+    const co = Math.cos(r), si = Math.sin(r), yer = (n, [x, y, z], ...a) => put(n, X + co * x + si * z, y, Z - si * x + co * z, r, 1, 1, 1, ...a),
+      vit = gho || capt, bk = vit ? 3: h ? Math.min(3, erBek(e)): 0;
+    yer('presT', PRT, h == 'is' ? time * 3 % 6.283: 0, 0, ht);
+    if (vit || h == 'is') put('presA', X, 0, Z, r, 1, 1, 1, 0, 0, ht);
+    for (let i = 0; i < bk; i++) yer('presK', PRI[i], 0, PRI[i][3], ht)
   } else if (e.t == 'eritme') {
     const X = x - Math.sin(r) * .1, Z = z - Math.cos(r) * .1, h = gho || capt ? '': erHal(e);
     ao(X, Z, 1.4, 1.2, r);
