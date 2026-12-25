@@ -35,4 +35,11 @@
       new THREE.Matrix4().compose(new V3(x, y, 0), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, a, 0)), new V3(.42, .23, .95))])),
       MS({color: hx(c), roughness: ro, metalness: me, flatShading: true}))]
   }
+  /* cam: üst üste iki levha, kenarı yeşile çalar */
+  const cam = (c, o) => MS({color: hx(c), roughness: .12, metalness: .2, transparent: true, opacity: o}), lev = [[-.06, .52, 0, -.12], [.1, .5, .16, -.2]];
+  const L = (w, h, k) => merge(lev.map(([x, y, z, a]) => [new THREE.BoxGeometry(w, h, k), new THREE.Matrix4().compose(new V3(x, y, z),
+    new THREE.Quaternion().setFromEuler(new THREE.Euler(-.12, 0, a)), new V3(1, 1, 1))]));
+  LIB.i_cam = [geoM(L(.86, .96, .05), cam('#9fd3cf', .62)), geoM(L(.9, 1, .03), cam('#3f8f84', .5)),
+    geoM(merge([-.16, .06, .2].map((x, i) => [new THREE.BoxGeometry(i == 1 ? .09: .04, .62, .004), new THREE.Matrix4().compose(new V3(x, .54, .2),
+      new THREE.Quaternion().setFromEuler(new THREE.Euler(-.12, 0, -.75)), new V3(1, 1, 1))])), basic({color: hx('#ffffff'), transparent: true, opacity: .55}))]
 }

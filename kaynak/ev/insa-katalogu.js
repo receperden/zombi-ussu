@@ -1,4 +1,6 @@
 /* KONU: İnşa kataloğu, hızlı çubuk, yapı menüsü */
+/* bedel satırındaki küçük resim; çizimi olmayan malzemede eşyanın resmi */
+const malIc = k => IC[k] ? `<svg viewBox="0 0 17 17" aria-label="${N[k]}">${IC[k]}</svg>`: icon(k);
 /* yapı kartlarının resimleri oyundaki modellerden çekilir */
 let THUMB = null;
 function thumbs() {
@@ -87,7 +89,7 @@ const KT = {on: 0, c: -1, q: '', y: 0, g: null},
   sade = t => t.toLocaleLowerCase('tr').replace(/[ıçğöşüâî]/g, c => 'icgosuai'['ıçğöşüâî'.indexOf(c)]),
   malY = c =>
     Object.entries(c).map(([q, n]) =>
-      `<i class="${total(q)>=n||!S.mal?'':'low'}"><svg viewBox="0 0 17 17" aria-label="${N[q]}">${IC[q]}</svg>${n}</i>`).join('');
+      `<i class="${total(q)>=n||!S.mal?'':'low'}">${malIc(q)}${n}</i>`).join('');
 /* hızlı çubuk: sabitlenenler kalır, yeni seçilen en eskisinin yerine geçer; diğerleri yer değiştirmez */
 const HZK = 6, hiz = () => {
   if (!S.hiz) S.hiz = ['bench', 'wall', 'door', 'floor', 'chest'].map((k, i) => ({k, t: i, p: 0}));
@@ -169,7 +171,7 @@ function katCiz(bas) {
   if (bas) $('klis').scrollTop = 0
 }
 const bedE = () =>
-  MATK.map(k => `<i><svg viewBox="0 0 17 17" aria-label="${N[k]}">${IC[k]}</svg>${total(k)}</i>`).join(''),
+  MATK.map(k => `<i>${malIc(k)}${total(k)}</i>`).join(''),
   MATK = [...new Set(Object.values(DEF).flatMap(d => Object.keys(d.cost[0])))];
 const KLT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 11V7.500a4.500 4.500 0 0 1 9 0V11" fill="none" stroke="currentColor" stroke-width="2.600"/><rect x="4.500" y="10.500" width="15" height="11" rx="2" fill="currentColor"/><path d="M12 14.500v3.500" stroke="#1b1c17" stroke-width="2.400" stroke-linecap="round"/></svg>';
 function kart([k, tek]) {
@@ -272,7 +274,7 @@ function menCiz() {
 }
 const malK = c =>
   Object.entries(c).map(([q, n]) =>
-    `<i><svg viewBox="0 0 17 17" aria-label="${N[q]}">${IC[q]}</svg>${n}</i>`).join('');
+    `<i>${malIc(q)}${n}</i>`).join('');
 function menYer() {
   const m = build && build.men;
   if (!m) {

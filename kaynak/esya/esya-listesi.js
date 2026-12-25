@@ -64,7 +64,7 @@ const GK = ['', 'pistol', 'smg', 'shotgun', 'sniper', 'rifle'],
   v('saat', 'Kol saati', .1, 5, 400);
   v('yuzuk', 'Yüzük', .02, 5, 650);
   v('kolye', 'Altın kolye', .05, 5, 900);
-  v('kulce', 'Altın külçe', 1, 5, 5000);
+  v('kulce', 'Banka altını', 1, 5, 5000);
   v('telefon', 'Telefon', .2, 5, 300);
   v('para', 'Nakit para', .01, 100, 50);
   e('tutkal', 'Ahşap tutkalı', 1, 1, 3, .5, 'Ahşap işleri için');
@@ -111,6 +111,7 @@ IT.altin = {n: 'Ham altın', w: 1, h: 1, s: 10, kg: .3, v: 300, md: 1, d: 'Çok 
 IT.kbronz = {n: 'Bronz külçe', w: 1, h: 1, s: 10, kg: .8, v: 70, md: 1, d: '2. seviye kurşun geçirmez zırh için'};
 IT.kdemir = {n: 'Demir külçe', w: 1, h: 1, s: 10, kg: .8, v: 50, md: 1, d: '3. seviye kurşun geçirmez zırh için'};
 IT.kaltin = {n: 'Altın külçe', w: 1, h: 1, s: 10, kg: .5, v: 660, md: 1, d: '4. seviye kurşun geçirmez zırh için, metroda Mümtaz iyi para verir'};
+IT.cam = {n: 'Cam', w: 1, h: 1, s: 10, kg: .4, d: 'Eritme fırınında taştan yapılır, sera kurmak için'};
 IT.olta = {n: 'Olta', w: 1, h: 3, s: 1, kg: .8, d: 'Su kenarında balık tutarsın'};
 IT.balik = {n: 'Çiğ balık', w: 1, h: 1, s: 5, kg: .4, d: 'Çiğ yenmez, ocakta pişirilir'};
 let ZMN = () => Date.now();

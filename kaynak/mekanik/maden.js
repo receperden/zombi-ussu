@@ -1,4 +1,4 @@
-/* KONU: Mineraller (bakır, demir, altın), hangi haritada kaç tane çıktığı ve külçe yapan eritme fırını */
+/* KONU: Mineraller (bakır, demir, altın), hangi haritada kaç tane çıktığı ve külçe ile cam yapan eritme fırını */
 /* ad: düğmede yazan, renk: kıvılcım, son: kaya bitince çıkan. az: her vuruşta taş verir, mineral yalnız sonunda çıkar */
 const MINR = {bronz: {ad: 'Bakırı kır', renk: '#d98a4a', son: 2}, demir: {ad: 'Demiri kır', renk: '#c9d0d6', son: 2},
   altin: {ad: 'Altını kır', renk: '#ffd45a', son: 2, az: 1}};
@@ -13,18 +13,19 @@ function madenKur(kind) {
     e.mn = k
   }
 }
-/* ==== eritme fırını: ERO ham maden 1 külçe olur, bir seferde en çok ERN külçe, külçe başına ERS saniye.
-   e.oc = {k: 'kbronz' | 'kdemir' | 'kaltin', n, T, a: alınan külçe}. Külçeler teker teker çıkar, çıkan hemen alınabilir ==== */
-const ERO = 2, ERN = 5, ERS = 60, ERC = {wood: 2};
-/* geçen saniye, çıkan külçe, alınmayı bekleyen külçe */
-const erGec = e => Math.max(0, (ZMN() - e.oc.T) / 1e3), erCik = e => Math.min(e.oc.n, erGec(e) / ERS | 0),
+/* ==== eritme fırını. ERT: çıkan eşya: {g: giren, o: bir tane için kaç giren, s: tanesi kaç saniye}. Yeni tarif buraya bir satır.
+   Bir seferde en çok ERN tane. e.oc = {k: çıkan, n, T, a: alınan}. Teker teker çıkar, çıkan hemen alınabilir ==== */
+const ERT = {kbronz: {g: 'bronz', o: 2, s: 60}, kdemir: {g: 'demir', o: 2, s: 60}, kaltin: {g: 'altin', o: 2, s: 60},
+  cam: {g: 'stone', o: 4, s: 30}}, ERK = Object.keys(ERT), ERN = 5, ERC = {wood: 2};
+/* geçen saniye, çıkan, alınmayı bekleyen */
+const erGec = e => Math.max(0, (ZMN() - e.oc.T) / 1e3), erCik = e => Math.min(e.oc.n, erGec(e) / ERT[e.oc.k].s | 0),
   erBek = e => e.oc ? Math.max(0, erCik(e) - (e.oc.a || 0)): 0,
   erHal = e => !e.oc ? '': erCik(e) < e.oc.n ? 'is': 'hazir',
-  erSure = e => {const s = Math.ceil(e.oc.n * ERS - erGec(e)); return s > 59 ? Math.ceil(s / 60) + ' dakika': s + ' saniye'},
-  erYazi = e => erBek(e) ? `Külçe hazır (${erBek(e)})`: erHal(e) ? 'Eriyor, ' + erSure(e): 'Maden erit',
-  erAdet = k => Math.min(ERN, total(k) / ERO | 0);
-/* pencere: üstte tarifler, altta giren maden, ok ve çıkan külçe. erE: açık fırın, erK: seçili maden, erY: son çizilen hâl */
-let erE = null, erK = 'bronz', erY = '';
+  erSure = e => {const s = Math.ceil(e.oc.n * ERT[e.oc.k].s - erGec(e)); return s > 59 ? Math.ceil(s / 60) + ' dakika': s + ' saniye'},
+  erYazi = e => erBek(e) ? `${e.oc.k == 'cam' ? 'Cam': 'Külçe'} hazır (${erBek(e)})`: erHal(e) ? 'Eriyor, ' + erSure(e): 'Fırını kullan',
+  erAdet = k => Math.min(ERN, total(ERT[k].g) / ERT[k].o | 0);
+/* pencere: üstte tarifler, altta giren maden, ok ve çıkan külçe. erE: açık fırın, erK: seçili tarif, erY: son çizilen hâl */
+let erE = null, erK = 'kbronz', erY = '';
 {
   const st = document.createElement('style');
   st.textContent = `#erp{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;width:min(440px,calc(100vw - 365px));min-width:340px;background:#161713fa;border-radius:6px;padding:8px;box-shadow:0 8px 30px #0009}
@@ -49,7 +50,8 @@ let erE = null, erK = 'bronz', erY = '';
 #erp .ey{position:relative;width:100%;height:24px;background:#34352c;clip-path:polygon(0 30%,82% 30%,82% 0,100% 50%,82% 100%,82% 70%,0 70%)}
 #erp .ey i{position:absolute;inset:0;background:linear-gradient(90deg,#b8461c,#ffb03a);transform:scaleX(0);transform-origin:left}
 #erp .eo button{min-height:0;height:36px;width:100%;max-width:170px;padding:0;font-size:17px}
-@media(max-height:330px){#erp{top:auto;bottom:4px;transform:translateX(-50%);padding:5px 6px}#erp h4{display:none}#erp #erx{top:0;right:2px;height:28px}#erp .er{height:33px}#erp .er :is(svg,img){width:26px;height:26px}#erp .ef{margin-top:5px;padding:5px 12px}#erp .ek{height:60px}}
+@media(max-height:480px){#erp{top:auto;bottom:6px;transform:translateX(-50%)}#erp .er{height:33px}}
+@media(max-height:330px){#erp{bottom:3px;padding:3px 6px 5px}#erp h4{display:none}#erp #erx{top:0;right:2px;height:28px}#erp .er{height:30px;margin-top:2px}#erp .er :is(svg,img){width:26px;height:26px}#erp .ef{margin-top:5px;padding:5px 12px}#erp .ek{height:56px}#erp .eo button{height:30px}}
 @media(orientation:portrait){#erp{width:calc(100vw - 16px)}}`;
   document.head.append(st);
   const p = document.createElement('div');
@@ -66,38 +68,38 @@ let erE = null, erK = 'bronz', erY = '';
 }
 function erKapa() {erE = null; $('erp').hidden = true}
 function erCiz() {
-  const e = erE, h = erHal(e), o = e.oc, k = h ? o.k.slice(1): erK, n = h ? o.n: erAdet(k), bek = erBek(e),
-    gir = h ? (o.n - erCik(e)) * ERO: n * ERO, kc = q => IT[q].n;
+  const e = erE, h = erHal(e), o = e.oc, k = h ? o.k: erK, {g, o: kac} = ERT[k], n = h ? o.n: erAdet(k), bek = erBek(e),
+    gir = h ? (o.n - erCik(e)) * kac: n * kac, kc = q => IT[q].n;
   $('erp').innerHTML = `<h4>Eritme fırını</h4><button id="erx" aria-label="Kapat">✕</button><div class="eb"><span>Eşya</span><span>Malzeme</span><span>Süre</span></div>` +
-    Object.keys(MINR).map(q => `<button class="er${q == k ? ' sec': ''}" data-k="${q}" aria-pressed="${q == k}" ${h ? 'disabled': ''}><span>${icon('k' + q)}${kc('k' + q)}</span><span>${icon(q)}${ERO} ${kc(q)} <small class="${total(q) < ERO ? 'az': ''}">(${total(q)})</small></span><span>${ERS / 60} dk</span></button>`).join('') +
-    `<div class="ef"><div class="ek${gir ? '': ' sol'}" role="img" aria-label="Eriyecek: ${gir} ${kc(k)}">${icon(k)}<b>${gir}</b></div><div class="eo"><div class="ey"><i></i></div>` +
-    (h ? '<span id="ert"></span>': `<button id="erb" class="hot" ${n && can(ERC) ? '': 'disabled'}>${!n ? 'Maden yetmiyor': can(ERC) ? 'Erit': 'Odun yetmiyor'}</button><span>${ERC.wood} odun yakar</span>`) +
-    `</div><button id="era" class="ek${bek ? ' al': ' sol'}" ${bek ? '': 'disabled'} aria-label="${bek ? bek + ' ' + kc('k' + k) + ' al': kc('k' + k)}">${icon('k' + k)}<b>${h ? bek: n}</b></button></div>`
+    ERK.map(q => `<button class="er${q == k ? ' sec': ''}" data-k="${q}" aria-pressed="${q == k}" ${h ? 'disabled': ''}><span>${icon(q)}${kc(q)}</span><span>${icon(ERT[q].g)}${ERT[q].o} ${kc(ERT[q].g)} <small class="${total(ERT[q].g) < ERT[q].o ? 'az': ''}">(${total(ERT[q].g)})</small></span><span>${ERT[q].s < 60 ? ERT[q].s + ' sn': ERT[q].s / 60 + ' dk'}</span></button>`).join('') +
+    `<div class="ef"><div class="ek${gir ? '': ' sol'}" role="img" aria-label="Eriyecek: ${gir} ${kc(g)}">${icon(g)}<b>${gir}</b></div><div class="eo"><div class="ey"><i></i></div>` +
+    (h ? '<span id="ert"></span>': `<button id="erb" class="hot" ${n && can(ERC) ? '': 'disabled'}>${!n ? 'Malzeme yetmiyor': can(ERC) ? 'Erit': 'Odun yetmiyor'}</button><span>${ERC.wood} odun yakar</span>`) +
+    `</div><button id="era" class="ek${bek ? ' al': ' sol'}" ${bek ? '': 'disabled'} aria-label="${bek ? bek + ' ' + kc(k) + ' al': kc(k)}">${icon(k)}<b>${h ? bek: n}</b></button></div>`
 }
 /* her göstergede bir: uzaklaşınca kapanır, külçe çıkınca yenilenir, ok dolar */
 function erTik() {
   const e = erE;
   if (!e) return;
   if (build || inv || G.act || P.hp <= 0 || at(e.x, e.y) != e || dist(P, mid(e)) > 92) return erKapa();
-  const h = erHal(e), y = [h, erBek(e), h ? erCik(e): erK, Object.keys(MINR).map(total), total('wood')].join();
+  const h = erHal(e), y = [h, erBek(e), h ? erCik(e): erK, ERK.map(q => total(ERT[q].g)), total('wood')].join();
   if (y != erY) {erY = y; erCiz()}
   if (h) {
-    $('erp').querySelector('.ey i').style.transform = `scaleX(${h == 'is' ? erGec(e) / ERS % 1: 0})`;
-    $('ert').textContent = h == 'is' ? `${erSure(e)} kaldı`: 'Külçelere dokun, al'
+    $('erp').querySelector('.ey i').style.transform = `scaleX(${h == 'is' ? erGec(e) / ERT[e.oc.k].s % 1: 0})`;
+    $('ert').textContent = h == 'is' ? `${erSure(e)} kaldı`: 'Sağdaki kutudan al'
   }
 }
 function erKul(e) {
   erE = e;
   erY = '';
-  if (!erHal(e) && !erAdet(erK)) erK = Object.keys(MINR).find(erAdet) || erK;
+  if (!erHal(e) && !erAdet(erK)) erK = ERK.find(erAdet) || erK;
   $('erp').hidden = false;
   erTik()
 }
 function erKoy(e, k) {
-  const n = MINR[k] ? erAdet(k): 0;
+  const n = ERT[k] ? erAdet(k): 0;
   if (erHal(e) || !n || !can(ERC)) return;
-  pay({[k]: n * ERO, ...ERC});
-  e.oc = {k: 'k' + k, n, T: ZMN()};
+  pay({[ERT[k].g]: n * ERT[k].o, ...ERC});
+  e.oc = {k, n, T: ZMN()};
   snd('koy', mid(e));
   save();
   hud();
