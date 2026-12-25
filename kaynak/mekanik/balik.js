@@ -3,9 +3,9 @@
    P.olt: süren av. e: 'at' olta uçuyor, 'bek' balık bekleniyor, 'vur' balık vurdu, 'den' denge oyunu, 'cek' balık geliyor, 'bos' boş çekildi */
 const BLS = {at: .75, en: 3, fz: 5, vur: 1.15, cek: .75, bos: .45, buyuk: .2}, blUc = new V3();
 const golKoy = (x, y, rx, ry, h = 0) => (G.gol = G.gol || []).push({t: 'golet', x, y, rx, ry, h});
-/* denge: basılı tutunca iğne yükselir, bırakınca iner. Yeşil bölgede kaldıkça balık yaklaşır, dışında uzaklaşır.
-   kal, in: hızlanma; sur: sürtünme; bol: bölgenin yarı boyu, hz: bölgenin hızı ([küçük, büyük balık]); al, ver: saniyede kazanç, kayıp */
-const BLD = {kal: 2, in: 1.7, sur: 1.9, bol: [.19, .155], hz: [.27, .4], al: .21, ver: .17, bas: .35, alis: .8};
+/* denge: basılı tutunca yeşil alan (p) yükselir, bırakınca iner. Balık (h) içinde kaldıkça halka dolar, dışında boşalır.
+   kal, in: hızlanma; sur: sürtünme; bol: yeşil alanın yarı boyu, hz: balığın hızı ([küçük, büyük balık]); al, ver: saniyede kazanç, kayıp */
+const BLD = {kal: 2, in: 1.7, sur: 1.9, bol: [.19, .155], hz: [.27, .35], al: .21, ver: .19, bas: .35, alis: .8};
 /* sergide olta ödünç, tutulan balık çantaya girmez */
 const blOltam = () => G.kind == 'sergi' || cnt(S.bag, 'olta') > 0;
 function blYakin(m) {
@@ -40,7 +40,7 @@ function blCek() {
   const b = P.olt;
   if (b.e == 'vur') {
     b.n = R() < BLS.buyuk ? 2: 1;
-    Object.assign(b, {p: .35, v: 0, h: .45, hh: .45, ht: 0, il: BLD.bas});
+    Object.assign(b, {p: .4, v: 0, h: .45, hh: .45, ht: 0, il: BLD.bas});
     blHal(b, 'den', 1e9);
     snd('su', b, 1.1, 1.2)
   } else if (b.e == 'bek') {
@@ -81,8 +81,9 @@ function blDen(b, dt) {
   const g = b.n > 1 ? 1: 0, w = BLD.bol[g];
   b.v = (b.v + (blBas.size ? BLD.kal: -BLD.in) * dt) * Math.exp(-BLD.sur * dt);
   b.p += b.v * dt;
-  if (b.p < 0 || b.p > 1) {b.p = clamp(b.p, 0, 1); b.v = 0}
-  if ((b.ht -= dt) <= 0) {b.ht = rnd(.7, 1.6); b.hh = rnd(w, 1 - w)}
+  if (b.p < w || b.p > 1 - w) {b.p = clamp(b.p, w, 1 - w); b.v = 0}
+  if ((b.ht -= dt) <= 0) {b.ht = rnd(.7, 1.6); b.hh = b.h > .5 ? rnd(.08, b.h - .22): rnd(b.h + .22, .92)}
+  b.yn = Math.sign(b.hh - b.h);
   b.h += clamp(b.hh - b.h, -BLD.hz[g] * dt, BLD.hz[g] * dt);
   b.ic = Math.abs(b.p - b.h) < w;
   /* ilk anlarda kayıp yok, eli alışsın */
@@ -216,24 +217,115 @@ function blIsaret() {
   c.fillRect(-2.500, 5, 5, 5);
   c.restore()
 }
-/* denge çubuğu: solda bölge ve iğne, sağda balığın ne kadar yaklaştığı */
+/* denge çubuğu: suyun içinde yüzen balık, onu izleyen yeşil alan, altta dolan halka */
+const blRenk = k => k < .25 ? '#e8553a': k < .6 ? '#f0b43c': '#7fd348';
+/* balık simgesi: burnu +x yönünde, boyu yaklaşık 2 birim */
+function blSimge(x, y, s, a, dol, ken) {
+  c.save();
+  c.translate(x, y);
+  c.rotate(a);
+  c.scale(s, s);
+  c.beginPath();
+  c.moveTo(1, 0);
+  c.quadraticCurveTo(.35, -.62, -.45, -.1);
+  c.lineTo(-1, -.5);
+  c.quadraticCurveTo(-.78, 0, -1, .5);
+  c.lineTo(-.45, .1);
+  c.quadraticCurveTo(.35, .62, 1, 0);
+  c.closePath();
+  c.lineJoin = 'round';
+  c.lineWidth = .34;
+  c.strokeStyle = ken;
+  c.stroke();
+  c.fillStyle = dol;
+  c.fill();
+  c.fillStyle = ken;
+  c.beginPath();
+  c.arc(.55, -.1, .1, 0, 7);
+  c.fill();
+  c.lineWidth = .08;
+  c.beginPath();
+  c.arc(.1, 0, .34, -.8, .8);
+  c.stroke();
+  c.restore()
+}
 function blCubuk(b) {
-  const w = BLD.bol[b.n > 1 ? 1: 0], h = Math.min(190, H * .5), q = proj(P.x, 1, P.y), sol = proj(b.x, 0, b.y).x > q.x,
-    x = clamp(sol ? q.x - 96: q.x + 56, 20, W - 80), /* şamandıranın öbür yanında */
-    y = clamp(q.y - h * .55, 60, H - h - 14), Y = v => y + h * (1 - v), kut = (a, d, e, f, r, col) => {
-    c.fillStyle = col;
+  const bk = b.n > 1, w = BLD.bol[bk ? 1: 0], h = Math.min(250, H * .46), G1 = 28, q = proj(P.x, 1, P.y),
+    sol = proj(b.x, 0, b.y).x > q.x, /* şamandıranın öbür yanında */
+    x = Math.round(clamp(sol ? q.x - 104: q.x + 78, 16, W - 60)), y = Math.round(clamp(q.y - h * .6, 52, Math.max(52, H - h - 108))),
+    Y = v => y + h * (1 - v), X = x + G1 / 2, il = clamp(b.il, 0, 1), rk = blRenk(il),
+    kut = (a, d, e, f, r, col, ken, kl = 1) => {
     c.beginPath();
     c.roundRect(a, d, e, f, r);
-    c.fill()
+    c.fillStyle = col;
+    c.fill();
+    if (ken) {c.lineWidth = kl; c.strokeStyle = ken; c.stroke()}
+  }, ge = (y0, y1, ...L) => {
+    const g = c.createLinearGradient(0, y0, 0, y1);
+    L.forEach((v, i) => g.addColorStop(i / (L.length - 1), v));
+    return g
   };
-  kut(x - 6, y - 6, 52, h + 12, 7, '#0e100de6');
-  kut(x, y, 24, h, 4, '#2a2d26');
-  kut(x, Y(b.h + w), 24, h * w * 2, 4, b.ic ? '#8fc24a': '#5f7a3a');
-  /* iğne */
-  kut(x - 4, Y(b.p) - 3.5, 32, 7, 3, '#160e18');
-  kut(x - 3, Y(b.p) - 2.5, 30, 5, 2, b.ic ? '#fff': '#ff8a5a');
-  /* ilerleme */
-  kut(x + 31, y, 9, h, 3, '#2a2d26');
-  const k = clamp(b.il, 0, 1);
-  kut(x + 31, y + h * (1 - k), 9, h * k, 3, k < .22 ? '#d8452e': '#ffd24a')
+  c.save();
+  /* gövde */
+  kut(x - 9, y - 9, G1 + 18, h + 58, 11, '#0b0d0ae0', '#00000080', 3);
+  kut(x - 8, y - 8, G1 + 16, h + 56, 10, ge(y, y + h, '#23271ff0', '#12150ff0'), '#ffffff14');
+  /* su */
+  kut(x, y, G1, h, 5, ge(y, y + h, '#24505a', '#143540', '#0a1d26'));
+  c.beginPath();
+  c.roundRect(x, y, G1, h, 5);
+  c.clip();
+  c.fillStyle = '#ffffff12';
+  for (let i = 1; i < 8; i++) c.fillRect(x, y + h * i / 8, i % 2 ? 6: 10, 1);
+  for (let i = 0; i < 5; i++) {
+    const k = (time * (.1 + i * .023) + i * .37) % 1;
+    c.beginPath();
+    c.arc(x + 5 + i * 41 % 17 + Math.sin(time * 2 + i) * 1.5, Y(k), 1 + i % 3 * .5, 0, 7);
+    c.fillStyle = '#bfe6ee3a';
+    c.fill()
+  }
+  /* yeşil alan */
+  const y0 = Y(b.p + w), zh = h * w * 2;
+  kut(x, y0, G1, zh, 4, b.ic ? ge(y0, y0 + zh, '#a6f05a', '#5fcb30', '#3f9f24'):
+    ge(y0, y0 + zh, '#c08a45', '#946230', '#6c4522'));
+  kut(x + 3, y0 + 3, 4, zh - 6, 2, b.ic ? '#ffffff48': '#ffffff1c');
+  kut(x + .75, y0 + .75, G1 - 1.5, zh - 1.5, 4, '#0000', b.ic ? '#d6ffa0': '#e8b878', 1.5);
+  c.restore();
+  c.save();
+  /* çerçeve */
+  c.beginPath();
+  c.roundRect(x - 1, y - 1, G1 + 2, h + 2, 6);
+  c.lineWidth = 2;
+  c.strokeStyle = '#d9b45a';
+  c.stroke();
+  /* balık */
+  blSimge(X + Math.sin(time * 6) * 1.2, Y(b.h), bk ? 16: 13, -Math.PI / 2 * (b.yn || 1) + Math.sin(time * 13) * .16,
+    bk ? '#ffd86a': '#f7fbf4', '#13200f');
+  /* halka ve ortasında kanca */
+  const cy = y + h + 27, R0 = 15;
+  c.lineCap = 'round';
+  c.beginPath();
+  c.arc(X, cy, R0, 0, 7);
+  c.fillStyle = '#0b0d0a';
+  c.fill();
+  c.lineWidth = 5;
+  c.strokeStyle = '#343a2d';
+  c.stroke();
+  c.beginPath();
+  c.arc(X, cy, R0, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * il);
+  c.strokeStyle = rk;
+  c.stroke();
+  c.lineWidth = 2;
+  c.lineJoin = 'round';
+  c.strokeStyle = rk;
+  c.beginPath();
+  c.arc(X + 1.5, cy - 7, 1.8, 0, 7);
+  c.stroke();
+  c.beginPath();
+  c.moveTo(X + 1.5, cy - 5);
+  c.lineTo(X + 1.5, cy + 2.5);
+  c.arc(X - 2, cy + 2.5, 3.5, 0, Math.PI);
+  c.lineTo(X - 5.5, cy);
+  c.lineTo(X - 3.4, cy + 1.6);
+  c.stroke();
+  c.restore()
 }
