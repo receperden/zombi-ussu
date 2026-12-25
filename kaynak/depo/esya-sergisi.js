@@ -11,7 +11,8 @@ const SERGI = [["SON EKLENENLER",
     ["sg_packd", "Deri çanta (dene)"], ["sg_kz1", "Kurşun geçirmez zırh 1 (dene)"],
     ["sg_vest", "Kurşun geçirmez zırh 2 (dene)"], ["sg_kz3", "Kurşun geçirmez zırh 3 (dene)"],
     ["sg_kz4", "Kurşun geçirmez zırh 4 (dene)"], ["sg_eritme", "Eritme fırını"],
-    ["sg_ikbronz", "Bronz külçe"], ["sg_ikdemir", "Demir külçe"], ["sg_ikaltin", "Altın külçe"], ["sg_icam", "Cam"], ["sg_ikcam", "Kırık cam"]],
+    ["sg_ikbronz", "Bronz külçe"], ["sg_ikdemir", "Demir külçe"], ["sg_ikaltin", "Altın külçe"], ["sg_icam", "Cam"], ["sg_ikcam", "Kırık cam"], ["sg_pres", "Kağıt presi"],
+    ["sg_ihkagit", "Kullanılmış kağıt"]],
   400],
   ["YERİNE GELENLER",
   [["tupKafes", "Tüp dolabı"], ["lastikY", "Lastik yığını"], ["kirikT", "Kırık tahtalar"],
@@ -186,6 +187,8 @@ function sergiParca() {
   for (const k in MINR) {kur('sg_' + k, [['ore_' + k + 1, 0, 0, 0, .6, 1.4]]); kur('sg_i' + k, [['i_' + k, 0, 0, 0, 0, .6]]); kur('sg_ik' + k, [['i_k' + k, 0, 0, 0, .4, .6]])}
   kur('sg_eritme', [['eritme'], ['eritmeA']]);
   kur('sg_icam', [['i_cam', 0, 0, 0, .4, .6]]);
+  kur('sg_pres', [['pres'], ['presT'], ['presK']]);
+  kur('sg_ihkagit', [['i_hkagit', 0, .02, 0, .4, .6]]);
   kur('sg_ikcam', [['i_kcam', 0, 0, 0, .4, .6]]);
   kur('sg_tarla', tarla);
   kur('sg_sera', [...tarla, ['serC'], ['serY'], ['serY', 0, 0, 0, PI], ['serU'], ['serU', 0, 0, 0, PI],
