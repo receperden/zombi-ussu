@@ -222,7 +222,7 @@ function avPay() {
     }
     od.forEach((o, i) => {
       const dep = / deposu$/.test(o.ad) && i && od[i - 1].no,
-        A = AVGAN[L][(dep ? od[i - 1]: o).ad.replace(' (yasak bölge)', '')],
+        A = AVGAN[L][(dep ? od[i - 1]: o).ad],
         n = (Array.isArray(A) ? A[dep ? 1: 0]: dep ? 0: A) | 0, B = aday[i], S2 = [];
       /* seçilenler birbirine yapışmasın: altı adaydan en uzağı */
       while (S2.length < n && B.length) {

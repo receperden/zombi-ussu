@@ -350,7 +350,7 @@ function avKat(L) {
     for (const [x, y]of[[140, 4], [146, 4], [152, 4], [140, 11], [146, 11], [152, 11]])
       for (let i = 0; i < 2; i++) C(x + i, y + 1, '¥');
     for (let y = 2; y < 17; y++) if (y % 4) C(160, y, y % 3 ? '>': 'D');
-    O(137, 1, 24, 17, 'teknik', 'Kazan dairesi (yasak bölge)', 'insaat', {risk: 3, deg: 3});
+    O(137, 1, 24, 17, 'teknik', 'Kazan dairesi', 'insaat', {risk: 3, deg: 3});
     C(148, 18, '+');
     C(136, 9, '+');
     R(1, 62, 24, 1, '#');
@@ -392,7 +392,7 @@ function avKat(L) {
       for (let j = 0; j < h; j += 3) for (let x = 6; x < 13; x++) if (x != 9) C(x, y + j, (x + j) % 3 ? 'D': 'B');
       O(5, y, 9, h, 'depo', 'Depo ' + 'BCDE'[i], 'crate', {deg: 1 + (i == 2)})
     });
-    /* doğu: yasak bakım alanı */
+    /* doğu: bakım alanı */
     R(146, 18, 1, 45, '#');
     for (const y of[33, 48]) R(146, y, 15, 1, '#');
     for (const [y, h]of[[19, 14], [34, 14], [49, 13]]) {
@@ -402,9 +402,9 @@ function avKat(L) {
     }
     C(153, 33, '+');
     C(153, 48, '+');
-    O(147, 19, 14, 14, 'teknik', 'Bakım atölyesi (yasak bölge)', 'insaat', {risk: 2, deg: 2});
-    O(147, 34, 14, 14, 'teknik', 'Pompa dairesi (yasak bölge)', 'insaat', {risk: 2, deg: 2});
-    O(147, 49, 14, 13, 'teknik', 'Havalandırma (yasak bölge)', 'elk', {risk: 3, deg: 3});
+    O(147, 19, 14, 14, 'teknik', 'Bakım atölyesi', 'insaat', {risk: 2, deg: 2});
+    O(147, 34, 14, 14, 'teknik', 'Pompa dairesi', 'insaat', {risk: 2, deg: 2});
+    O(147, 49, 14, 13, 'teknik', 'Havalandırma', 'elk', {risk: 3, deg: 3});
     /* merkez lobi */
     for (let x = 62; x < 100; x++) for (const y of[34, 48]) C(x, y, x > 77 && x < 84 ? ':': '=');
     for (let y = 34; y < 49; y++)
