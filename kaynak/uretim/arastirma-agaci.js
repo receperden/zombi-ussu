@@ -21,7 +21,7 @@ const AGAC = (() => {
           A('pistol', A('ammo', A('sacma', A('tufek'))), L('smg', L('shotgun', L('rifle', L('sniper')))),
             A('agizlik', A('uzsarjor', L('susturucu')), A('tutamak', L('nokta', L('durbun'), L('lazer')))))),
         D('Tuzak', A('kapan', A('tbomba'))),
-        D('Kıyafet', A('pack0', A('pack1', L('pack2')), A('belt', A('pants', A('kzirh'), A('helmet', L('vest'))), ...(DERI ? [A('deldiven', A('cizme', A('ceket', A('packd'))))]: [])))),
+        D('Kıyafet', A('pack0', A('pack1', L('pack2')), A('belt', A('pants', A('kz1'), A('helmet', L('vest', L('kz3', L('kz4'))))), ...(DERI ? [A('deldiven', A('cizme', A('ceket', A('packd'))))]: [])))),
         D('Sağlık', A('band', L('ilkyardim')))]},
     {id: 'malz', n: 'Malzeme tezgahı',
       a: [D('Ahşap', A('kalas', A('hip', A('halat')))),

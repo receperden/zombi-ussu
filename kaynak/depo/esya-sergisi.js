@@ -8,7 +8,9 @@ const SERGI = [["SON EKLENENLER",
     ["golet", "Balık göleti (dene)"], ["sg_olta", "Olta"], ["sg_balik", "Çiğ balık"],
     ["sg_pbalik", "Pişmiş balık"], ["sg_hderi", "Ham deri"], ["sg_tabak", "Tabaklama tezgâhı"],
     ["sg_ceket", "Deri ceket (dene)"], ["sg_deldiven", "Deri eldiven (dene)"], ["sg_cizme", "Deri çizme (dene)"],
-    ["sg_packd", "Deri çanta (dene)"], ["sg_kzirh", "Zırh kzirhsı"]],
+    ["sg_packd", "Deri çanta (dene)"], ["sg_kz1", "Kurşun geçirmez zırh 1 (dene)"],
+    ["sg_vest", "Kurşun geçirmez zırh 2 (dene)"], ["sg_kz3", "Kurşun geçirmez zırh 3 (dene)"],
+    ["sg_kz4", "Kurşun geçirmez zırh 4 (dene)"]],
   400],
   ["YERİNE GELENLER",
   [["tupKafes", "Tüp dolabı"], ["lastikY", "Lastik yığını"], ["kirikT", "Kırık tahtalar"],
@@ -195,7 +197,7 @@ function sergiParca() {
   kur('sg_ceket', [['dAski'], ['ceket']]);
   kur('sg_deldiven', [['dKutu'], ['deldiven', 0, .51, 0, 0, 1.5]]);
   kur('sg_cizme', [['dKutu'], ['cizme', 0, .5]]);
-  kur('sg_kzirh', [['dKutu'], ['kzirh', 0, .46]]);
+  for (const k of KZS) kur('sg_' + k, [['dAski'], [k, 0, .98]]);
   kur('sg_packd', [['dKutu'], ['i_packd', 0, .72]]);
   kur('sg_tmor', [['i_tmor', 0, 0, 0, .28, .7]])
 }

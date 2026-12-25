@@ -53,20 +53,6 @@
   yap('packd', canta);
   yap('i_packd', canta);
   for (const p of LIB.i_packd) p.g.rotateY(PI);
-  /* kurşun geçirmez zırh: koyu lacivert ön panel, omuz askıları, mavi şerit */
-  yap('kzirh', q => {
-    q.k(.44, .4, .1, 0, .26, 0, '#26323f');
-    q.k(.34, .14, .09, 0, .52, 0, '#26323f');
-    for (const s of[-1, 1]) {
-      q.k(.1, .2, .05, s * .13, .66, -.01, '#1b242e', 0, -.25);
-      q.k(.07, .26, .12, s * .235, .22, 0, '#1b242e');
-      q.k(.17, .13, .05, s * .1, .13, .065, '#33424f')
-    }
-    q.k(.36, .16, .03, 0, .34, .055, '#3d4f5f');
-    for (const y of[.29, .34, .39]) q.k(.36, .012, .012, 0, y, .072, '#1b242e');
-    q.k(.445, .045, .108, 0, .455, 0, '#3f8fd8')
-  });
-  LIB.i_kzirh = LIB.kzirh;
   /* sergi ayakları */
   yap('dAski', q => {
     q.s(.2, .24, .05, 0, .025, 0, '#4a3524', 14);
@@ -112,14 +98,15 @@ const ceketT = deriKap(.86, 1.6, b => {
 /* çanta resmi, çalışma masası ve sergi için giyilmemiş hâlleri */
 function deriModel() {
   if (LIB.ceket) return;
-  for (const k of['ceket', 'deldiven', 'cizme']) {
+  for (const k of['ceket', 'deldiven', 'cizme', ...KZS]) {
     const h = giyModel(k), p = h.g.attributes.position;
     for (let i = 0; i < p.count; i++) {
       const s = Math.sign(p.getX(i));
-      if (k == 'ceket') p.setZ(i, p.getZ(i) * .6);
+      if (k == 'ceket' || KZS.includes(k)) p.setZ(i, p.getZ(i) * .6);
       if (k == 'deldiven') {p.setX(i, p.getX(i) - s * .52); p.setY(i, p.getY(i) - .925)}
       if (k == 'cizme') p.setX(i, p.getX(i) - s * .03)
     }
+    if (KZS.includes(k)) h.g.translate(0, -.98, 0);
     LIB[k] = LIB['i_' + k] = [{...h, ...PROTO}]
   }
 }

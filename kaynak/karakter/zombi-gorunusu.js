@@ -345,8 +345,27 @@ const pantsT = () => cv2(256, 256, g => {
 const SHELL = {};
 /* giyilen kabuklar: [kemikler, alt, üst, kalınlık, boya]. Yuvası IT[k].eq; deri olanların boyası model/deri-esyalari.js içinde */
 const GIY = {vest: [[1, 2, 3, 6, 10], .98, 1.56, .016, vestT], pants: [[0, 14, 15, 18, 19], .1, .92, .007, pantsT],
+  kz1: [[1, 2, 3, 6, 10], .98, 1.56, .013, () => kzT('#9a7a48', .95)], kz3: [[1, 2, 3, 6, 10], .98, 1.56, .021, () => kzT('#2c4a70', .7, 1)],
+  kz4: [[1, 2, 3, 6, 10], .98, 1.56, .026, () => kzT('#3a3632', .36, 2)],
   ceket: [[0, 1, 2, 3, 6, 7, 8, 10, 11, 12], .86, 1.6, .017, () => ceketT()], deldiven: [[9, 13], .92, 1.07, .005, () => deldivenT()],
   cizme: [[15, 16, 17, 19, 20, 21], 0, .5, .013, () => cizmeT()]}, GIYK = Object.keys(GIY);
+/* öteki seviyeler: yeleğin boyası başka renge döner; n: üstündeki mavi şerit sayısı */
+const kzT = (renk, k, n = 0) => {
+  const a = vestT();
+  return cv2(256, 256, g => {
+    g.drawImage(a, 0, 0);
+    g.globalCompositeOperation = 'color';
+    g.fillStyle = renk;
+    g.fillRect(0, 0, 256, 256);
+    g.globalCompositeOperation = 'multiply';
+    g.fillStyle = `rgb(${k * 255 | 0},${k * 255 | 0},${k * 255 | 0})`;
+    g.fillRect(0, 0, 256, 256);
+    g.globalCompositeOperation = 'source-over';
+    for (let i = 0; i < n; i++) {g.fillStyle = '#3f8fd8'; g.fillRect(0, 84 + i * 14, 256, 6)}
+    g.globalCompositeOperation = 'destination-in';
+    g.drawImage(a, 0, 0)
+  })
+};
 /* giyilmemiş hâli: iskeletsiz, duruş ölçülerinde */
 function giyModel(k) {
   const [b, y0, y1, d, t] = GIY[k], h = shell(CH.player, b, y0, y1, d, t());

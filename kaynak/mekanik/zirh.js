@@ -1,21 +1,40 @@
-/* KONU: Mavi zırh: her kurşun geçirmez zırh takışı 25 mavi ekler, en çok 4 bölme (100); hasar önce maviden gider */
-/* S.zr: kalan mavi. Kendiliğinden dolmaz, ölünce sıfırlanır. Kask, yelek ve pantolon bundan ayrıdır: hasarı yüzdeyle azaltır (armor) */
-const ZRB = 25, ZRM = 100;
-IT.kzirh = {n: 'Kurşun geçirmez zırh', w: 1, h: 1, s: 4, kg: .8, d: 'Takınca 25 mavi zırh ekler, en çok 4 tane takılır', use: {zr: ZRB}};
+/* KONU: Kurşun geçirmez zırh: dört seviye (25, 50, 75, 100 mavi); hasar önce maviden gider, bitince masada tamir edilir */
+/* IT[k].zr: verdiği mavi, IT[k].sv: seviyesi. Göğüslük yuvasına giyilir. Kalan mavi zırhın kendi kaydındadır:
+   S.ew.c ya da çantada o.su = {k, du: 0-100}. Kask ve pantolon ayrıdır, hasarı yüzdeyle azaltır (armor) */
+const ZRB = 25, KZS = ['kz1', 'vest', 'kz3', 'kz4'], ZIR = k => !!(IT[k] && IT[k].zr), OZEL = k => SIL(k) || ZIR(k);
+KZS.forEach((k, i) => {
+  const [w, h, kg] = [[2, 2, 2], [2, 3, 3.5], [2, 3, 5], [2, 3, 6.5]][i], z = ZRB * (i + 1);
+  IT[k] = {n: 'Kurşun geçirmez zırh ' + (i + 1), w, h, s: 1, kg, d: `${i + 1}. seviye. ${z} mavi zırh verir, bitince masada tamir edilir`, eq: 'c', zr: z, sv: i + 1}
+});
+/* giyilen zırhın kaydı, tavanı ve kalan mavisi */
+const zirW = () => S.eq.c && ZIR(S.eq.c) ? EW('c'): null, zirUst = () => {const w = zirW(); return w ? IT[w.k].zr: 0},
+  zirKal = w => IT[w.k].zr * w.du / 100, zirCan = () => {const w = zirW(); return w ? zirKal(w): 0};
 /* d hasarın maviden karşılanan kısmını düşer ve döndürür */
 function zirYe(d) {
-  const a = Math.min(d, S.zr || 0);
+  const w = zirW(), v = w ? zirKal(w): 0, a = Math.min(d, v);
   if (a <= 0) return 0;
-  S.zr -= a;
-  if (S.zr < .5) {
-    S.zr = 0;
+  w.du = v - a < .5 ? 0: (v - a) / IT[w.k].zr * 100;
+  if (!w.du) {
     float(P.x, P.y - 58, 'Zırhın bitti', '#7cc0ff');
     snd('kusan2', null, 1, .7)
   }
   return a
 }
-const zirTak = n => {S.zr = Math.min(ZRM, (S.zr || 0) + n)};
-/* can çubuğunun sağına eklenen mavi parça: 25'lik dört bölme */
+/* oyuncu botları: u.zr kalan mavi */
+const zirBotUst = u => u.eq && u.eq.c && IT[u.eq.c].zr || 0;
+function zirBot(u, d) {
+  if (u.zr == null) u.zr = zirBotUst(u);
+  const a = Math.min(d, u.zr);
+  u.zr -= a;
+  return a
+}
+/* tamir bedeli eksik maviye göre */
+function zirTamir(w) {
+  const e = IT[w.k].zr - zirKal(w);
+  return e < .5 ? null: {metal: Math.ceil(e / 12), cloth: Math.ceil(e / 25)}
+}
+const zirYaz = w => `${Math.ceil(zirKal(w) - 1e-6)}/${IT[w.k].zr}`;
+/* can çubuğunun sağına eklenen mavi parça: her bölme 25, seviye arttıkça uzar */
 {
   const st = document.createElement('style');
   st.textContent = `#cub{margin-right:var(--zw,0px)}
@@ -24,7 +43,7 @@ const zirTak = n => {S.zr = Math.min(ZRM, (S.zr || 0) + n)};
 #zrb i,#zrb u{position:absolute;inset:0;transform-origin:left}
 #zrb i{background:linear-gradient(#6fb4ec,#3a7fc4 45%,#1f5590)}
 #zrb u{background:#d5ecff;transition:transform .55s .35s ease-out}
-#zrb div::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,#0000 0 calc(25% - 2px),#07090b calc(25% - 2px) 25%),linear-gradient(#ffffff3d,#fff0 40%)}
+#zrb div::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,#0000 0 calc(var(--zb,25%) - 2px),#07090b calc(var(--zb,25%) - 2px) var(--zb,25%)),linear-gradient(#ffffff3d,#fff0 40%)}
 #zrb b{position:absolute;inset:0;display:none;place-items:center;font-size:14px;color:#fff;text-shadow:0 0 3px #000,0 1px 2px #000;z-index:1}
 .inv-on #zrb b{display:grid}
 @media(max-height:480px) and (orientation:landscape){#zrb{padding:2px 2px 2px 0}}`;
@@ -39,12 +58,13 @@ const zirTak = n => {S.zr = Math.min(ZRM, (S.zr || 0) + n)};
 }
 let zirK = '';
 function zirHud() {
-  const z = Math.min(ZRM, Math.ceil(S.zr || 0)), g = innerHeight <= 480 ? inv ? 90: 62: inv ? 100: 150, k = z + ',' + g;
+  const m = zirUst(), z = Math.min(m, Math.ceil(zirCan() - 1e-6)), kis = innerHeight <= 480, k = [m, z, kis, !!inv].join();
   if (k == zirK) return;
   zirK = k;
-  const q = $('zrb').firstChild.children;
-  $('zrb').hidden = !z;
-  $('cub').style.setProperty('--zw', z ? g + 'px': '0px');
-  q[0].style.transform = q[1].style.transform = `scaleX(${z / ZRM})`;
-  q[2].textContent = z
+  const e = $('zrb'), q = e.firstChild.children, g = Math.round(m / ZRB * (kis ? inv ? 22.5: 15.5: inv ? 25: 38));
+  e.hidden = !m;
+  $('cub').style.setProperty('--zw', m ? Math.max(g, inv ? 46: 0) + 'px': '0px');
+  $('cub').style.setProperty('--zb', (m ? ZRB / m * 100: 25) + '%');
+  q[0].style.transform = q[1].style.transform = `scaleX(${m ? z / m: 0})`;
+  q[2].textContent = z + '/' + m
 }

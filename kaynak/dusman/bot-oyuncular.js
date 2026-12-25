@@ -34,7 +34,7 @@ function ygYeni(x, y) {
   const N = YGN.filter(n => !G.units.some(u => u.nick == n)), id = G.ygn = (G.ygn || 0) + 1;
   const u = unit('solo', x, y, 'y' + id,
     {nick: N[r(N.length)], bag, w, mel: ['bat', 'axe', 'knife', 'bbat', 'machete', 'crowbar'][r(6)], pk,
-      eq: {c: R() < .34 ? 'vest': null, h: R() < .32 ? 'helmet': null, l: R() < .4 ? 'pants': null,
+      eq: {c: R() < .34 ? R() < .65 ? 'kz1': 'vest': null, h: R() < .32 ? 'helmet': null, l: R() < .4 ? 'pants': null,
         w: R() < .3 ? 'belt': null},
       col: YGC[r(YGC.length)], agr: rnd(.15, 1), skl: rnd(.3, 1), st: 100, awake: 1, ang: R() * 6.28,
       son: time + rnd(230, 520), gor: new Set, far: new Map, zs: [], yrl: [], ae: 0, sn: R() * .1});
@@ -644,6 +644,7 @@ function ygAl(u, b, o) {
     return 1
   }
   if ('hcl'.includes(i.eq || '-') && !u.eq[i.eq]) {
+    if (i.zr) u.zr = i.zr * (o.su && o.su.k ? o.su.du / 100: 1);
     u.eq[i.eq] = k;
     bit();
     return 1
@@ -849,7 +850,7 @@ function ygKutu(u) {
   };
   if (u.w) koy(u.w.k, u.w);
   koy(u.mel);
-  for (const s in u.eq) if (u.eq[s]) koy(u.eq[s]);
+  for (const s in u.eq) if (u.eq[s]) koy(u.eq[s], ZIR(u.eq[s]) ? {k: u.eq[s], du: Math.round((u.zr ?? zirBotUst(u)) / zirBotUst(u) * 100)}: undefined);
   if (u.pk) koy(PACK[u.pk]);
   for (const q of b.i) q.q = 1;
   return b

@@ -237,6 +237,7 @@ $('bl').onclick = e => {const b = e.target.closest('[data-k]'); b && pickRec(b.d
 /* ==== özellik kartı ==== q verilirse farkı gösterir: yeşil daha iyi, kırmızı daha kötü */
 const sy1 = (n, b = 0) => String(+n.toFixed(b)).replace('.', ',');
 function kartS(k, w, q) {
+  if (ZIR(k)) return `<div class="krt"><div><span>Mavi zırh</span><b style="color:#7cc0ff">${zirYaz(w)}</b></div><div><span>Seviye</span><b>${IT[k].sv}/4</b></div></div>`;
   const o = silO(k, w), p = q && IT[q.k].eq == IT[k].eq ? silO(q.k, q): null, L = [], R = (ad, g, o2 = {}) => {
     const v = g(o), z = p ? g(p): null, bs = o2.b || 0, f = z == null ? 0: +(v - z).toFixed(bs),
       iy = o2.az ? f < 0: f > 0, bir = o2.u || '';
@@ -276,7 +277,7 @@ const kgS = (k, w) => {
   return sy1(IT[k].kg + e.reduce((n, x) => n + IT[x].kg, 0), 1) + ' kg'
 }, ekS = (k, w) => {
   const a = EKY[k];
-  return a ? `Eklenti ${w&&w.ek?Object.values(w.ek).filter(Boolean).length:0}/${Object.keys(a).length}`: 'Yakın silah'
+  return ZIR(k) ? 'Göğüslük': a ? `Eklenti ${w&&w.ek?Object.values(w.ek).filter(Boolean).length:0}/${Object.keys(a).length}`: 'Yakın silah'
 };
 /* çantada: seçilen ya da fareyle üstüne gelinen silahın kartı */
 let hovR = null;
@@ -316,12 +317,12 @@ $('inv').addEventListener('pointermove', e => {
 /* ==== masa: silahlarım ==== */
 const MODT = 6, modS = () => {
   const L = [];
-  for (const s of['a', 'b', 'm']) {
+  for (const s of['a', 'b', 'm', 'c']) {
     const w = EW(s);
-    if (w) L.push({k: w.k, w, y: 'Kuşandın'})
+    if (w) L.push({k: w.k, w, y: s == 'c' ? 'Üstünde': 'Kuşandın'})
   }
   const F = (b, y) => {
-    for (const o of b.i) if (SIL(o.k) && !o.q) {
+    for (const o of b.i) if (OZEL(o.k) && !o.q) {
       if (!o.su || !o.su.k) o.su = newW(o.k);
       L.push({k: o.k, w: o.su, y})
     }
@@ -344,13 +345,13 @@ function modCiz() {
   s.clear();
   for (const g of B3.M2) g.clear();
   if (!r) {
-    $('bi').innerHTML = '<h3>Silahın yok</h3><div class="bb"><p style="display:block!important">Önce bir silah üret ya da şehirde bul.</p></div>';
+    $('bi').innerHTML = '<h3>Tamir edilecek şey yok</h3><div class="bb"><p style="display:block!important">Önce bir silah ya da zırh üret, ya da şehirde bul.</p></div>';
     E.hidden = true;
     return
   }
   const {k, w} = r, g = IT[k].eq == 'g', t = tamirC(w), ok = t && can(t), h = w.du >= 99.5;
   s.add(modelW(k, w));
-  $('bi').innerHTML = `<h3>${IT[k].n}</h3><div class="bb mod">${kartS(k,w,bench.pw)}${h?'':`<div class="nd">${Object.entries(t).map(([q,n])=>`<div class="${total(q)>=n||!S.mal?'':'low'}">${icon(q)}<span>${IT[q].n}</span><b>${total(q)}/${n}</b></div>`).join('')}</div>`}<button id="btm" class="hot" ${ok&&!h?'':'disabled'}>${h?'Sağlam':ok?'Tamir et':'Tamir malzemesi yetmiyor'}</button></div><footer><span>${r.y}</span><span>${kgS(k,w)}</span></footer>`;
+  $('bi').innerHTML = `<h3>${IT[k].n}</h3><div class="bb mod">${kartS(k,w,bench.pw)}${h?'':`<div class="nd">${Object.entries(t).map(([q,n])=>`<div class="${total(q)>=n||!S.mal?'':'low'}">${icon(q)}<span>${IT[q].n}</span><b>${total(q)}/${n}</b></div>`).join('')}</div>`}<button id="btm" class="hot" ${ok&&!h?'':'disabled'}>${h?ZIR(k)?'Mavi dolu':'Sağlam':ok?'Tamir et':'Tamir malzemesi yetmiyor'}</button></div><footer><span>${r.y}</span><span>${kgS(k,w)}</span></footer>`;
   E.hidden = !g;
   if (!g) return;
   const Y = EKY[k];

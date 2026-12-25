@@ -230,7 +230,7 @@ drop = okSnd(drop, () => snd('koy'));
 equip = okSnd(equip, r => snd(IT[r.it.k].eq == 'g' || IT[r.it.k].eq == 'm' ? 'kusan0': 'giy'));
 useItem = okSnd(useItem, k => {
   const v = IT[k].use;
-  snd(k == 'meat' ? 'et': v.zr ? 'kusan2': v.ac ? 'karis': v.thi >= (v.hun || 1) ? 'su': v.hun ? 'yemek': 'sargi')
+  snd(k == 'meat' ? 'et': v.ac ? 'karis': v.thi >= (v.hun || 1) ? 'su': v.hun ? 'yemek': 'sargi')
 });
 document.addEventListener('click', e => {
   const b = e.target.closest && e.target.closest('button');

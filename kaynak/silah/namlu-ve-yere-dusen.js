@@ -1,6 +1,7 @@
 /* KONU: Silah değiştirme, kan izi, parçacıklar, silah sesleri */
 /* tamir: eksik sağlamlığa göre malzeme */
 const tamirC = w => {
+  if (ZIR(w.k)) return zirTamir(w);
   const e = 100 - w.du;
   return e < 1 ? null:
     IT[w.k].eq == 'g' ? {metal: Math.ceil(e / 10), ...(e > 45 ? {silahp: 1}: {})}:
