@@ -9,11 +9,19 @@ const bloom = new THREE.UnrealBloomPass(new THREE.Vector2(256, 256), .4, .7, .95
 comp.addPass(bloom);
 const grade = new THREE.ShaderPass({uniforms: {tDiffuse: {value: null}, px: {value: new THREE.Vector2()},
   t: {value: 0}, ex: {value: 1}, tint: {value: new V3(1, 1, 1)}, sat: {value: .9}, vm: {value: null}, vk: {value: 0},
-  pf: {value: new THREE.Vector4(0, 0, 1, 0)}},
+  pf: {value: new THREE.Vector4(0, 0, 1, 0)}, yu: {value: 0}},
   vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',
-  fragmentShader: `uniform sampler2D tDiffuse;uniform vec2 px;uniform sampler2D vm;uniform float vk;uniform vec4 pf;uniform float t,ex,sat;uniform vec3 tint;varying vec2 u;
+  fragmentShader: `uniform sampler2D tDiffuse;uniform vec2 px;uniform sampler2D vm;uniform float vk;uniform vec4 pf;uniform float t,ex,sat,yu;uniform vec3 tint;varying vec2 u;
+ float lm(vec3 c){float l=dot(c,vec3(.3,.59,.11))*ex*1.6;return sqrt(l/(1.+l));}
  vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
- void main(){vec3 c=texture2D(tDiffuse,u).rgb;vec3 b=(texture2D(tDiffuse,u+vec2(px.x,0.)).rgb+texture2D(tDiffuse,u-vec2(px.x,0.)).rgb+texture2D(tDiffuse,u+vec2(0.,px.y)).rgb+texture2D(tDiffuse,u-vec2(0.,px.y)).rgb)*.25;c=max(c+(c-b)*.35,0.);
+ void main(){vec3 c=texture2D(tDiffuse,u).rgb;vec3 b=(texture2D(tDiffuse,u+vec2(px.x,0.)).rgb+texture2D(tDiffuse,u-vec2(px.x,0.)).rgb+texture2D(tDiffuse,u+vec2(0.,px.y)).rgb+texture2D(tDiffuse,u-vec2(0.,px.y)).rgb)*.25;
+ /* telefonda Orta: kenar yumuşatma burada, tek geçişte ucuza yapılır */
+ if(yu>.5){float a0=lm(texture2D(tDiffuse,u-px*.5).rgb),a1=lm(texture2D(tDiffuse,u+vec2(px.x,-px.y)*.5).rgb),a2=lm(texture2D(tDiffuse,u+vec2(-px.x,px.y)*.5).rgb),a3=lm(texture2D(tDiffuse,u+px*.5).rgb),m=lm(c),
+ n=min(m,min(min(a0,a1),min(a2,a3))),x=max(m,max(max(a0,a1),max(a2,a3)));
+ if(x-n>max(.03,x*.1)){vec2 d=vec2(a2+a3-a0-a1,a0+a2-a1-a3);d=clamp(d/(min(abs(d.x),abs(d.y))+max((a0+a1+a2+a3)*.03,.008)),-6.,6.)*px;
+ vec3 A=.5*(texture2D(tDiffuse,u-d/6.).rgb+texture2D(tDiffuse,u+d/6.).rgb),B=A*.5+.25*(texture2D(tDiffuse,u-d*.5).rgb+texture2D(tDiffuse,u+d*.5).rgb);float q=lm(B);c=q<n||q>x?A:B;}
+ else c=max(c+(c-b)*.3,0.);}
+ else c=max(c+(c-b)*.35,0.);
  c=aces(c*ex*1.25);c=pow(c,vec3(1./2.2));float l=dot(c,vec3(.3,.59,.11));c=mix(vec3(l),c,sat);c*=mix(tint*vec3(.94,1.02,1.04),vec3(1.03,1.,.95),smoothstep(.1,.65,l));c=mix(c,c*c*(3.-2.*c),.32);
  float vs=mix(1.,texture2D(vm,u).r,vk);float pg=0.;if(pf.w>0.){vec2 pq=(u-pf.xy)*vec2(px.y/px.x,1.)/pf.z;pg=pf.w*exp(-dot(pq,pq)*2.2);vs=max(vs,min(1.,vs+pg*.75));}c=mix(mix(vec3(dot(c,vec3(.3,.59,.11)))*vec3(.92,.97,1.08),c,.4)*.34,c,vs);c*=mix(vec3(1.),vec3(1.42,1.08,.66),pg);vec2 q=u-.5;c*=1.-dot(q,q)*.8;c+=(fract(sin(dot(u*vec2(812.,437.)+t,vec2(12.9898,78.233)))*43758.5453)-.5)*.025;gl_FragColor=vec4(c,1.);}`});
 grade.renderToScreen = true;
@@ -86,11 +94,12 @@ function sight(dt) {
   g.fill();
   vmt.needsUpdate = true
 }
-/* telefonda Düşük ayar: parlama ve kenar yumuşatma kapalı, gölge ve yansıma ucuz yoldan */
-const hafif = () => phone && qual > 1;
+/* telefonda Düşük ve Orta: gölge ve yansıma ucuz yoldan. Düşük'te parlama ve kenar yumuşatma da kapalı; Orta'da görüntü daha net, parlama küçük resimde */
+const hafif = () => phone && qual > 0;
 function hafifUyg() {
   const h = hafif(), t = h ? THREE.BasicShadowMap: THREE.PCFSoftShadowMap;
-  bloom.enabled = !h;
+  bloom.enabled = !h || qual < 2;
+  grade.uniforms.yu.value = h && qual < 2 ? 1: 0;
   comp.reset(h ? new THREE.WebGLRenderTarget(4, 4, {type: THREE.HalfFloatType}): RT.clone());
   W = 0;
   if (gl.shadowMap.type == t) return;
@@ -103,15 +112,15 @@ function hafifUyg() {
 function resize() {
   W = innerWidth;
   H = innerHeight;
-  const d = Math.min(devicePixelRatio || 1, phone ? 1.5: 2) * [1, .8, .62][qual] * (TST.k == 'yari' ? .5: 1);
-  cv.dpr = Math.min(hafif() ? 1.5: 2, devicePixelRatio || 1);
+  const h = hafif(), d = Math.min(devicePixelRatio || 1, phone ? 1.5: 2) * [1, phone ? .9: .8, .62][qual] * (TST.k == 'yari' ? .5: 1);
+  cv.dpr = Math.min(h && qual > 1 ? 1.5: 2, devicePixelRatio || 1);
   cv.width = W * cv.dpr;
   cv.height = H * cv.dpr;
   gl.setPixelRatio(d);
   gl.setSize(W, H, false);
   comp.setPixelRatio(d);
   comp.setSize(W, H);
-  bloom.setSize(W * d / 2, H * d / 2);
+  bloom.setSize(W * d / (h ? 4: 2), H * d / (h ? 4: 2));
   U.uRes.value.set(W * d, H * d);
   grade.uniforms.px.value.set(1 / (W * d), 1 / (H * d));
   eye.aspect = W / H

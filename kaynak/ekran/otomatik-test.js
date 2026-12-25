@@ -7,7 +7,7 @@ const TST = {k: '', S: null, i: 0, t: 0, n: 0, top: 0, cpu: 0, hp: 0}, TSL = [['
 function tstUygula(k) {
   const e = TST.k;
   TST.k = k;
-  bloom.enabled = !hafif() && k != 'parlama';
+  bloom.enabled = (!hafif() || qual < 2) && k != 'parlama';
   if (!hafif() && (e == 'yumusatma' || k == 'yumusatma')) {
     const w = comp.renderTarget1.width, h = comp.renderTarget1.height,
       t = k == 'yumusatma' ? new THREE.WebGLRenderTarget(w, h, {type: THREE.HalfFloatType}): RT.clone();
@@ -36,7 +36,7 @@ function tstKare(raw, cpu) {
   if (TST.t < 4.2 && !son) return;
   if (TST.n) TST.S.push(`${TSL[TST.i][1]}: ${Math.round(TST.n/TST.top)} FPS · kare ${(TST.top/TST.n*1e3).toFixed(1)} ms · işlemci ${(TST.cpu/TST.n).toFixed(1)} ms`);
   TST.t = TST.n = TST.top = TST.cpu = 0;
-  do TST.i++; while (hafif() && /^(parlama|yumusatma)$/.test((TSL[TST.i] || '')[0]));
+  do TST.i++; while (hafif() && (qual > 1 ? /^(parlama|yumusatma)$/: /^yumusatma$/).test((TSL[TST.i] || '')[0]));
   if (TST.i < TSL.length && !son) {tstUygula(TSL[TST.i][0]); tstYaz(); return }
   tstUygula('');
   OLC.test = [`${olcAd[TST.yer]||TST.yer}${son?' (yarıda kaldı)':''}`, ...TST.S];

@@ -461,8 +461,8 @@ const vol = (n, k) =>
   `<label class="item"><div>${n}</div><input type="range" min="0" max="1" step=".05" value="${AU.v[k]}" data-v="${k}"></label>`;
 let aySek = 'ses';
 function grafUyg() {
-  /* telefonda iki ayar var: Düşük (başta bu) ve Yüksek */
-  qual = phone ? AU.v.q === 0 ? 0: 2: AU.v.q || 0;
+  /* telefonda başta Düşük gelir */
+  qual = AU.v.q ?? (phone ? 2: 0);
   slow = 0;
   const n = [phone ? 2048: 4096, 2048, 1024][qual];
   if (sun.shadow.mapSize.x != n) {
@@ -477,7 +477,7 @@ function setPanel() {
     kay = $('card').className == 'ayk' && $('card').dataset.s == aySek ? $('card').lastElementChild.scrollTop: 0;
   const B = {ses: () => vol('Oyun sesleri', 's') + vol('Kuş sesleri', 'a') + vol('Menü müziği', 'm'),
     gor: () =>
-      `<div class="item"><div>Grafik kalitesi<small>${phone?qual?'Düşük: en akıcı hâli':'Yüksek: bütün efektler açık, daha yavaş':kq=='o'?'Cihazın zorlanırsa oyun kendisi düşürür':'Oyun takılırsa düşür'}</small></div><div class="sec">${(phone?[['2','Düşük'],['0','Yüksek']]:[['o','Otomatik'],['0','Yüksek'],['1','Orta'],['2','Düşük']]).map(q=>`<button data-a="kal:${q[0]}" class="${kq==q[0]?'hot':''}" aria-pressed="${kq==q[0]}">${q[1]}</button>`).join('')}</div></div>` +
+      `<div class="item"><div>Grafik kalitesi<small>${phone?['Yüksek: bütün efektler açık, en yavaşı','Orta: daha net, lambalar parlar','Düşük: en akıcı hâli'][qual]:kq=='o'?'Cihazın zorlanırsa oyun kendisi düşürür':'Oyun takılırsa düşür'}</small></div><div class="sec">${(phone?[['2','Düşük'],['1','Orta'],['0','Yüksek']]:[['o','Otomatik'],['0','Yüksek'],['1','Orta'],['2','Düşük']]).map(q=>`<button data-a="kal:${q[0]}" class="${kq==q[0]?'hot':''}" aria-pressed="${kq==q[0]}">${q[1]}</button>`).join('')}</div></div>` +
         item('Savaş efektleri',
           S.efz ? 'Az: telefon takılırsa bunu kullan': 'Çok: parlama, sarsıntı ve dağılan eşyalar', 'defz',
           S.efz ? 'Çok yap': 'Az yap') +
