@@ -135,10 +135,10 @@ function blTik(dt) {
     P.toolT = 0;
     if (b.e == 'cek') {
       const s = b.n > 1 ? 'Büyük balık! ': '';
-      if (G.kind == 'sergi') {float(P.x, P.y - 50, s + `+${b.n} balık`, '#8fd0ee'); snd('koy')} else {
+      if (G.kind == 'sergi') {float(P.x, P.y - 50, s + `+${b.n} çiğ balık`, '#8fd0ee'); snd('koy')} else {
         const a = give('balik', b.n);
         if (!a) say('Çantanda yer yok, balık suya geri kaçtı.'); else {
-          float(P.x, P.y - 50, s + `+${a} balık`, '#8fd0ee');
+          float(P.x, P.y - 50, s + `+${a} çiğ balık`, '#8fd0ee');
           snd('koy');
           save()
         }

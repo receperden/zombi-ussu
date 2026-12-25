@@ -108,7 +108,7 @@ IT.bronz = {n: 'Bronz', w: 1, h: 1, s: 10, kg: .5, v: 30, d: 'Kayadan çıkar, m
 IT.demir = {n: 'Demir', w: 1, h: 1, s: 10, kg: .5, v: 20, d: 'Kayadan çıkar, metroda Mümtaz alır'};
 IT.altin = {n: 'Altın', w: 1, h: 1, s: 10, kg: .3, v: 300, d: 'Çok nadir çıkar, metroda Mümtaz iyi para verir'};
 IT.olta = {n: 'Olta', w: 1, h: 3, s: 1, kg: .8, d: 'Su kenarında balık tutarsın'};
-IT.balik = {n: 'Balık', w: 1, h: 1, s: 5, kg: .4, d: 'Suda oltayla tutulur'};
+IT.balik = {n: 'Çiğ balık', w: 1, h: 1, s: 5, kg: .4, d: 'Suda oltayla tutulur'};
 let ZMN = () => Date.now();
 const EVK = {arma: 1, malz: 1, posta: 1, sebil: 1, radyo: 1, tarla: 1, varil: 1, ocak: 1, kumes: 1, lamba: 1};
 {
