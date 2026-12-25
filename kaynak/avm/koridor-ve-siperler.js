@@ -144,7 +144,7 @@ function avSiper() {
     S1.push([L, ox, oy])
   };
   /* yarım siperler: duvardan başlar dört kare sürer, karşıda üç kare yol kalır */
-  const A = [['oto', 0, 0, 2],
+  const A = [['raf', 0, 0, 2],
     ['masa', 2, 0, 2, .1], ['cop', 0, 1], ['muhKutu', 2.6, 1.5, 0, .3], ['yatak', 2.2, 2.7, 0, .2],
     ['bardak', 3.4, 1.6, 0]],
     B = [['raf', 0, 0, 2, -.08], ['bank', 2, 0, 2, .12], ['koli', 0, 1], ['cop', 1, 1], ['san', 3.2, 1.9, 0, .8],
@@ -182,12 +182,12 @@ function avSiper() {
   kur(2, 133, 40, 2, ay(D));
   /* ana girişler: boydan boya barikat, ortada geçit */
   const G1 = [['paletA', -8, 0], ['masa', -7, 0, 2, .08],
-    ['cop', -5, 0], ['oto', -4, 0, 2], ['raf', 2, 0, 2], ['koli', 4, 0], ['bank', 5, 0, 2, -.08], ['paletB', 7, 0],
+    ['cop', -5, 0], ['dolap', -4, 0, 2], ['raf', 2, 0, 2], ['koli', 4, 0], ['bank', 5, 0, 2, -.08], ['paletB', 7, 0],
     ['cop', -7, 1], ['koli', -4, 1], ['cop', 5, 1], ['varil', 3, 1], ['muhKutu', -2.6, 1.5, 0, .3],
     ['san', 4.6, 2, 0, 1]];
   kur(1, 81, 20, 0, G1);
   kur(1, 81, 61, 2,
-    [['paletY', -8, 0], ['dolap', -7, 0, 2], ['koli', -5, 0], ['masa', -4, 0, 2, .1], ['oto', 2, 0, 2],
+    [['paletY', -8, 0], ['dolap', -7, 0, 2], ['koli', -5, 0], ['masa', -4, 0, 2, .1], ['raf', 2, 0, 2],
       ['cop', 4, 0], ['masa', 5, 0, 2, -.1], ['paletA', 7, 0], ['cop', -5, 1], ['cop', 3, 1], ['koli', 6, 1],
       ['yatak', -5.5, 2.6, 0, .1], ['yatak', 5.4, 2.7, 0, -.2], ['muhKutu', 3.1, 2.3, 0, .6], ['jerry', -3, 1.6, 0]]);
   /* ateşin başı */
@@ -201,7 +201,7 @@ function avSiper() {
     ['muhKutu', 1.7, 1.6, 0, .3], ['yatak', -2.2, 2.6, 0, .1], ['san', 3.1, 1.9, 0, .5], ['bardak', .6, 1.8, 0]];
   kur(1, 37, 23, 2, Y);
   kur(2, 97, 58, 0,
-    [['oto', -4, 0, 2, -.15], ['raf', -2, 0, 2], ['cop', 1, 0], ['masa', 2, 0, 2, .15], ['koli', -5, 1],
+    [['dolap', -4, 0, 2, -.15], ['raf', -2, 0, 2], ['cop', 1, 0], ['masa', 2, 0, 2, .15], ['koli', -5, 1],
       ['cop', 4, 1], ['paletB', -3, 1], ['muhKutu', -1.4, 1.6, 0, .3], ['muhKutu', 2.2, 1.5, 0, -.5],
       ['jerry', 3.3, 1.6, 0], ['yatak', 1.2, 2.6, 0, -.1]]);
   /* danışma masası: son tutunulan yer */

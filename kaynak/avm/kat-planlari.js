@@ -5,6 +5,10 @@ const AVSIP = [[1, 48, 19, 10, 7],
   [1, 32, 19, 11, 7], [1, 105, 19, 10, 7], [1, 43, 55, 11, 7], [1, 101, 55, 11, 7], [2, 43, 19, 10, 7],
   [2, 104, 19, 13, 7], [2, 52, 55, 11, 7], [2, 90, 55, 15, 7], [2, 111, 55, 6, 7], [1, 72, 19, 18, 7],
   [1, 72, 55, 18, 7]];
+/* kalan otomatlar [x, y]: otopark, 1. kat, 2. kat */
+const AVOTO = [[[73, 47], [18, 73]],
+  [[147, 19], [157, 19], [129, 28], [32, 42], [64, 35], [24, 69], [66, 71], [127, 9], [114, 71]],
+  [[79, 9], [83, 71], [99, 29], [127, 29], [24, 19], [19, 41], [129, 28], [32, 42], [39, 71]]];
 function avKat(L) {
   const g = Array.from({length: AH},
     (_, y) => Array.from({length: AW}, (_, x) => !x || !y || x == AW - 1 || y == AH - 1 ? '#': '.')),
@@ -277,7 +281,7 @@ function avKat(L) {
       for (let x = 99; x < 128; x++) C(x, 26, x > 108 && x < 118 ? ':': '=');
       R(99, 36, 29, 1, '#');
       for (let x = 111; x < 117; x++) C(x, 34, x == 113 ? '$': x == 115 ? 'p': 'K');
-      for (const x of[100, 126]) for (const y of[28, 29, 30]) C(x, y, 'v');
+      for (const x of[99, 127]) for (const y of[28, 29, 30]) C(x, y, 'v');
       for (const x of[102, 123]) {
         C(x, 27, 'y');
         C(x + 1, 27, 'y');
@@ -484,6 +488,13 @@ function avKat(L) {
       if (g[y][x + 1] == c && !bt.has(y * AW + x + 1)) bt.add(y * AW + x + 1);
         else if (g[y + 1][x] == c) bt.add((y + 1) * AW + x); else g[y][x] = '.'
     }
+  }
+  /* otomat ağır model: bütün AVM'de 20 tane kalır, ötekilerin yerine mekâna uyan hafif eşya gelir */
+  for (let y = 0; y < AH; y++) for (let x = 0; x < AW; x++) {
+    if (g[y][x] != 'v' || AVOTO[L].some(q => q[0] == x && q[1] == y)) continue;
+    const o = od.filter(o => x >= o.x && x < o.x + o.w && y >= o.y && y < o.y + o.h)
+      .sort((a, b) => a.w * a.h - b.w * b.h)[0] || {};
+    g[y][x] = /kafe|lokanta/.test(o.tip) ? (x % 8 < 4 ? 'F': 'C'): o.k == 'yemek' || o.no == 49 ? 'C': o.k == 'personel' ? 'w': 'P'
   }
   return {g, od}
 }
