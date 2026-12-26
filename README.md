@@ -59,6 +59,6 @@ Göndermeden önce oyunu açıp evi, metroyu, şehri ve alışveriş merkezini b
 - Karakterler ve hareketler: Microsoft Rocketbox (MIT), `assets/lisans-rocketbox.txt`
 - Araba ve eşya modelleri: Sketchfab, yapımcıları `assets/lisans-modeller.txt` dosyasında (CC BY 4.0)
 - Kazma: Poly Haven, Dennis Halbeck (CC0), https://polyhaven.com/a/picke_dirty_01
-- Maden kayaları: Poly Haven, Rico Cilliers, Jenelle van Heerden, Dario Barresi (CC0), damarları sonradan işlendi
+- Taş ve maden kayaları: şekiller bize ait, taş dokusu Poly Haven Rock Face 03 (CC0)
 - Sesler: `assets/lisans-sesler.txt`
 - 3B çizim: three.js r128 (MIT)

@@ -29,7 +29,7 @@ function firinKur(X) {
   LIB.eritmeA = [geoM(birles(kor).scale(...ERB), basic({vertexColors: true}), {cast: 0})];
   /* külçeler: üçlü yığın */
   const kul = new THREE.CylinderGeometry(.52, .71, 1, 4).rotateY(PI / 4).toNonIndexed();
-  for (const [k, c, ro, me] of[['bronz', '#b8743c', .34, .6], ['demir', '#a3adb5', .32, .6], ['altin', '#f2c03a', .24, .65]]) {
+  for (const [k, c, ro, me] of[['bronz', '#b8743c', .34, .6], ['demir', '#737b83', .36, .55], ['gumus', '#dfe6ee', .22, .6], ['altin', '#f2c03a', .24, .65]]) {
     LIB['i_k' + k] = [geoM(merge([[-.24, .12, .05], [.24, .12, .05], [0, .36, .05]].map(([x, y, a]) => [kul,
       new THREE.Matrix4().compose(new V3(x, y, 0), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, a, 0)), new V3(.42, .23, .95))])),
       MS({color: hx(c), roughness: ro, metalness: me, flatShading: true}))]

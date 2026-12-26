@@ -5,7 +5,8 @@ const REC = [{k: 'axe', t: 0, c: {wood: 8, stone: 5}, s: 'Ağaç devirmek için 
   {k: 'pickaxe', t: 0, c: {wood: 8, metal: 6}, s: 'Taşı parçalayan ağır demir uç.'},
   {k: 'bkazma', t: 0, c: MTC({kalas: 2, metal: 16}), s: 'Bakır damarına ilk bununla girersin.'},
   {k: 'dkazma', t: 0, c: {kalas: 2, kbronz: 6}, s: 'Demir damarını söker, bakırı da kırar.'},
-  {k: 'akazma', t: 0, c: {kalas: 2, kdemir: 8}, s: 'Altın damarına yalnız bunun ucu geçer.'},
+  {k: 'gkazma', t: 0, c: {kalas: 2, kdemir: 8}, s: 'Gümüş damarına bununla girersin.'},
+  {k: 'akazma', t: 0, c: {kalas: 2, kgumus: 8}, s: 'Altın damarına yalnız bunun ucu geçer.'},
   {k: 'olta', t: 0, c: {dal: 3, ip: 1}, s: 'Su kenarında sabırla beklersin, akşama balık var.'},
   {k: 'knife', t: 0, c: {metal: 4, bant: 1}, s: 'Hızlı ve sessiz. Arkadan yaklaşana göre.'},
   {k: 'bbat', t: 0, c: {kalas: 2, tutkal: 1}, s: 'Sert ağaçtan, vurduğunu geri savurur.'},
@@ -129,7 +130,7 @@ STAT.tufek = () => [['+12', 'Mermi']];
   e('lazer', ['+12', 'Kullanım'], ['+5', 'İsabet'])
 }
 for (const k of['helmet', 'pants', 'ceket', 'deldiven', 'cizme']) STAT[k] = () => [['%' + Math.round(IT[k].ar * 100), 'Daha az hasar']];
-for (const [k, l]of[['bkazma', ['Bakır']], ['dkazma', ['Bakır', 'Demir']], ['akazma', ['Bakır', 'Demir', 'Altın']]]) STAT[k] = () => [['+' + MELEE[3].d, 'Hasar'], ...l.map(q => [q, 'madenini kırar'])];
+for (const [k, l]of[['bkazma', 'Bakır'], ['dkazma', 'Bakır, demir'], ['gkazma', 'Bakır, demir, gümüş'], ['akazma', 'Bakır, demir, gümüş, altın']]) STAT[k] = () => [['+' + MELEE[3].d, 'Hasar'], [l, 'kırar']];
 for (const k of KZS) STAT[k] = () => [['+' + IT[k].zr, 'Mavi zırh'], [IT[k].sv + '/4', 'Seviye']];
 PACK.forEach((k, i) => STAT[k] = () => [[[28, 35, 49, 42][i], 'Kare'], [CAP[i] + ' kg', 'Taşıma']]);
 const inSlot = k => Object.values(S.eq).filter(q => q == k).length;

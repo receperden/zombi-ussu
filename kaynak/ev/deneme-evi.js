@@ -67,7 +67,7 @@ const DVMZ = (() => {
     /* üretilen silah, giysi ve çantalar verilmez: onları sen yaparsın */
     for (const k in M) if (IT[k].eq || SIL(k) || MEL.includes(k) || k == 'band') delete M[k];
     Object.assign(M, {wood: 240, stone: 160, metal: 200, cloth: 120, hderi: 20, akagit: 60});
-    const ANAM = ['wood', 'stone', 'metal', 'cloth'], ZEN = ['bronz', 'demir', 'altin', 'kbronz', 'kdemir', 'kaltin', 'kcam', 'cam', 'hkagit', 'akagit', 'hderi', 'deri'],
+    const ANAM = ['wood', 'stone', 'metal', 'cloth'], ZEN = ['bronz', 'demir', 'gumus', 'altin', 'kbronz', 'kdemir', 'kgumus', 'kaltin', 'kcam', 'cam', 'hkagit', 'akagit', 'hderi', 'deri'],
       PLN = Object.values(AGN).filter(n => n.p).map(n => ['pl_' + n.k, 1]);
     return L = [ANAM.map(k => [k, M[k]]), Object.keys(M).filter(k => !ANAM.includes(k) && !ZEN.includes(k)).map(k => [k, M[k]]),
       [...ZEN.map(k => [k, M[k]]), ...PLN],
@@ -89,8 +89,8 @@ function devMal() {
   });
   return az
 }
-/* kazmaları denemek için evin sağında bakır, demir ve altın kayası; "Malzeme ver" kırılanları geri getirir */
-const DVMD = [['bronz', 35, 27], ['demir', 38, 27], ['altin', 41, 27]];
+/* kazmaları denemek için evin sağında bakır, demir, gümüş ve altın kayası; "Malzeme ver" kırılanları geri getirir */
+const DVMD = [['bronz', 35, 27], ['demir', 38, 27], ['gumus', 41, 27], ['altin', 44, 27]];
 function devMaden() {
   for (const [mn, x, y]of DVMD) {
     const e = at(x, y);

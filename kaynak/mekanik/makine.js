@@ -4,7 +4,7 @@
    Bir seferde en çok ERN (makinede en varsa o kadar) tane. e.oc = {k: çıkan, n, T, a: alınan}. Teker teker çıkar, çıkan hemen alınabilir */
 const ERN = 5, ERM = {
   eritme: {ad: 'Eritme fırını', bas: 'Erit', is: 'Eriyor', kul: 'Fırını kullan', hz: k => k == 'cam' ? 'Cam': 'Külçe', yak: {wood: 2},
-    T: {kbronz: {g: 'bronz', o: 2, s: 60}, kdemir: {g: 'demir', o: 2, s: 60}, kaltin: {g: 'altin', o: 2, s: 60}, cam: {g: 'kcam', o: 2, s: 30}}},
+    T: {kbronz: {g: 'bronz', o: 2, s: 60}, kdemir: {g: 'demir', o: 2, s: 60}, kgumus: {g: 'gumus', o: 2, s: 60}, kaltin: {g: 'altin', o: 2, s: 60}, cam: {g: 'kcam', o: 2, s: 30}}},
   pres: {ad: 'Kağıt presi', bas: 'Bas', is: 'Basılıyor', kul: 'Presi kullan', hz: () => 'Kağıt', yak: {}, T: {akagit: {g: 'hkagit', o: 4, s: 120}}},
   tabak: {ad: 'Tabaklama tezgâhı', bas: 'İşle', is: 'Deri işleniyor', kul: 'Tezgâhı kullan', hz: () => 'Deri', en: TBN, yak: {}, T: {deri: {g: 'hderi', o: 1, s: TBS / TBN}}}
 };

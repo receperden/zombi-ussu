@@ -177,7 +177,7 @@ for (let i = 1; i < 7; i++) LIB['kaya' + i] = LIB['rock' + i].map(p => {
 });
 /* mineraller: kayanın yüzeyine gömülü parçalar. Her mineral iki kaya biçimi ve tek ek örgü, telefona yük olmasın */
 {
-  const RNK = {bronz: ['#b0643a', .42, .55], demir: ['#41566b', .45, .45], altin: ['#e8b42e', .28, .6]};
+  const RNK = {bronz: ['#b0643a', .42, .55], demir: ['#41566b', .45, .45], gumus: ['#dfe6ee', .3, .5], altin: ['#e8b42e', .28, .6]};
   let no = 0;
   for (const k in RNK) {
     const [c, ro, me] = RNK[k], m = MS({color: hx(c), roughness: ro, metalness: me, flatShading: true});

@@ -1,6 +1,6 @@
 /* KONU: Kazma modelleri: tek gerçek model (assets/kazma.*), başının rengi kazmaya göre değişir */
 /* model +z yönünde: sap -z'de, baş +z'de, uçlar ±y. Dosya gelmezse hepsi eski çizimle görünür */
-const KZR = {pickaxe: ['#7d6a58', .35, .6], bkazma: ['#e08a52', .7, .38], dkazma: ['#c3ccd4', .75, .36], akazma: ['#ffc83c', .8, .3]};
+const KZR = {pickaxe: ['#7d6a58', .35, .6], bkazma: ['#e08a52', .7, .38], dkazma: ['#7b848d', .7, .4], gkazma: ['#e6edf5', .7, .3], akazma: ['#ffc83c', .8, .3]};
 for (const k of KZL) if (k != 'pickaxe') {LIB[k] = LIB.pickaxe; HOLD[k] = HOLD.pickaxe; WP[k] = WP.pickaxe}
 function kazmaDik() {
   /* çantadaki simge ve sergi için dik duran hâli */

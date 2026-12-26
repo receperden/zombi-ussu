@@ -170,7 +170,7 @@ function cell3(e) {
     if (e.t == 'rock' || e.t == 'ore') {
       ao(x, z, 2.1);
       const wt = time - (e.ht ?? -9), jr = wt < .3 ? Math.sin(wt * 90) * .035 * (1 - wt / .3): 0;
-      return put(e.t == 'ore' ? 'ore_' + (e.mn || 'demir') + (1 + (e.v * 2 | 0)): 'kaya' + (1 + (e.v * 6 | 0)), x + jr, -(4 - e.n) * .03, z, q * 5,
+      return put(e.t == 'ore' ? 'ore_' + (e.mn || 'demir') + (1 + (e.v * 2 | 0)): LIB.tasK && G.kind == 'home' ? 'tasK': 'kaya' + (1 + (e.v * 6 | 0)), x + jr, -(4 - e.n) * .03, z, q * 5,
         (1.26 + e.v * .3) * (.72 + .07 * e.n), (1.5 + e.v * .35) * (.68 + .08 * e.n), undefined, 0, 0, ht)
     }
     ao(x, z, 1.2);

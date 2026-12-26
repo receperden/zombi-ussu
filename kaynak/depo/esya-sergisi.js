@@ -2,8 +2,8 @@
 /* ---- eşya sergisi: geniş asfalt yolda bütün dekorlar ---- */
 /* yeni eklenen her şey önce SON EKLENENLER bölümüne konur. sg_ ile başlayanlar sergiParca içinde kurulur */
 const SERGI = [["SON EKLENENLER",
-  [["sg_bkazma", "Bakır kazma"], ["sg_dkazma", "Demir kazma"], ["sg_akazma", "Altın kazma"], ["sg_bronz", "Bakır kayası"], ["sg_demir", "Demir kayası"], ["sg_altin", "Altın kayası"], ["sg_ibronz", "Ham bakır"],
-    ["sg_idemir", "Ham demir"], ["sg_ialtin", "Ham altın"], ["sg_sera", "Mor yaprak serası"], ["sg_tarla", "Mor yaprak tarlası"],
+  [["sg_bkazma", "Bakır kazma"], ["sg_dkazma", "Demir kazma"], ["sg_gkazma", "Gümüş kazma"], ["sg_akazma", "Altın kazma"], ["sg_tas", "Taş"], ["sg_bronz", "Bakır kayası"], ["sg_demir", "Demir kayası"], ["sg_gumus", "Gümüş kayası"], ["sg_altin", "Altın kayası"], ["sg_ibronz", "Ham bakır"],
+    ["sg_idemir", "Ham demir"], ["sg_igumus", "Ham gümüş"], ["sg_ialtin", "Ham altın"], ["sg_sera", "Mor yaprak serası"], ["sg_tarla", "Mor yaprak tarlası"],
     ["sg_mor", "Mor yaprak bitkisi"], ["sg_imor", "Mor yaprak"], ["sg_tmor", "Mor yaprak tohumu"],
     ["golet", "Balık göleti (dene)"], ["sg_olta", "Olta"], ["sg_balik", "Çiğ balık"],
     ["sg_pbalik", "Pişmiş balık"], ["sg_hderi", "Ham deri"], ["sg_tabak", "Tabaklama tezgâhı"],
@@ -11,7 +11,7 @@ const SERGI = [["SON EKLENENLER",
     ["sg_packd", "Deri çanta (dene)"], ["sg_kz1", "Kurşun geçirmez zırh 1 (dene)"],
     ["sg_vest", "Kurşun geçirmez zırh 2 (dene)"], ["sg_kz3", "Kurşun geçirmez zırh 3 (dene)"],
     ["sg_kz4", "Kurşun geçirmez zırh 4 (dene)"], ["sg_eritme", "Eritme fırını"],
-    ["sg_ikbronz", "Bronz külçe"], ["sg_ikdemir", "Demir külçe"], ["sg_ikaltin", "Altın külçe"], ["sg_icam", "Cam"], ["sg_ikcam", "Kırık cam"], ["sg_pres", "Kağıt presi"],
+    ["sg_ikbronz", "Bronz külçe"], ["sg_ikdemir", "Demir külçe"], ["sg_ikgumus", "Gümüş külçe"], ["sg_ikaltin", "Altın külçe"], ["sg_icam", "Cam"], ["sg_ikcam", "Kırık cam"], ["sg_pres", "Kağıt presi"],
     ["sg_ihkagit", "Kullanılmış kağıt"]],
   400],
   ["YERİNE GELENLER",
@@ -184,6 +184,7 @@ function sergiParca() {
         new THREE.Quaternion().setFromAxisAngle(new V3(0, 1, 0), r), new V3(s, s, s)))})))
   }, tarla = [['tarT1'], ...DIR.map(d => ['tarK', 0, 0, 0, d[2]]),
     ...EKN.mor.flatMap(([a, b], i) => [['e_mor', a, .12, b, i * 1.7], ['m_mor', a, .12, b, i * 1.7]])];
+  kur('sg_tas', [[LIB.tasK ? 'tasK': 'kaya1', 0, 0, 0, .6, 1.4]]);
   for (const k in MINR) {kur('sg_' + k, [['ore_' + k + 1, 0, 0, 0, .6, 1.4]]); kur('sg_i' + k, [['i_' + k, 0, 0, 0, 0, .6]]); kur('sg_ik' + k, [['i_k' + k, 0, 0, 0, .4, .6]])}
   kur('sg_eritme', [['eritme'], ['eritmeA']]);
   kur('sg_icam', [['i_cam', 0, 0, 0, .4, .6]]);

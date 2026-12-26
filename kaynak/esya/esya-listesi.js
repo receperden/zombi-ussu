@@ -107,9 +107,11 @@ IT.tmor.d = 'Yalnız serada yetişir';
 /* md: maden; değerli eşyaların toplu satışına girmez, tek tek satılır */
 IT.bronz = {n: 'Ham bakır', w: 1, h: 1, s: 10, kg: .5, v: 30, md: 1, d: 'Kayadan çıkar, eritme fırınında bronz külçe olur'};
 IT.demir = {n: 'Ham demir', w: 1, h: 1, s: 10, kg: .5, v: 20, md: 1, d: 'Kayadan çıkar, eritme fırınında demir külçe olur'};
+IT.gumus = {n: 'Ham gümüş', w: 1, h: 1, s: 10, kg: .4, v: 70, md: 1, d: 'Kayadan çıkar, eritme fırınında gümüş külçe olur'};
 IT.altin = {n: 'Ham altın', w: 1, h: 1, s: 10, kg: .3, v: 300, md: 1, d: 'Çok nadir çıkar, eritme fırınında altın külçe olur'};
 IT.kbronz = {n: 'Bronz külçe', w: 1, h: 1, s: 10, kg: .8, v: 70, md: 1, d: 'Demir kazma ve 2. seviye kurşun geçirmez zırh için'};
-IT.kdemir = {n: 'Demir külçe', w: 1, h: 1, s: 10, kg: .8, v: 50, md: 1, d: 'Altın kazma ve 3. seviye kurşun geçirmez zırh için'};
+IT.kdemir = {n: 'Demir külçe', w: 1, h: 1, s: 10, kg: .8, v: 50, md: 1, d: 'Gümüş kazma ve 3. seviye kurşun geçirmez zırh için'};
+IT.kgumus = {n: 'Gümüş külçe', w: 1, h: 1, s: 10, kg: .6, v: 160, md: 1, d: 'Altın kazma için'};
 IT.kaltin = {n: 'Altın külçe', w: 1, h: 1, s: 10, kg: .5, v: 660, md: 1, d: '4. seviye kurşun geçirmez zırh için, metroda Mümtaz iyi para verir'};
 IT.hkagit = {n: 'Kullanılmış kağıt', w: 1, h: 1, s: 20, kg: .05, d: 'Kağıt presinde araştırma kağıdı olur'};
 IT.cam = {n: 'Cam', w: 1, h: 1, s: 10, kg: .4, d: 'Eritme fırınında kırık camdan yapılır, sera kurmak için'};
