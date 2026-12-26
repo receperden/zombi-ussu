@@ -137,6 +137,7 @@
  "uretim/tarifler.js",
  "uretim/tezgah-modelleri.js",
  "uretim/arastirma-agaci.js",
+ "uretim/tezgah-listesi.js",
  "uretim/tezgah-ekrani.js",
  "uretim/silah-ekrani.js",
  "ev/deneme-evi.js",

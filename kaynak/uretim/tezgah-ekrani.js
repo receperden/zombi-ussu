@@ -27,7 +27,7 @@ function closeBench() {
 }
 function benchTab(i) {
   bench.t = (i + RTAB.length) % RTAB.length;
-  bench.k = (REC.find(r => r.t == bench.t) || {k: null}).k;
+  bench.k = (bnSira(bench.t)[0] || {k: null}).k;
   bench.pw = bench.ws = null;
   bench.in = 0;
   layBench();
@@ -38,34 +38,16 @@ function benchTab(i) {
 function layBench() {
   const w = innerWidth, h = innerHeight, port = w < h, low = h < 480;
   $('bench').className = port ? 'port': low ? 'low': '';
-  const cols = port ? 8: 6,
-    c = port ? Math.min(56, Math.floor((w - 30) / cols)): Math.floor(clamp((h - (low ? 74: 150)) / 7, 36, 62));
-  bench.c = c;
-  const b = mkbox(cols, 1, {g: 1});
-  if (bench.t == MODT) bench.mw = modS();
-  for (const r of bench.t == MODT ? bench.mw: REC) if (bench.t == MODT || r.t == bench.t) {
-    const [iw, ih] = dim(r.k, 0);
-    for (let y = 0, ok = 0; !ok; y++) {
-      b.h = Math.max(b.h, y + ih);
-      for (let x = 0; x <= cols - iw; x++) if (fits(b, r.k, x, y, 0)) {
-        b.i.push({k: r.k, x, y, r: 0, n: 1, r0: r});
-        ok = 1;
-        break
-      }
-    }
-  }
-  const rows = port ? Math.max(3, Math.floor((h * .27) / c)): 7;
-  b.h = Math.max(b.h, rows);
-  bench.b = b;
-  const L = $('bl');
-  L.style.cssText = `width:${cols*c+(port?0:1)}px;max-height:${rows*c+1}px;--c:${c}px`;
+  if (bench.t == MODT) {bench.mw = modS(); bench.b = {i: bench.mw.map(r => ({k: r.k, r0: r}))}} else bench.b = {i: bnSira(bench.t)};
+  const L = $('bl'), lh = Math.round(clamp(h * .3, 150, 330));
+  L.scrollTop = 0;
+  L.style.cssText = port ? `left:12px;right:12px;width:auto;max-height:${lh}px`: low ? `width:216px;top:${$('bt').getBoundingClientRect().bottom + 6}px;bottom:8px`: 'width:300px;max-height:calc(100vh - 150px)';
   if (bench.t == MODT && !port) {
     const tp = $('bt').getBoundingClientRect().bottom;
     L.style.cssText = `width:${low ? 84: 130}px;top:${tp + 6}px;bottom:auto;transform:none;max-height:${h - tp - 14}px`
   }
-  if (port) {L.style.left = (w - cols * c) / 2 + 'px'; $('bi').style.bottom = rows * c + 22 + 'px'}
-    else $('bi').style.bottom = L.style.left = '';
   drawBench();
+  $('bi').style.bottom = port ? L.offsetHeight + 22 + 'px': '';
   const li = L.getBoundingClientRect(), inf = $('bi').getBoundingClientRect(),
     tp = $('bt').getBoundingClientRect().bottom;
   bench.free = port ? {x: 0, y: tp, w, h: inf.top - tp}: {x: li.right, y: tp, w: inf.left - li.right, h: h - tp};
@@ -83,16 +65,13 @@ const MSX = .34, masaYer = n => {
 function drawBench() {
   $('bek').hidden = bench.t != MODT;
   $('bench').classList.toggle('modk', bench.t == MODT);
-  const r = REC.find(q => q.k == bench.k) || {c: {}}, kl = recKil(r.k), ok = !kl && can(r.c), c = bench.c,
+  const r = REC.find(q => q.k == bench.k) || {c: {}}, kl = recKil(r.k), ok = !kl && can(r.c),
     own = k => total(k) + inSlot(k);
   $('bt').innerHTML = '<kbd>A</kbd>' +
     BTB().map(i => `<button role="tab" data-i="${i}" aria-selected="${i==bench.t}">${RTAB[i]}</button>`).join('') +
     '<kbd>D</kbd>';
   if (bench.t == MODT) return modCiz();
-  $('bl').innerHTML = `<div class="grid" style="height:${bench.b.h*c}px">` + bench.b.i.map(o => {
-    const q = REC.find(e => e.k == o.k), [iw, ih] = dim(o.k, 0);
-    return `<button class="it${o.k==bench.k?' sel':''}${recKil(o.k)?' no kl':can(q.c)?'':' no'}" data-k="${o.k}" aria-label="${IT[o.k].n}" title="${IT[o.k].n}" style="left:${o.x*c}px;top:${o.y*c}px;width:${iw*c}px;height:${ih*c}px">${icon(o.k)}${recKil(o.k)?KLT:''}</button>`
-  }).join('') + '</div>';
+  bnCiz();
   const kg = (IT[r.k].kg * (r.n || 1)).toFixed(2).replace(/0$/, '').replace('.', ',');
   $('bi').innerHTML = `<h3>${IT[r.k].n}${r.n?` ×${r.n}`:''}</h3><div class="bb"><p>${r.s}</p><div class="st">${STAT[r.k]().map(([a,b])=>`<div><b>${a}</b> ${b}</div>`).join('')}</div><div class="nd">${Object.entries(r.c).map(([k,n])=>`<div class="${total(k)>=n||!S.mal?'':'low'}">${icon(k)}<span>${IT[k].n}</span><b>${total(k)}/${n}</b></div>`).join('')}</div><button id="bgo" class="hot" ${ok&&!bench.an?'':'disabled'}>${bench.an?'Yapılıyor…':kl?'Kilitli':ok?'Üret':'Malzeme yetmiyor'}</button>${kl?'<p class="klp">Araştırma masasında açılır</p>':''}</div><footer><span>Sende ${own(r.k)} var</span><span>${kg} kg</span></footer>`;
   const cok = Object.keys(r.c).length;
@@ -115,7 +94,7 @@ function pickRec(k) {
   bench.in = 0;
   snd('sayfa');
   drawBench();
-  const f = [...$('bl').querySelectorAll('.it')].find(e => e.dataset.k == k);
+  const f = [...$('bl').querySelectorAll('[data-k]')].find(e => e.dataset.k == k);
   f && f.focus({preventScroll: true})
 }
 function craft() {
@@ -162,7 +141,7 @@ function benchKey(k, e) {
       l.length && modSec(l[(i + (k == 'arrowright' || k == 'arrowdown' ? 1: l.length - 1)) % l.length].r0.w);
       return
     }
-    const l = REC.filter(r => r.t == bench.t), i = l.findIndex(r => r.k == bench.k);
+    const l = bench.b.i, i = l.findIndex(r => r.k == bench.k);
     pickRec(l[(i + (k == 'arrowright' || k == 'arrowdown' ? 1: l.length - 1)) % l.length].k)
   }
 }
