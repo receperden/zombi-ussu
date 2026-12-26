@@ -22,9 +22,7 @@ function odKoy(e) {
   save();
   hud()
 }
-const odKutu = (e, id, n) => `<button id="${id}" class="odk${odVar(e, n) ? '': ' bos'}">${icon('wood')}<b>${e.od || 0}/${ODN}</b><span>${odAl(e) ? 'Geri al': 'Odun koy'}</span></button>`;
-/* tek satırlık tarif oku: içinde süre yazar */
-const okY = s => [s > 59 && (s / 60 | 0) + ' dk', s % 60 && s % 60 + ' sn'].filter(Boolean).join(' '), okS = s => `<span class="eok">${okY(s)}</span>`;
+const okY = s => [s > 59 && (s / 60 | 0) + ' dk', s % 60 && s % 60 + ' sn'].filter(Boolean).join(' ');
 /* geçen saniye, çıkan, alınmayı bekleyen */
 const erGec = e => Math.max(0, (ZMN() - e.oc.T) / 1e3), erCik = e => Math.min(e.oc.n, erGec(e) / erT(e)[e.oc.k].s | 0),
   erBek = e => e.oc ? Math.max(0, erCik(e) - (e.oc.a || 0)): 0,
@@ -71,9 +69,6 @@ let erE = null, erK = '', erY = '';
 #erp .eo button{min-height:40px;width:100%;max-width:170px;padding:2px 4px;font-size:16px;line-height:1.05;text-shadow:none}
 #erp p{margin:0;padding:0 10px 7px;font-size:14px;line-height:17px;color:#f0e6cd;text-align:center;text-shadow:0 1px 2px #000}
 .eok{display:flex;align-items:center;justify-content:center;white-space:nowrap;height:24px;padding-right:12px;font-size:13px;background:#4b4c3f;clip-path:polygon(0 12%,80% 12%,80% 0,100% 50%,80% 100%,80% 88%,0 88%)}
-.odk{display:flex;align-items:center;justify-content:center;gap:6px;min-height:0;height:32px;padding:0 9px;background:#24251f;border:1px solid #45463b;border-radius:4px;font-size:14px;white-space:nowrap}
-.odk :is(svg,img){width:28px;height:22px;flex:none}
-.odk.bos{border-color:#dcc43c;box-shadow:0 0 0 1px #dcc43c}
 @media(max-height:480px){#erp{top:auto;bottom:8px;transform:translateX(-50%)}}
 @media(max-height:330px){#erp{bottom:4px}#erp h4,#erp #erx{line-height:28px;height:28px}}
 @media(orientation:portrait){#erp{left:50%;width:calc(100vw - 16px)}}`;
@@ -87,21 +82,23 @@ let erE = null, erK = '', erY = '';
     if (!b || !e || b.disabled) return;
     if (b.id == 'erx') return erKapa();
     if (P.hp <= 0) return;
+    if (e.t == 'ocak') return ocBas(b, e);
     if (b.id == 'ero') {odKoy(e); erTik()} else if (b.dataset.k) {erK = b.dataset.k; snd('tik'); erCiz()} else if (b.id == 'erb') erKoy(e, erK); else if (b.id == 'era') erAl(e)
   }
 }
 function erKapa() {erE = null; $('erp').hidden = true}
-/* pencerenin arka planı: fırının kendi tuğlası ya da eski tahta; ilk açılışta bir kez yüklenir */
+/* pencerenin arka planı: fırında kendi tuğlası, ocakta taş, ötekilerde eski tahta; ilk açılışta bir kez yüklenir */
 const erF = {};
 function erFon(k) {
+  $('erp').dataset.f = k;
   const g = u => $('erp').style.backgroundImage = `linear-gradient(#0a060399,#0a0603b0),url(${u})`;
   if (typeof erF[k] == 'string') return g(erF[k]);
   if (erF[k]) return;
   erF[k] = 1;
   $('erp').style.backgroundImage = '';
-  get(k == 'tugla' ? 'pencere_tugla.webp': 'weathered_planks_d.jpg').then(r => r.blob()).then(b => {
+  get({tugla: 'pencere_tugla.webp', beton: 'asphalt_02_d.jpg', tahta: 'weathered_planks_d.jpg'}[k]).then(r => r.blob()).then(b => {
     erF[k] = URL.createObjectURL(b);
-    if (erE && (ERM[erE.t].yak.wood ? 'tugla': 'tahta') == k) g(erF[k])
+    if ($('erp').dataset.f == k) g(erF[k])
   }).catch(() => {erF[k] = 0})
 }
 const ALV = (a, b) => `<svg viewBox="0 0 24 26" aria-hidden="true"><path fill="${a}" d="M12 0c1 5 8 8 8 16a8 9 0 01-16 1c0-4 2-6 3-9 1 2 2 3 3 3 2-3 0-7 2-11z"/><path fill="${b}" d="M12 11c1 3 4 5 4 8.500a4 5 0 01-8 0c0-3 3-4.500 4-8.500z"/></svg>`;
@@ -126,6 +123,7 @@ function erTik() {
   const e = erE;
   if (!e) return;
   if (build || inv || G.act || P.hp <= 0 || at(e.x, e.y) != e || erUzak(e) > 92) return erKapa();
+  if (e.t == 'ocak') return ocTik(e);
   const h = erHal(e), y = [h, erBek(e), h ? erCik(e): erK, Object.values(erT(e)).map(q => total(q.g)), total('wood'), e.od].join();
   if (y != erY) {erY = y; erCiz()}
   if (h) {

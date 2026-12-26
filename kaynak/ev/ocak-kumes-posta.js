@@ -1,22 +1,5 @@
 /* KONU: Yemek pişirme, yumurta, lamba, posta kutusu */
 /* ==== ocak ==== */
-{
-  /* yatay telefonda hepsi tek sıraya sığar */
-  const st = document.createElement('style');
-  st.textContent = `#tohm:has(.ock){width:min(600px,calc(100vw - 130px));max-width:none}#tohm h4 small{flex:1;margin-left:10px}
-#tohm .ock{display:grid;grid-template-columns:1fr 1fr}
-#tohm .ock .odc{display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:9px}#tohm .ock .odc small{white-space:normal;line-height:1.1}
-#tohm .ock button.odk{display:flex;flex:none;align-content:normal;width:auto;min-height:36px;padding:0 10px}
-#tohm .ock button:not(.odk){display:grid;grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr);align-items:center;justify-items:start;gap:7px;width:auto;min-width:0;min-height:40px;padding:3px 7px;text-align:left}
-#tohm .ock button:not(.odk)>span:not(.eok){display:flex;align-items:center;gap:4px;font-size:14px}
-#tohm .ock :is(svg,img){width:30px;height:30px;flex:none}
-#tohm .ock .cok :is(svg,img){width:23px;height:23px;margin-right:-3px}
-#tohm .ock .eok{width:54px}
-#tohm .ock button:not(:disabled) .eok{background:#dcc43c;color:#17170f}
-#tohm .ock button:disabled{opacity:.42;filter:grayscale(1)}
-@media(orientation:portrait){#tohm:has(.ock){width:calc(100vw - 16px)}#tohm .ock{grid-template-columns:1fr}}`;
-  document.head.append(st)
-}
 const YEM = {pet: {c: {meat: 1}}, pbalik: {c: {balik: 1}}, kpat: {c: {patates: 1}}, kmis: {c: {misir: 1}},
   omlet: {c: {yumurta: 2}}, corba: {c: {havuc: 1, patates: 1, domates: 1}, su: 1}},
   YEMK = Object.keys(YEM), PISS = 20;
@@ -36,21 +19,9 @@ function suKay(e) {
   hud()
 }
 const ocOlur = k => can(YEM[k].c) && (!YEM[k].su || !!suBul());
-function ocAc(e) {
-  toh = e;
-  const ks = kirSu(), kl = ks.reduce((n, q) => n + q[1].su, 0);
-  $('tohm').innerHTML = '<h4>Ocakta ne yapalım?<button data-k="" aria-label="Kapat">✕</button></h4><div class="ock">' +
-    `<button data-k="su" ${ks.length?'':'disabled'}><span>${icon('ksu')}${ks.length?lt(kl)+' kirli su':'Kirli su yok'}</span>${okS(PISS)}<span>${icon('water')}Temiz su</span></button>` +
-    YEMK.map(k =>
-      `<button data-k="${k}" ${ocOlur(k)?'':'disabled'}>${YEM[k].su?`<span class="cok">${[...Object.keys(YEM[k].c),'water'].map(icon).join('')}</span>`:`<span>${Object.entries(YEM[k].c).map(([q,n])=>`${icon(q)}${n} ${IT[q].n}`).join('')}</span>`}${okS(PISS)}<span>${icon(k)}${IT[k].n}</span></button>`).join('') +
-    `<div class="odc">${odKutu(e, 'oco', 1)}<small>Her seferinde 1 odun yakar</small></div></div>`;
-  $('tohm').hidden = false
-}
-function ocKul(e) {
-  const h = ocHal(e);
-  if (!h) return ocAc(e);
-  const k = e.oc.k;
-  if (h == 'pis') return say(`${e.oc.L ? 'Su kaynıyor': IT[k].n + ' pişiyor'}, ${Math.max(1,Math.ceil(PISS-(ZMN()-e.oc.T)/1e3))} saniye kaldı.`);
+function ocAl(e) {
+  const k = e.oc && e.oc.k;
+  if (ocHal(e) != 'hazir') return;
   if (e.oc.L) {
     let n = 0;
     while (e.oc.L.length && give('water', 1, e.oc.L[0])) n += e.oc.L.shift();

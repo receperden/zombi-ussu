@@ -116,11 +116,8 @@ function tohKapa() {toh = null; $('tohm').hidden = true}
 $('tohm').onclick = ev => {
   const b = ev.target.closest('button'), e = toh;
   if (!b || !e) return;
-  if (b.id == 'oco') {odKoy(e); return ocAc(e)}
-  if (e.t == 'ocak' && b.dataset.k && !odVar(e, 1)) return say('Ocakta odun yok. Önce odun koy.', 2.5);
   tohKapa();
   const k = b.dataset.k;
-  if (e.t == 'ocak') return void(k && !build && P.hp > 0 && (k == 'su' ? suKay(e): ocPis(e, k)));
   if (k && !G.act && !build && P.hp > 0 && tarHal(e) == 'ek') tarIs(e, 'ek', 1, k)
 };
 /* radyo: cızırtı, uzak bir ıslık ve mors; müzik yok. Uzaklaştıkça kısılır */

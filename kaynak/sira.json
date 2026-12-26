@@ -128,6 +128,7 @@
  "ev/insa-planlama.js",
  "ev/ev-cizimi.js",
  "ev/ocak-kumes-posta.js",
+ "ev/ocak-ekrani.js",
  "ev/mor-yaprak.js",
  "ev/insa-yerlestirme.js",
  "ev/insa-katalogu.js",

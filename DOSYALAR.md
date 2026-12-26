@@ -45,6 +45,7 @@ Bütün yollar `kaynak/` klasörünün içindedir.
 | `insa-planlama.js` | Neyin nereye kurulabileceği |
 | `ev-cizimi.js` | Eve özel çizimler: halı, sera, tavuk, yağmur |
 | `ocak-kumes-posta.js` | Yemek pişirme, yumurta, lamba, posta kutusu |
+| `ocak-ekrani.js` | Ocak penceresi: yemek kağıdı, alev, odun, pişen yemek |
 | `deneme-evi.js` | Ayarlar > Deneme evi: ayrı kayıtlı hazır ev, Malzeme ver düğmesi, deri işlerini açıp kapama (`deriAc`) |
 | `mor-yaprak.js` | Mor yaprağın düşen satış fiyatı |
 | `insa-yerlestirme.js` | Yapı koyma, taşıma, döndürme |
