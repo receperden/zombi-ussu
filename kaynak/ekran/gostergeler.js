@@ -34,6 +34,7 @@ function hud() {
     if ($(i).className != w) $(i).className = w
   }
   hid('kan', !S.kn);
+  kanHaber();
   txt('hpt', 'Can ' + Math.max(0, Math.ceil(P.hp)));
   $('bagb').style.transform = `scaleX(${Math.min(1,n/capKg())})`;
   txt('bagt', `${Math.round(n)}/${capKg()} kg`);

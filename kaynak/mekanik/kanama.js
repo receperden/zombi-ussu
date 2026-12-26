@@ -10,7 +10,7 @@ function kana(d, o, y = 1) {
   S.kn = 1;
   kanT = KANA[0];
   snd('splat', null, .8);
-  say(phone ? 'Kanıyorsun! Bandaj sar.': 'Kanıyorsun! Bandaj sar (H).', 4)
+  hud()
 }
 function kanTik(dt) {
   if (!S.kn || P.hp <= 0 || P.down > 0 || G.met) return;

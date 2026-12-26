@@ -599,6 +599,7 @@ function overlay() {
     c.arc(p.x, p.y - 8, 15, -1.57, -1.57 + 6.28 * k);
     c.stroke()
   };
+  kanDamla(c);
   if (G.act) ring(G.act.t / G.act.d, '#ffd98a');
     else if (P.sar) ring(P.sar.t / P.sar.d, '#9be07a');
     else if (P.rl) ring(P.rl.t / P.rl.d, P.rl.jam ? '#ff8a5a': '#e9e6d8');
