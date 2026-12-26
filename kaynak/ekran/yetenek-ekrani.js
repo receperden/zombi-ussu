@@ -5,21 +5,19 @@
 #yet[hidden],#ypop[hidden]{display:none}
 #yet header{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-bottom:1px solid #ffffff1c}
 #yet h2{margin:0;font-size:22px}
-#yet .yl{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(min-content,190px);align-content:center;gap:8px;padding:10px 12px;width:100%;max-width:1100px;margin:0 auto;box-sizing:border-box}
-#yet .yk{display:grid;grid-template-columns:48px minmax(0,1fr);align-content:center;gap:2px 10px;background:#20211b;border-radius:5px;padding:8px 12px}
-#yet .yk>:is(svg,img){grid-row:span 2;width:48px;height:44px;object-fit:contain}
+#yet .yl{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(min-content,130px);align-content:center;gap:8px;padding:10px 12px;width:100%;max-width:1100px;margin:0 auto;box-sizing:border-box}
+#yet .yk{display:grid;grid-template-columns:56px minmax(0,1fr);align-content:center;gap:2px 10px;background:#20211b;border-radius:5px;padding:8px 12px}
+#yet .yk>:is(svg,img){grid-row:span 2;width:56px;height:50px;object-fit:contain}
 #yet .yk b{font-size:19px;line-height:22px}
 #yet .yk em{font-style:normal;font-size:15px;line-height:18px;color:#e6cf5a}
-#yet .yb{grid-column:1/-1;height:8px;margin-top:4px;background:#0c0d0a;border-radius:4px;overflow:hidden}
+#yet .yb{grid-column:1/-1;height:8px;margin-top:8px;background:#0c0d0a;border-radius:4px;overflow:hidden}
 #yet .yb i,#ypop i{display:block;height:100%;background:#dcc43c;transform-origin:left}
-#yet small{grid-column:1/-1;font-size:14px;line-height:17px;color:var(--dim)}
-#yet small.yn{color:#a9dc7c}
 #ypop{position:fixed;left:50%;top:92px;transform:translateX(-50%);z-index:4;display:grid;grid-template-columns:auto auto;align-items:center;gap:3px 12px;min-width:190px;padding:5px 10px 7px;background:#0f120fe0;border-radius:4px;font-size:15px;line-height:18px;pointer-events:none}
 #ypop b{text-align:right;color:#e6cf5a}
 #ypop div{grid-column:1/-1;height:5px;background:#33352a;border-radius:3px;overflow:hidden}
 #ypop.at{background:#dcc43c;color:#17170f;font-size:18px;line-height:22px;font-weight:700}#ypop.at b{color:#17170f}#ypop.at div{display:none}
 .inv-on #ypop,.bench-on #ypop{visibility:hidden}
-@media(max-height:330px){#yet header{padding:3px 12px}#yet .yl{gap:6px;padding:6px 12px}#yet .yk{padding:4px 10px;grid-template-columns:38px minmax(0,1fr)}#yet .yk>:is(svg,img){width:38px;height:36px}#yet .yk b{font-size:17px;line-height:19px}#yet .yk em{line-height:16px}#yet small{font-size:13px;line-height:15px}#yet .yb{height:6px;margin-top:2px}#ypop{top:78px}}
+@media(max-height:330px){#yet header{padding:3px 12px}#yet .yl{gap:6px;padding:6px 12px}#yet .yk{padding:4px 10px}#ypop{top:78px}}
 @media(orientation:portrait){#yet .yl{grid-template-columns:1fr;align-content:start}}`;
   document.head.append(st);
   const p = document.createElement('div'), y = document.createElement('div'), b = $('bFen').cloneNode(false);
@@ -44,11 +42,6 @@
     if (e.key == 'Escape' || e.key.toLowerCase() == 'e') {e.preventDefault(); yetKapa()}
   }, true)
 }
-const yuz = n => '%' + Math.round(n * 100),
-  /* o seviyedeki kazanç, tek cümle */
-  yetSoz = (k, sv) => k == 'odun' || k == 'maden' ? `${YTK[sv - 1][0]} vuruşta ${YTK[sv - 1][1]} ${k == 'odun' ? 'odun': 'taş'}`:
-    k == 'balik' ? `Yeşil alan ${yuz(yetBol(sv) - 1)} geniş, büyük balık ${yuz(yetBuyuk(sv))}`:
-      k == 'topla' ? `${yuz(yetIki(sv))} olasılıkla 2 kat çıkar`: `${k == 'yakin' ? 'Yakın dövüş silahı': 'Ateşli silah'} ${yuz(.05 * (sv - 1))} az yıpranır`;
 function yetAc() {
   paused = true;
   calm0();
@@ -58,7 +51,7 @@ function yetAc() {
   $('yet').innerHTML = '<header><h2>Yetenekler</h2><button>Kapat</button></header><div class="yl">' + Object.keys(YTN).map(k => {
     const sv = yetS(k), x = S.yt && S.yt[k] ? S.yt[k][1]: 0, son = sv >= YTM;
     return `<div class="yk">${icon(YTN[k][1])}<b>${YTN[k][0]}</b><em>Seviye ${sv}/${YTM} · ${son ? 'En üst seviye': `${Math.floor(x)}/${yetXp(sv)} XP`}</em>` +
-      `<div class="yb"><i style="transform:scaleX(${son ? 1: x / yetXp(sv)})"></i></div><small>Şimdi: ${yetSoz(k, sv)}</small>${son ? '': `<small class="yn">Sonraki: ${yetSoz(k, sv + 1)}</small>`}</div>`
+      `<div class="yb"><i style="transform:scaleX(${son ? 1: x / yetXp(sv)})"></i></div></div>`
   }).join('') + '</div>';
   $('yet').hidden = false;
   snd('sayfa')
