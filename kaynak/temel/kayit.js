@@ -58,7 +58,7 @@ function save() {
       [e.x, e.y, NT.indexOf(e.t), e.n, Math.min(.999, +e.v.toFixed(3))]);
   if (G && G.kind == 'home')
     S.home = G.cells.filter(e => e && !e.nat && !e.of && DEF[e.t]).map(({x, y, t, lv, hp, r, box, pn, sb, sT, on,
-      ek, pr, tb, sr, oc, yT}) =>
-      ({x, y, t, lv, hp, r, box, pn, sb, sT, on, ek, pr, tb, sr, oc, yT}));
+      ek, pr, tb, sr, oc, yT, od}) =>
+      ({x, y, t, lv, hp, r, box, pn, sb, sT, on, ek, pr, tb, sr, oc, yT, od}));
   try {localStorage.setItem(S.dev ? DEVK: KEY, JSON.stringify(S))} catch(e) {}
 }

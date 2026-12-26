@@ -40,7 +40,7 @@ function scene(kind, arg) {
     for (const e of S.home)
       half(Object.assign(bld(e.x, e.y, e.t, e.lv, 'me', e.hp),
         {r: e.r, box: e.box, pn: e.pn, sb: e.sb, sT: e.sT, on: e.on, ek: e.ek, pr: e.pr, tb: e.tb, sr: e.sr,
-          oc: e.oc, yT: e.yT}));
+          oc: e.oc, yT: e.yT, od: e.od}));
     for (const g of S.gone || []) if (g[2] == 2) g[2] = 1;
     if (S.nat) for (const [x, y, t, n, v]of S.nat) {
       const e = nat(x, y, NT[t] == 'ore' ? 'rock': NT[t], YRD[NT[t]] ? 1: n);

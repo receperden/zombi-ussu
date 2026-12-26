@@ -132,6 +132,7 @@ const boxes = () =>
   total = k => cnt(S.store, k) + cnt(S.bag, k) + boxes().reduce((n, b) => n + cnt(b, k), 0);
 /* kırılan ya da sökülen depodakiler sandığa taşınır */
 function spill(e) {
+  if (e.od) {add(S.store, 'wood', e.od); e.od = 0; if (!STO[e.t]) return 1}
   if (!STO[e.t] || !e.box || !e.box.i.length) return 0;
   for (const o of e.box.i) add(S.store, o.k, o.n, o.su);
   e.box.i = [];
