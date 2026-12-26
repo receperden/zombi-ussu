@@ -3,7 +3,8 @@
    Harita kurulunca eşyalar G.kt'ye yazılır (kare -> o kareye değen kütleler); kütlesi olmayan dolu kare eskisi gibi tam kare sayılır. */
 const KC = .1, KUTM = new Map();
 /* gövde: 0.3-1.6 m, mermi ve fener: 1-1.1 m (araba kaputu altında, kabini üstünde kalır), görüş: 1.5-1.6 m */
-const KKAT = [[.3, 1.6], [1, 1.1], [1, 1.1], [1.5, 1.6]], KYUR = 0, KMER = 1, KFEN = 2, KGOR = 3;
+/* silah ayakta 1.23 m, eğilince 0.98 m yüksekte durur. KUST: ayakta atılan mermi; tepesi 1.2 m'yi geçmeyen eşyanın üstünden geçer */
+const KKAT = [[.3, 1.6], [1, 1.1], [1, 1.1], [1.5, 1.6], [1.2, 1.5]], KYUR = 0, KMER = 1, KFEN = 2, KGOR = 3, KUST = 4;
 /* gölet su, ot ve çalı yumuşak: kütlesi çıkarılmaz */
 const KYOK = /^(golet|grass|weed|shrub|fern|cali|foot|ring|blood|notch|rogar|paper|balikE|mrd)/;
 function kutKur(k) {
@@ -97,7 +98,9 @@ function kutVar(K, x, z, kat) {
     if (B.e && at(B.e.x, B.e.y) != B.e || kat == KGOR && !B.g) continue;
     const m = B.m, X = x - B.x, Z = z - B.z, u = (B.a * X + B.b * Z - m.x0) / KC, v = (B.c * X + B.d * Z - m.z0) / KC;
     if (u < 0 || v < 0 || u >= m.nx || v >= m.nz) continue;
-    if ((kat ? m.O: m.V)[(v | 0) * m.nx + (u | 0)] & B.M[kat]) return B
+    const i1 = (v | 0) * m.nx + (u | 0);
+    /* KUST: hem gövdesi mermi hizasında dolu, hem de (camı dahil) silahtan yüksek */
+    if (kat == KUST ? m.O[i1] & B.M[KMER] && m.V[i1] & B.M[KUST]: (kat ? m.O: m.V)[i1] & B.M[kat]) return B
   }
   return null
 }

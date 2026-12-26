@@ -235,7 +235,7 @@ function step(dt) {
     if (s.x < -99 || s.y < -99 || s.x > G.w * T + 99 || s.y > G.h * T + 99) {s.l = 0; break}
     /* ince eşyanın içinden atlamasın: kütle olan yerde adımın ortasına da bakılır */
     const w = s.dv || duvAra(s.x - s.vx * dt / 3, s.y + 14 - s.vy * dt / 3, s.x, s.y + 14) ||
-      kutAt(s.x, s.y + 14) && stops(s.x - s.vx * dt / 6, s.y + 14 - s.vy * dt / 6, s.side, s.hi) || stops(s.x, s.y + 14, s.side, s.hi);
+      kutAt(s.x, s.y + 14) && stops(s.x - s.vx * dt / 6, s.y + 14 - s.vy * dt / 6, s.side, s.hi, s.kat) || stops(s.x, s.y + 14, s.side, s.hi, s.kat);
     if (w) {
       s.l = 0;
       snd(matOf(w) == 'dem' ? 'demv': w.t == 'tree' ? 'odunv': 'sekme', {x: s.x, y: s.y}, .7);
@@ -244,8 +244,13 @@ function step(dt) {
       delikAt(s, w);
       break
     }
+    if (s.kat == KUST) {
+      /* alçak eşyanın üstünden geçiyor: çizimde yüksekte kalır, hemen ardında eğilene değmez */
+      const V = Math.hypot(s.vx, s.vy) || 1, X = s.x + s.vx / V * 40, Y = s.y + 14 + s.vy / V * 40, K = kutAt(X, Y);
+      if (K && kutVar(K, X / T, Y / T, KMER)) s.sip = Math.hypot(X - s.x0, Y - 14 - s.y0)
+    }
     for (const u of A)
-      if (s.l > 0 && u.hp > 0 && hostile(s.side, u.side) && !(u == P && P.down > 0) && !(G.mrd && mrdIska(s, u)) &&
+      if (s.l > 0 && u.hp > 0 && !(u.cr && s.sip && Math.hypot(s.x - s.x0, s.y - s.y0) - s.sip < 120) && hostile(s.side, u.side) && !(u == P && P.down > 0) && !(G.mrd && mrdIska(s, u)) &&
         Math.hypot(u.x - s.x, u.y - 14 - s.y) < u.r + 5) {
       const L = Math.hypot(s.x - s.x0, s.y - s.y0),
         f = s.pm ? pomK(L + 26): !s.mz || L <= s.mz ? 1: Math.max(.35, 1 - (L - s.mz) / s.mz * .65);

@@ -27,6 +27,7 @@ function shoot(a, b, d, side, col = '#ffd98a', hi = 0, u = null) {
   kovAt(u);
   G.shots.push({x: a.x, y: a.y, pm: u && ((u == P ? EW(gs()): u.w) || {}).k == 'shotgun' ? 1: 0, x0: a.x, y0: a.y,
     vx: (b.x - a.x) / L * V, vy: (b.y - a.y) / L * V, d, side, l: 4, col, hi, u, nw: 1});
+  G.shots[G.shots.length - 1].kat = u && !u.cr ? KUST: KMER;
   if (u) namDuv(G.shots[G.shots.length - 1], u)
 }
 const load = () => kgOf(S.bag), pieces = () => S.bag.i.reduce((n, o) => n + o.n, 0);
@@ -58,10 +59,10 @@ function noise(n) {
   }
 }
 /* mermiyi ne durdurur: duvar, kapı, ağaç gövdesi, kaya, araç, raf. Taret yüksekte: kendi duvarlarının üstünden atar */
-function stops(x, y, side, hi) {
+function stops(x, y, side, hi, kat = KMER) {
   const e = at(x / T | 0, y / T | 0), K = kutAt(x, y);
   if (K) {
-    const B = kutVar(K, x / T, y / T, KMER);
+    const B = kutVar(K, x / T, y / T, kat);
     if (B) return B.e || B.w || (B.w = {x: x / T | 0, y: y / T | 0, t: 'car', nat: 1, kb: B});
     if (e && e.km) return null
   }
@@ -75,17 +76,18 @@ function stops(x, y, side, hi) {
   return e.t == 'car' || e.t == 'shelf' || e.of && e.of.t == 'car' ? e: null
 }
 /* a noktasından d yönüne merminin gidebildiği uzaklık */
-function reach(a, dx, dy, L, side, hi) {
+function reach(a, dx, dy, L, side, hi, kat = a.cr ? KMER: KUST) {
   for (let i = 6; i < L; i += 6) {
     const x = a.x + dx * i, y = a.y + dy * i;
-    if (kutAt(x, y) && stops(x - dx * 3, y - dy * 3, side, hi)) return i - 3;
-    if (stops(x, y, side, hi)) return i
+    if (kutAt(x, y) && stops(x - dx * 3, y - dy * 3, side, hi, kat)) return i - 3;
+    if (stops(x, y, side, hi, kat)) return i
   }
   return L
 }
+/* biri eğilmişse alçak eşya da araya girer; zombi alçak eşyanın ardını eskisi gibi görmez */
 const see = (a, b, side, hi) => {
   const L = dist(a, b) || 1;
-  return reach(a, (b.x - a.x) / L, (b.y - a.y) / L, L - 8, side, hi) >= L - 8
+  return reach(a, (b.x - a.x) / L, (b.y - a.y) / L, L - 8, side, hi, a.cr || b.cr || side == 'zed' ? KMER: KUST) >= L - 8
 };
 /* bakış: önde geniş açı, arkada bir metre; duvarın ardı görünmez */
 const BAK = 1.1,

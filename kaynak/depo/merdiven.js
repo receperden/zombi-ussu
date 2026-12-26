@@ -303,7 +303,7 @@ function mrdMan(m) {
    gövdeye çarpar; yanından aşağı atılırsa zemine iner */
 const MRV = [0, 0, 1e9, 0];
 function mrdYol(x, y, dx, dy) {
-  const R = Math.max(30, reach({x, y}, dx, dy, 20 * T, 'me')), c0 = mrdC(x / T, y / T), h0 = mrdY(x / T, y / T);
+  const R = Math.max(30, reach({x, y}, dx, dy, 20 * T, 'me', 0, P.cr ? KMER: KUST)), c0 = mrdC(x / T, y / T), h0 = mrdY(x / T, y / T);
   let c = c0, boy = !!c0, pz = y / T, ph = h0;
   MRV[0] = R;
   MRV[1] = 0;

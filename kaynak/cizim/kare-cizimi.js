@@ -263,13 +263,13 @@ function draw() {
   for (const s of G.shots) {
     const V = Math.hypot(s.vx, s.vy), m = s.u && s.u.mz && s.u.mzf == frameN ? s.u.mz: null;
     if (s.nw) {s.nw = 0; s.o = m ? [m.x - s.x0 / T, m.y - .85, m.z - (s.y0 + 14) / T]: [0, 0, 0]; if (G.mrd) {mrdMer(s); if (m) s.o[1] -= s.h0}}
-    const g = Math.hypot(s.x - s.x0, s.y - s.y0), k = Math.exp(-g / 260), yk = s.hd ? lerp(s.h0, s.h1, Math.min(1, g / s.hd)): 0, q = proj(s.x, .85 + yk, s.y + 14);
+    const g = Math.hypot(s.x - s.x0, s.y - s.y0), k = Math.exp(-g / 260), kY = s.sip ? Math.max(k, Math.exp(-Math.max(0, g - s.sip) / 90)): k, yk = s.hd ? lerp(s.h0, s.h1, Math.min(1, g / s.hd)): 0, q = proj(s.x, .85 + yk, s.y + 14);
     if ((q.x < -70 || q.y < -70 || q.x > W + 70 || q.y > H + 70) &&
       (s.x - P.x) * s.vx + (s.y - P.y) * s.vy > 0) {s.l = 0; continue}
     if (s.u != P && !gozG(s.x, s.y)) continue;
     const n = Math.min(1, g / 26 + .25), f = .275 * n / V;
     tc.set(s.col).multiplyScalar(2.4);
-    put('bullet', s.x / T + s.vx * f + s.o[0] * k, yk + .85 + s.o[1] * k, (s.y + 14) / T + s.vy * f + s.o[2] * k,
+    put('bullet', s.x / T + s.vx * f + s.o[0] * k, yk + .85 + s.o[1] * kY, (s.y + 14) / T + s.vy * f + s.o[2] * k,
       Math.atan2(s.vx, s.vy), .6, .6, n, 0, 0, tc)
   }
   {
@@ -510,7 +510,7 @@ function overlay() {
     const ax = P.man.x, ay = P.man.y;
     const nw = EW(gs()), no = silO(nw.k, nw), nM = no.mz * MPX;
     let L = Math.min(reach(P, ax, ay, 1100, 'me'), nM * 1.5), t = 0;
-    for (const v of G.units) if (v.hp > 0 && hostile('me', v.side) && shown(v)) {
+    for (const v of G.units) if (v.hp > 0 && hostile('me', v.side) && shown(v) && (!v.cr || see(P, v, 'me'))) {
       const X = v.x - P.x, Y = v.y - P.y, d = X * ax + Y * ay;
       if (d > 20 && d < L && Math.abs(X * ay - Y * ax) < v.r + 5) {L = d - v.r * .6; t = 1}
     }

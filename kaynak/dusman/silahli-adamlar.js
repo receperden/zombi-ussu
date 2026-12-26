@@ -40,7 +40,8 @@ function coverSpot(u, k, rng, far) {
     const e = -Math.hypot(c.x - u.x, c.y - u.y) - Math.abs(D - (far ? rng * .85: 190)) * .45 + R() * 45;
     if (e <= bs ||
       G.units.some(v => v != u && v.side == u.side && v.cvr && Math.hypot(v.cvr.c.x - c.x, v.cvr.c.y - c.y) < 40) ||
-      see(c, k, u.side))
+      /* siperde eğilir: kasa tezgâhı boyu eşya da siperdir */
+      see({...c, cr: 1}, k, u.side))
       continue;
     let p = null, pd = 1e9;
     for (const [a, b]of[[1, 0], [-1, 0], [0, 1], [0, -1]]) for (const f of[.55, 1]) {
