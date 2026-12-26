@@ -146,7 +146,7 @@ function kutHazir() {
       let n = 0;
       for (const i of K) {
         const e = G.cells[i];
-        if (e && e.sk && !e.mob && !e.im && !e.kap && (sg || B.h > .5 && (e.ar || orta(B, i)))) {e.km = 1; n = 1}
+        if (e && e.sk && !e.dvr && !e.mob && !e.im && !e.kap && (sg || B.h > .5 && (e.ar || orta(B, i)))) {e.km = 1; n = 1}
       }
       return n || sg
     })
@@ -154,7 +154,7 @@ function kutHazir() {
   /* iki karelik mobilyanın ikinci karesi sahibine bağlıdır */
   for (const e of G.cells) if (e && e.mob && e.km && (e.dx || e.dy)) {
     const f = at(e.x + e.dx * 2, e.y + e.dy * 2);
-    if (f && f.sk && !f.mob) f.km = 1
+    if (f && f.sk && !f.dvr && !f.mob) f.km = 1
   }
   /* çevresinde zombinin durabileceği kare yoksa oyuncu da girmesin: araçların arasında kaçak köşe olmasın */
   if (!sg) for (const e of G.cells) if (e && e.km) {

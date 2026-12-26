@@ -107,7 +107,13 @@ function icKur(b) {
     PI = Math.PI, bitti = new Set();
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     const c = g[I(x, y)], X = b.x + x, Y = b.y + y;
-    if (c == '#') {blk(X, Y); continue}
+    if (c == '#') {
+      blk(X, Y);
+      /* gerçek duvar: dayalı eşya yüzünden eşya sayılmasın (kutle.js) */
+      const e = at(X, Y);
+      if (e && e.t == 'brick') e.dvr = 1;
+      continue
+    }
     if (c == '=' || c == '~') {blk(X, Y, 1); continue}
     if (bitti.has(I(x, y)) || c == '.' || sinir(c)) continue;
     const n = duv(ch(x, y - 1)), s = duv(ch(x, y + 1)), w = duv(ch(x - 1, y)), e = duv(ch(x + 1, y));
