@@ -26,6 +26,7 @@
  "silah/dovus.js",
  "mekanik/toplama-ve-kullanma.js",
  "mekanik/maden.js",
+ "mekanik/yetenek.js",
  "mekanik/makine.js",
  "ev/tarla-su-radyo.js",
  "mekanik/olum.js",
@@ -140,6 +141,7 @@
  "uretim/tezgah-listesi.js",
  "uretim/tezgah-ekrani.js",
  "uretim/silah-ekrani.js",
+ "ekran/yetenek-ekrani.js",
  "ev/deneme-evi.js",
  "ses/sesler.js",
  "temel/acilis.js"

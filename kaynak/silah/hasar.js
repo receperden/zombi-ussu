@@ -57,7 +57,9 @@ function hurt(u, d, o) {
     d *= 1 - ['h', 'c', 'l', 'e', 'f'].reduce((n, s) => n + (u.eq[s] ? IT[u.eq[s]].ar || 0: 0), 0);
     mv = zirBot(u, d)
   }
+  const h0 = u.hp;
   u.hp -= u == P ? d - mv: o && o.ol ? u.hp: (d - mv) / (CANX[u.type] || 1);
+  xpVur(u, h0, o);
   u.hit = .12;
   if (u != P && u.vl && u.hp <= 0) {
     /* çitin üstünde ölürse yakın yana düşer */

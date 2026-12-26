@@ -76,6 +76,7 @@ Bütün yollar `kaynak/` klasörünün içindedir.
 | `deri.js` | Deri: ham deri, tabaklama tezgâhı, deri kıyafet ve çanta, sergide giyip deneme. `DERI` anahtarı `ayarlar.js` içinde |
 | `zirh.js` | Kurşun geçirmez zırhın dört seviyesi (25, 50, 75, 100 mavi), mavi bar ve tamir bedeli |
 | `maden.js` | Mineraller (bakır, demir, altın) ve haritadaki yerleri (`MINS`, şimdilik boş) |
+| `yetenek.js` | Seviye sistemi: altı yetenek, XP, her seviyenin kazancı |
 | `makine.js` | Eritme fırını ve kağıt presi: tarifler (`ERM`), süre, ortak pencere |
 | `kanama.js` | Kanama: bandaj sarana kadar can azalır |
 | `olum.js` | Ölünce ne olur |
@@ -207,6 +208,7 @@ Bütün yollar `kaynak/` klasörünün içindedir.
 | `olcum.js` | Hız ölçümü ve kopyalanabilen rapor (Ayarlar > Görüntü) |
 | `his.js` | Ekran sarsıntısı, telefon titreşimi, alınan eşyanın uçması |
 | `gostergeler.js` | Can, nefes, görev yazısı, paneller |
+| `yetenek-ekrani.js` | Yetenekler ekranı, XP çubuğu, Yetenekler düğmesi |
 | `kontroller.js` | Fare, dokunma ve klavye |
 | `envanter.js` | Çanta ve sandık ekranı |
 

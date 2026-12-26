@@ -171,6 +171,7 @@ async function devCik() {
 }
 const devAyar = () => !S.dev ? item('Deneme evi', 'Yeni tezgahların hepsi kurulu, malzeme sınırsız. Asıl oyununa dokunmaz', 'devg', 'Git'):
   item('Beklemeleri geç', 'Fırın, pres, tabaklama ve sera 10 dakika ileri gider', 'devz', 'Geç', G.kind == 'home') +
+  item('Yetenekleri yükselt', 'Altı yeteneğin hepsi bir seviye artar, yalnız deneme evinde', 'devy', '+1') +
   item('Deneme evini sıfırla', 'Ev ilk hâline döner, araştırmalar kilitlenir', 'devs', 'Sıfırla') +
   item('Deneme evinden çık', 'Asıl oyunun kaldığı yerden devam eder', 'devc', 'Çık');
 /* ayar düğmeleri; iş yapıldıysa 1 */
@@ -179,6 +180,13 @@ function devTik(a) {
     devIleri(10);
     close();
     say('10 dakika geçti.')
+  } else if (a == 'devy') {
+    if (!S.dev) return 1;
+    S.yt = S.yt || {};
+    for (const k in YTN) S.yt[k] = [Math.min(YTM, yetS(k) + 1), 0];
+    save();
+    close();
+    say(`Bütün yetenekler ${yetS('odun')}. seviyede.`)
   } else return 0;
   return 1
 }

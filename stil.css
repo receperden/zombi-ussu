@@ -3696,7 +3696,7 @@ p{
   #home{
     gap:5px
   }
-  #top #home button,#top :is(#bPlan,#bDen,#bFen,#bSet2,#bMlz){
+  #top #home button,#top :is(#bPlan,#bDen,#bFen,#bSet2,#bMlz,#bYet){
     position:relative;
     width:32px;
     height:30px;
@@ -3704,12 +3704,12 @@ p{
     padding:0;
     justify-content:center
   }
-  #top #home button svg,#top :is(#bPlan,#bDen,#bFen,#bSet2,#bMlz) svg{
+  #top #home button svg,#top :is(#bPlan,#bDen,#bFen,#bSet2,#bMlz,#bYet) svg{
     width:18px;
     height:18px
   }
   /* yazı ekranda yok, ekran okuyucu okur */
-  #top #home button span,#top :is(#bPlan,#bDen,#bFen,#bSet2,#bMlz) span{
+  #top #home button span,#top :is(#bPlan,#bDen,#bFen,#bSet2,#bMlz,#bYet) span{
     position:absolute;
     width:1px;
     height:1px;
@@ -3730,7 +3730,7 @@ p{
     font-size:14px
   }
   /* parmak için görünenden geniş dokunma alanı */
-  #top #home button::after,#top :is(#bPlan,#bDen,#bFen,#bSet2,#bMlz)::after{
+  #top #home button::after,#top :is(#bPlan,#bDen,#bFen,#bSet2,#bMlz,#bYet)::after{
     content:'';
     position:absolute;
     inset:-6px -2px

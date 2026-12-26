@@ -85,7 +85,7 @@ const blHal = (b, e, d) => {b.e = e; b.t = 0; b.d = d}, blBekle = b => blHal(b, 
 function blCek() {
   const b = P.olt;
   if (b.e == 'vur') {
-    b.n = R() < BLS.buyuk ? 2: 1;
+    b.n = R() < yetBuyuk(yetS('balik')) ? 2: 1;
     Object.assign(b, {p: .4, v: 0, h: .45, hh: .45, ht: 0, il: BLD.bas});
     blHal(b, 'den', 1e9);
     snd('su', b, 1.1, 1.2)
@@ -124,7 +124,7 @@ addEventListener('keydown', e => {
 addEventListener('keyup', e => {blBas.delete(e.key.toLowerCase())}, true);
 addEventListener('blur', () => blBas.clear());
 function blDen(b, dt) {
-  const g = b.n > 1 ? 1: 0, w = BLD.bol[g];
+  const g = b.n > 1 ? 1: 0, w = blBol(g);
   b.v = (b.v + (blBas.size ? BLD.kal: -BLD.in) * dt) * Math.exp(-BLD.sur * dt);
   b.p += b.v * dt;
   if (b.p < w || b.p > 1 - w) {b.p = clamp(b.p, w, 1 - w); b.v = 0}
@@ -133,7 +133,7 @@ function blDen(b, dt) {
   b.h += clamp(b.hh - b.h, -BLD.hz[g] * dt, BLD.hz[g] * dt);
   b.ic = Math.abs(b.p - b.h) < w;
   /* ilk anlarda kayıp yok, eli alışsın */
-  b.il += b.ic ? BLD.al * dt: b.t > BLD.alis ? -BLD.ver * dt: 0;
+  b.il += b.ic ? BLD.al * dt: b.t > BLD.alis ? -blVer() * dt: 0;
   if (EV('olta', dt, .28)) snd('cevir', null, b.ic ? .7: .35, b.ic ? 1.3: .8);
   if (EV('oltaS', dt, .7)) {snd('su', b, .5, 1.4); puff(b.x, b.y - 14, '#bfe0ea', 3); b.hl = time}
   if (b.il >= 1) {
@@ -189,6 +189,7 @@ function blTik(dt) {
         if (!a) say('Çantanda yer yok, balık suya geri kaçtı.'); else {
           float(P.x, P.y - 50, s + `+${a} çiğ balık`, '#8fd0ee');
           snd('koy');
+          xpVer('balik', b.n > 1 ? YTX.buyuk: YTX.balik);
           save()
         }
       }
@@ -299,7 +300,7 @@ function blSimge(x, y, s, a, dol, ken) {
   c.restore()
 }
 function blCubuk(b) {
-  const bk = b.n > 1, w = BLD.bol[bk ? 1: 0], h = Math.min(250, H * .46), G1 = 28, q = proj(P.x, 1, P.y),
+  const bk = b.n > 1, w = blBol(bk ? 1: 0), h = Math.min(250, H * .46), G1 = 28, q = proj(P.x, 1, P.y),
     sol = proj(b.x, 0, b.y).x > q.x, /* şamandıranın öbür yanında */
     x = Math.round(clamp(sol ? q.x - 104: q.x + 78, 16, W - 60)), y = Math.round(clamp(q.y - h * .6, 52, Math.max(52, H - h - 108))),
     Y = v => y + h * (1 - v), X = x + G1 / 2, il = clamp(b.il, 0, 1), rk = blRenk(il),

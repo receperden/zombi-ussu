@@ -48,6 +48,7 @@ function hud() {
   }
   hid('bPlan', !G.big);
   hid('bFen', !!G.tren || !!build || !S.mt.gir);
+  hid('bYet', $('bFen').hidden);
   hid('bMlz', !S.dev || G.kind != 'home' || !!build);
   $('bFen').classList.toggle('hot', !!S.fen);
   if ($('bSet2')) hid('bSet2', G.kind == 'home' || !!build || !!PLG || !!G.tren || !S.mt.gir);

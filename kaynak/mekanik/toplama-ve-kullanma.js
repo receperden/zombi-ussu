@@ -49,13 +49,16 @@ function chopHit(b) {
   puff(tr ? cx(b): hx, (tr ? cy(b): hy) - 14, tr ? '#5f7f3a': or ? mr.renk: '#ffd98a', tr ? 4: or ? 6: 3);
   if (!calm) shake = Math.max(shake, tr ? 1.5: 2.5);
   if (!gain(k, 1, cx(b), cy(b) - 34)) {P.auto = null; return }
-  b.n -= .8;
+  const yk = tr ? 'odun': 'maden', [yv, yt] = yetK(yk);
+  xpVer(yk, YTX.vurus);
+  b.n -= 4 / yv;
   if (b.n > .05) return;
+  xpVer(yk, YTX.bitir);
   set(b.x, b.y, null);
   G.field = null;
   P.auto = null;
-  if (or) {gain(mk, mr.son, cx(b), cy(b) - 52); gain('stone', 3, cx(b), cy(b) - 70)} else {
-    gain(k, 3, cx(b), cy(b) - 52);
+  if (or) {gain(mk, mr.son + (mr.az ? 0: yt - 8 + 5 - yv), cx(b), cy(b) - 52); gain('stone', 3 + (mr.az ? yt - 8 + 5 - yv: 0), cx(b), cy(b) - 70)} else {
+    gain(k, yt - yv, cx(b), cy(b) - 52);
     if (b.t == 'tree') {
       const n = give('dal', 3);
       if (n) float(cx(b), cy(b) - 70, `+${n} dal`)
@@ -113,7 +116,7 @@ function attack() {
     P.toolT = 0;
     tire(m.st || 13);
     const mw = EW('m'), kr = mw ? silO(mw.k, mw).d / m.d: 1;
-    asin(mw, MAS[S.melee] || 0);
+    asin(mw, (MAS[S.melee] || 0) * yetAs('yakin'));
     if (!calm) {
       const ag = m.cd > .6, d = ag ? .14: .09;
       donBas(t, d);
@@ -153,7 +156,7 @@ function attack() {
   if (b.of) b = b.of;
   hark(P.x, P.y, 200, P);
   if (!b.nat) {
-    asin(EW('m'), (MAS[S.melee] || 0) * .6);
+    asin(EW('m'), (MAS[S.melee] || 0) * .6 * yetAs('yakin'));
     hitCell(b, m.d * (m.wl || 1));
     noise(b.t == 'turret' ? 4: 6);
     return
@@ -215,7 +218,9 @@ function use() {
   if (e.t == 'avkapi') return avKapKul(e);
   if (yerde(e)) {
     P.toolT = 0;
-    if (gain(YRD[e.t], e.n, cx(e), cy(e) - 20)) {
+    const tn = topla2(e.n);
+    if (gain(YRD[e.t], tn, cx(e), cy(e) - 20)) {
+      topOldu(e, tn > e.n);
       snd(e.t == 'dal' ? 'odunv': 'tasv', null, .45, 1.3);
       set(e.x, e.y, null);
       save()
@@ -285,13 +290,16 @@ function finish(e) {
       const a = i * .45;
       puff(cx(e) + Math.sin(a) * rnd(4, 20), cy(e) + Math.cos(a) * rnd(4, 18) - 10, i % 3 ? '#5f7436': '#8a7a4c', 2)
     }
-    gain('yaprak', 3, x, y);
+    const tn = topla2(3);
+    if (gain('yaprak', tn, x, y)) topOldu(e, tn > 3);
     save();
     return
   }
   if (e.t != 'bush') {e.box = loot(e.lt || e.t); return openInv(e)}
   snd('cali');
-  if (gain('yaprak', 3, x, y)) {
+  const tn = topla2(3);
+  if (gain('yaprak', tn, x, y)) {
+    topOldu(e, tn > 3);
     set(e.x, e.y, null);
     if (R() < .2 && give('food', 1)) float(x, y - 18, '+1 konserve')
   }

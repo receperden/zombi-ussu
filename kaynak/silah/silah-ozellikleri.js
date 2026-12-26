@@ -127,7 +127,7 @@ function ates() {
     return
   }
   P.cd = g.cd;
-  if (!PLG) {w.m--; asin(w, o.as)}
+  if (!PLG) {w.m--; asin(w, o.as * yetAs('nisan'))}
   if (!PLG && R() < o.tu && w.m > 0) {w.jm = 1; float(P.x, P.y - 44, 'Tutukluk!', '#ff9a6a')}
   if (o.ss) snd('sustur', null, 1, g.n2 ? .8: g.d > 40 ? .75: 1);
     else {const q = g.ses || ['tabanca', 1, 1]; snd(q[0], null, q[1], q[2])}
