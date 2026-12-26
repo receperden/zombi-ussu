@@ -141,6 +141,7 @@ Bütün yollar `kaynak/` klasörünün içindedir.
 | `sokak-kaplamalari.js` | Asfalt, kaldırım, çatı ve cephe resimleri |
 | `sahne-kurma.js` | Bir haritanın 3B sahnesini kurma (scene3) |
 | `kareler.js` | Haritadaki her karenin çizimi, sarı kenar ışığı |
+| `gorunen-yer.js` | Duvar arkasındaki efektleri (ateş, kovan, kan, ceset) gizleme |
 | `goruntu-efektleri.js` | Renk, parlama, görüş karartması, ekran boyutu |
 | `kare-cizimi.js` | Her karede 3B çizim (draw) ve ekrana yazılan 2B işaretler |
 

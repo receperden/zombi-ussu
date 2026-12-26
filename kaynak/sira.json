@@ -106,6 +106,7 @@
  "model/kagit-presi.js",
  "model/kan.js",
  "cizim/kareler.js",
+ "cizim/gorunen-yer.js",
  "cizim/goruntu-efektleri.js",
  "metro/halk.js",
  "gorev/gorevler.js",

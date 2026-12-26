@@ -129,7 +129,7 @@ function draw() {
   {
     const f = G.flash, az = S.efz || calm, L = az ? .06: .085, q = f ? time - f.t: 9;
     parS.visible = false;
-    if (q >= 0 && q < L) {
+    if (q >= 0 && q < L && gozF(f)) {
       const g = f.g || 1, k = az ? 1: Math.pow(1 - q / L, .7);
       flash.distance = az ? 6: 8 + 3 * g;
       flash.intensity = (az ? 3: 4.6 * g) * k;
@@ -264,6 +264,7 @@ function draw() {
     const g = Math.hypot(s.x - s.x0, s.y - s.y0), k = Math.exp(-g / 260), q = proj(s.x, .85, s.y + 14);
     if ((q.x < -70 || q.y < -70 || q.x > W + 70 || q.y > H + 70) &&
       (s.x - P.x) * s.vx + (s.y - P.y) * s.vy > 0) {s.l = 0; continue}
+    if (s.u != P && !gozG(s.x, s.y)) continue;
     const n = Math.min(1, g / 26 + .25), f = .275 * n / V;
     tc.set(s.col).multiplyScalar(2.4);
     put('bullet', s.x / T + s.vx * f + s.o[0] * k, .85 + s.o[1] * k, (s.y + 14) / T + s.vy * f + s.o[2] * k,
@@ -271,7 +272,7 @@ function draw() {
   }
   {
     const f = G.flash, u = f && f.u;
-    if (u && time - f.t < .05 && u.mz && u.mzf == frameN) {
+    if (u && time - f.t < .05 && u.mz && u.mzf == frameN && gozF(f)) {
       const z = 1 - (time - f.t) / .05 * .45;
       f.x = u.mz.x * T;
       f.y = u.mz.z * T;
@@ -281,7 +282,7 @@ function draw() {
       }
     }
   }
-  if (G.kov) for (const k of G.kov) if (!k.u && k.l > 0 && see(k.x, k.y)) {
+  if (G.kov) for (const k of G.kov) if (!k.u && k.l > 0 && see(k.x, k.y) && gozK(k, k.x * T, k.y * T)) {
     const q = k.sj ? 1.12: 1.25 - (k.yt == null ? 0: .45 * clamp((time - k.yt) / .3, 0, 1));
     put('kovan' + k.i, k.x, k.h + KVY[k.i] * (k.sj ? 1: q / 1.25), k.y, k.a, q * Math.min(1, k.l), undefined,
       undefined, k.e);
@@ -291,7 +292,7 @@ function draw() {
       'blood', 'blood1', 'blood2', 'blood3', 'kiz0', 'kiz1', 'kiz2', 'bullet', 'mfl', 'dgs0', 'dgs1', 'dgs2', 'dgs3', 'dgs4', 'dgs5', 'dgs6', 'dgs7',
       'dgs8'])
       put(k, X, -6, Y, 0, .1);
-  if (G.dgl) for (const k of G.dgl) if (k.l > 0 && see(k.x, k.y)) {
+  if (G.dgl) for (const k of G.dgl) if (k.l > 0 && see(k.x, k.y) && gozK(k, k.x * T, k.y * T)) {
     const z = k.s * 1.25 * Math.min(1, k.l * 2);
     put('dgs' + k.i, k.x, k.h + DGY[k.i] * k.s * 1.25, k.y, k.a, z, z, z, k.e, 0, k.c)
   }
@@ -303,12 +304,12 @@ function draw() {
         s = 1;
         continue
       }
-      if (see(q.x, q.z))
+      if (see(q.x, q.z) && gozK(q, q.x * T, q.z * T))
         put('delik' + q.i, q.x, q.y + q.h, q.z, q.ry, .13 * q.r * Math.min(1, q.l), undefined, undefined, q.rx, q.rz)
     }
     if (s) G.dlk = G.dlk.filter(q => q.l > 0)
   }
-  if (G.izk) for (const q of G.izk) if (see(q.x, q.y)) {
+  if (G.izk) for (const q of G.izk) if (see(q.x, q.y) && gozK(q, q.x * T, q.y * T)) {
     const k = q.k * Math.min(1, q.l / 25);
     put('kiz' + (k > .6 ? 0: k > .32 ? 1: 2), q.x, .031 + zemAt(q.x, q.y), q.y, q.a, q.r * .14, 1, .3)
   }
@@ -316,7 +317,7 @@ function draw() {
   kanEkran(dt);
   if (G.kan) {
     while (G.kan.length && time - G.kan[0].t > 200) G.kan.shift();
-    for (const q of G.kan) if (Math.abs(q.x - P.x) < 900 && Math.abs(q.y - P.y) < 900) {
+    for (const q of G.kan) if (Math.abs(q.x - P.x) < 900 && Math.abs(q.y - P.y) < 900 && gozK(q, q.x, q.y)) {
       const e = time - q.t;
       put('blood' + (q.m || ''), q.x / T, .028 + zemAt(q.x / T, q.y / T), q.y / T, q.a,
         q.r * 2 * Math.min(1, .25 + e * 5) * Math.min(1, (200 - e) / 12), undefined, undefined, 0, 0, kanRenk(e))
@@ -325,6 +326,7 @@ function draw() {
   tzCiz(see);
   blCiz();
   for (const f of G.fx) {
+    if ((f.k == 'p' || f.k == 'pat' || f.k == 'shd') && !gozG(f.x, f.y)) continue;
     if (f.kn) {
       const v = Math.hypot(f.vx, f.vy) / T, q = f.r * Math.min(1, f.l * 3);
       put('kanp', f.x / T, Math.max(.03 + zemAt(f.x / T, f.y / T), f.h), f.y / T, Math.atan2(f.vx, f.vy), q * .0125,
@@ -335,9 +337,9 @@ function draw() {
         put('chip', f.x / T, Math.max(.04, f.h), f.y / T, f.l * 9,
           f.r * (f.col[1] < '9' && f.col[3] == '1' ? .011: .018), undefined, undefined, f.l * 7, 0,
           f.tc || (f.tc = hx(f.col)));
-    if (f.k == 'b')
+    if (f.k == 'b' && gozK(f, f.x, f.y))
       put('blood', f.x / T, .03 + zemAt(f.x / T, f.y / T), f.y / T, f.x, Math.min(1, (9 - f.l) * 3) * 1.5);
-    if (f.k == 'c' && see(f.u.x / T, f.u.y / T, 1)) {
+    if (f.k == 'c' && see(f.u.x / T, f.u.y / T, 1) && gozK(f, f.u.x, f.u.y)) {
       f.kt ??= f.les ? time - 99: time;
       /* cesedin altındaki kan yavaş yavaş yayılır */
       const ke = time - f.kt, kb = ke < .4 ? 0: (1 - .8 * Math.exp(-(ke - .4) / 3.5)) * Math.min(1, f.l * .6);
@@ -355,7 +357,7 @@ function draw() {
     if (f.k == 'pat') patCiz(f);
     if (f.k == 'al') alCiz(f);
     if (f.sil) silCiz();
-      else if (f.k == 'pile') {ao(f.x / T, f.y / T, .8); put('crate', f.x / T, 0, f.y / T, f.v * 6, .5)}
+      else if (f.k == 'pile' && gozK(f, f.x, f.y)) {ao(f.x / T, f.y / T, .8); put('crate', f.x / T, 0, f.y / T, f.v * 6, .5)}
     if (f.k == 'shd')
       put('kaya' + f.i, f.x / T, f.h, f.y / T, f.a, f.r * Math.min(1, f.l * 2.5), undefined, undefined, f.a * .7);
     if (f.k == 'tree') {
@@ -489,7 +491,7 @@ function overlay() {
       c.fillText(s, p.x, p.y - 5)
     }
   }
-  for (const f of G.fx) if (f.k == 't') {
+  for (const f of G.fx) if (f.k == 't' && (!f.kim || gozG(f.kim.x, f.kim.y))) {
     const p = proj(f.x, 1.1 + (1.1 - f.l) * .7, f.y + 14);
     c.globalAlpha = Math.min(1, f.l * 2);
     c.font = `700 ${f.big||18}px "Barlow Condensed",sans-serif`;

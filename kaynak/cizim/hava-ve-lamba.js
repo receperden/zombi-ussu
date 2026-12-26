@@ -115,8 +115,8 @@ function dumCiz(dt) {
   const pr = clamp(cur.si * .15 + cur.hi * .18, .1, .42);
   dumS.forEach((s, i) => {
     const q = DUM[i];
-    s.visible = !!q;
-    if (!q) return;
+    s.visible = !!q && gozG(q.x * T, q.z * T);
+    if (!s.visible) return;
     const k = 1 - q.l / q.L;
     s.position.set(q.x, q.y, q.z);
     s.scale.setScalar(q.r * (1 + k * 3.2) * 1.7);

@@ -19,7 +19,7 @@ function angry(u, q) {
   u.bark = .7;
   snd('hav', u);
   hark(u.x, u.y, 210, u);
-  float(u.x, u.y - 40, 'Hav!', '#ffd98a');
+  float(u.x, u.y - 40, 'Hav!', '#ffd98a', u);
   for (const v of G.units) if (v != u && v.type == 'dog' && v.hp > 0 && !v.awake && dist(u, v) < 300) angry(v)
 }
 function runOff(u, dt, sp) {

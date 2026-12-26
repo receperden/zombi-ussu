@@ -36,7 +36,8 @@ function manual() {
 }
 const hostile = (a, b) =>
   a != b && (a != 'hay' && b != 'hay' || a == 'me' || b == 'me') && !(G.kind == 'home' && a != 'me' && b != 'me');
-function float(x, y, t, col = '#fff') {G.fx.push({k: 't', x, y, t, col, l: 1.1})}
+/* kim: sözü söyleyen; duvarın ardındaysa yazısı da görünmez */
+function float(x, y, t, col = '#fff', kim) {G.fx.push({k: 't', x, y, t, col, l: 1.1, kim})}
 function puff(x, y, col, n = 6) {
   for (let i = 0; i < n; i++)
     G.fx.push({k: 'p', x, y: y + 14, h: .6, vh: rnd(1, 4), vx: rnd(-90, 90), vy: rnd(-90, 90), col, l: rnd(.35, .8),

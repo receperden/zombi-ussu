@@ -20,7 +20,7 @@ function wakeZ(u) {
   if (run) {
     u.scr = .7;
     noise(4);
-    float(u.x, u.y - 52, 'Çığlık!', '#ff9a7a')
+    float(u.x, u.y - 52, 'Çığlık!', '#ff9a7a', u)
   }
   /* koşanın çığlığı çevreyi ayağa kaldırır; ötekiler yalnızca yanındakini kuşkulandırır */
   for (const v of G.units) if (v != u && v.side == 'zed' && v.hp > 0 && !v.awake) {

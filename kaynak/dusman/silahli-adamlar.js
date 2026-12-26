@@ -3,7 +3,7 @@
 const MAG = 6, talk = (u, t, k = 1.6) => {
   if (G.tk > time || dist(u, P) > 430) return;
   G.tk = time + k;
-  float(u.x, u.y - 46, t, '#ffd0b0')
+  float(u.x, u.y - 46, t, '#ffd0b0', u)
 };
 function wake(u, t, shout) {
   const n = !u.awake;
@@ -20,7 +20,7 @@ function wake(u, t, shout) {
   if (shout) {
     snd('igor', u);
     noise(12);
-    float(u.x, u.y - 46, G.kind == 'raid' ? 'Hırsız var!': 'Orada biri var!', '#ffb199');
+    float(u.x, u.y - 46, G.kind == 'raid' ? 'Hırsız var!': 'Orada biri var!', '#ffb199', u);
     for (const v of G.units)
       if (v != u && v.side == u.side && UNIT[v.type].rng && !v.awake &&
         dist(u, v) < 330) {wake(v, t); v.cd = rnd(.8, 1.3)}
