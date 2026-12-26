@@ -5,7 +5,7 @@ const ACIK = new Set(['wall', 'door', 'floor', 'chest', 'arma', 'table', 'chair'
   kilit = k => k == 'cati' || !ACIK.has(k) && !(S && (S.dk || S.ar && S.ar[k])), kilSoz = k => `${DEF[k].n} kilitli`;
 const CATS = [['Yapı', ['wall', 'pencere', 'door', 'fence', 'citkapi', 'floor', 'spike']],
   ['Depo', ['chest', 'msandik', 'rack', 'kitaplik', 'mraf', 'ward', 'fridge', 'cop']],
-  ['Tezgahlar', ['bench', 'malz', 'arma', 'pres', ...(DERI ? ['tabak']: []), ...(MADEN ? ['eritme']: [])]], ['Mobilya', ['bed', 'sofa', 'table', 'chair', 'sebil', 'ocak', 'radyo']],
+  ['Tezgahlar', ['bench', 'malz', 'arma', 'pres', ...(MADEN ? ['eritme']: [])]], ['Mobilya', ['bed', 'sofa', 'table', 'chair', 'sebil', 'ocak', 'radyo']],
   ['Tarım', ['tarla', 'sera', 'varil', 'kumes']], ['Güvenlik', ['dtelli']],
   ['Dekorasyon', ['hali', 'lamba', 'perde', 'tablo']]],
   PAINTS = new Set(['wall', 'fence', 'floor', 'spike', 'tarla', 'cati', 'hali', 'sera', 'dtelli']);

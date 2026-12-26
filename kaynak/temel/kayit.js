@@ -60,5 +60,5 @@ function save() {
     S.home = G.cells.filter(e => e && !e.nat && !e.of && DEF[e.t]).map(({x, y, t, lv, hp, r, box, pn, sb, sT, on,
       ek, pr, tb, sr, oc, yT}) =>
       ({x, y, t, lv, hp, r, box, pn, sb, sT, on, ek, pr, tb, sr, oc, yT}));
-  try {localStorage.setItem(KEY, JSON.stringify(S))} catch(e) {}
+  try {localStorage.setItem(S.dev ? DEVK: KEY, JSON.stringify(S))} catch(e) {}
 }

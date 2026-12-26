@@ -13,7 +13,7 @@
   f.id = 'bFen';
   f.hidden = true;
   f.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 9h9l4-3v12l-4-3H3z" fill="currentColor"/><path d="M18 8l4-2M18.500 12H23M18 16l4 2" stroke="currentColor" stroke-width="1.800"/></svg><span>Fener</span>';
-  st.textContent = st.textContent.replace(/#bDen(?=[ {,\[])/g, ':is(#bDen,#bFen,#bSet2)') +
+  st.textContent = st.textContent.replace(/#bDen(?=[ {,\[])/g, ':is(#bDen,#bFen,#bSet2,#bMlz)') +
     '#bFen.hot{background:#d9c24a;color:#17170f}#bFen.hot svg{color:#17170f}';
   b.after(f);
   f.onclick = () => {fenAc(); f.blur()};

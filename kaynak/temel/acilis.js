@@ -310,7 +310,7 @@ async function start(d) {
     pick, proj, gl, draw, hud, setTool, turnB, plan, get build() {return build}, close}
 }
 const hot = window.claude && window.claude.hot;
-if (hot && hot.snapshot) hot.snapshot(() => {save(); return {S}});
+if (hot && hot.snapshot) hot.snapshot(() => {save(); return {S: S.dev ? DEVA: S}});
 const basla = d => start(d).catch(e => {
   console.error(e);
   perdeAc('Oyun açılamadı: ' + e.message + '. Bu yazıyı bana gönder.', 1)

@@ -504,7 +504,7 @@ function setPanel() {
           ['M', 'Harita']].map(q =>
           tus(...q)).join(''),
     den: () =>
-      ac('dhz5', '5 kat hız', 'Açık: haritayı hızlı gezersin, enerjin gitmez', 'Kapalı', !!S.hz5) +
+      devAyar() + ac('dhz5', '5 kat hız', 'Açık: haritayı hızlı gezersin, enerjin gitmez', 'Kapalı', !!S.hz5) +
         item('Silah denemesi', 'Silahı seç, depo, AVM ya da şehirde dene', 'dpan', 'Aç') +
         item('Giriş yolunu oyna', 'Yukarı çıkış haritasını baştan başlatır', 'dyol', 'Oyna') +
         ac('dmal', 'Sınırsız malzeme', 'Açık: kurma, onarım ve üretim malzeme istemez', 'Kapalı', !S.mal) +

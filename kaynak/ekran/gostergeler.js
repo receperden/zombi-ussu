@@ -48,6 +48,7 @@ function hud() {
   }
   hid('bPlan', !G.big);
   hid('bFen', !!G.tren || !!build || !S.mt.gir);
+  hid('bMlz', !S.dev || G.kind != 'home' || !!build);
   $('bFen').classList.toggle('hot', !!S.fen);
   if ($('bSet2')) hid('bSet2', G.kind == 'home' || !!build || !!PLG || !!G.tren || !S.mt.gir);
   hid('bDen',
@@ -188,6 +189,7 @@ $('card').onclick = ev => {
   const [a, v] = b.dataset.a.split(':');
   if (a == 'sek') {aySek = v; return setPanel()}
   if (a == 'ana') {
+    if (S.dev) return void devCik().then(() => ANA || anaAc());
     save();
     close();
     return anaAc()
@@ -214,6 +216,7 @@ $('card').onclick = ev => {
       save()
     }
   }
+  if (devTik(a)) return;
   if (a == 'close') close();
   if (a == 'yerles') return void yolBit();
   if (a == 'dyol') {
@@ -371,6 +374,7 @@ $('card').onclick = ev => {
       'Sağ tık nişan alır, sol tık ateş eder. Q silah değiştirir.',
       7)
   }
+  if (S.dev && (a == 'reset' || a == 'wipe')) return void devSifir();
   if (a == 'reset')
     panel('<h2>Baştan başla?</h2><p>Evin, eşyaların ve depon silinir. Geri alınamaz.</p><div class="row"><button data-a="close" class="hot">Vazgeç</button><button data-a="wipe">Sil ve başla</button></div>');
   if (a == 'wipe') {

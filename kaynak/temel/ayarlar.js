@@ -1,5 +1,5 @@
 /* KONU: Can, hasar, maliyet ve denge sayıları: duvarlar, birimler, gidilebilen yerler */
-/* deri işleri: 0 = yalnız sergide, 1 = oyunda (mekanik/deri.js) */
+/* deri işleri: 0 = yalnız sergide ve deneme evinde, 1 = oyunda (mekanik/deri.js, ev/deneme-evi.js) */
 const DERI = 0;
 /* eritme fırını: 0 = yalnız sergide, 1 = evde kurulur. Maden kayalarının haritadaki yeri ayrı: mekanik/maden.js MINS */
 const MADEN = 1;
