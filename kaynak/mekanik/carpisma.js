@@ -84,6 +84,7 @@ function aracBlk(x, z, ry, L, W, low) {
 }
 function blocked(x, y, r, s) {
   if (x < r || y < r || x > G.w * T - r || y > G.h * T - r) return true;
+  if (G.mrd && mrdBlk(x, y, r)) return true;
   for (const [a, b]of[[-1, -1], [1, -1], [-1, 1], [1, 1]])
     if (doluMu(x + a * r * .75, y + b * r * .75, s)) return true;
   /* ince eşya iki köşenin arasına girmesin */
@@ -129,7 +130,7 @@ function field(goals, side) {
       const X = x + a, Y = y + b;
       if (X < 0 || Y < 0 || X >= G.w || Y >= G.h) continue;
       const j = Y * G.w + X, e = G.cells[j];
-      if (solid(e, side) && (e.nat || e.side == side)) continue;
+      if (solid(e, side) && (e.nat || e.side == side) || G.mrd && mrdKes(x, y, X, Y)) continue;
       const nd = d[i] + 1 + (solid(e, side) ? 3 + e.hp / 25: e && e.t == 'spike' && e.side != side ? 1.5: 0);
       if (nd < d[j] - .01 && (!G.big || nd < 45)) {d[j] = nd; q.push(j)}
     }
@@ -160,7 +161,7 @@ function follow(u, d, dt, sp) {
   let best = d[y * G.w + x], bx = -1, by = 0;
   for (const [a, b]of[[1, 0], [-1, 0], [0, 1], [0, -1]]) {
     const X = x + a, Y = y + b;
-    if (X < 0 || Y < 0 || X >= G.w || Y >= G.h) continue;
+    if (X < 0 || Y < 0 || X >= G.w || Y >= G.h || G.mrd && mrdKes(x, y, X, Y)) continue;
     const v = d[Y * G.w + X];
     if (v < best) {
       best = v;
@@ -182,7 +183,7 @@ function follow(u, d, dt, sp) {
     let v0 = d[Y * G.w + X], nx = -1, ny = 0;
     for (const [a, b]of[[1, 0], [-1, 0], [0, 1], [0, -1]]) {
       const i = X + a, j = Y + b;
-      if (i < 0 || j < 0 || i >= G.w || j >= G.h) continue;
+      if (i < 0 || j < 0 || i >= G.w || j >= G.h || G.mrd && mrdKes(X, Y, i, j)) continue;
       const v = d[j * G.w + i];
       if (v < v0) {
         v0 = v;

@@ -5,7 +5,7 @@
 const DLAMP = [[6.6, 7.4, 5.4, 5.2],
   [19.6, 3.4, 5, 4.8], [19, 15.2, 5.4, 5.2], [3.4, 15.6, 4.6, 4.6], [12.9, 10.9, 4.6, 4.8, 1]];
 function depoKur() {
-  const w = G.w, h = G.h;
+  const w = MRG, h = G.h;
   for (let x = 0; x < w; x++)
     for (let y = 0; y < h; y++) if (!x || !y || x == w - 1 || y == h - 1) nat(x, y, 'brick', 0);
   nat(12, 7, 'brick', 0);
@@ -28,7 +28,8 @@ function depoKur() {
   for (const y of[4, 5]) M(24, y, 'dep', 'insaat', -PI / 2, 'shelf', .2);
   for (const [x, y]of[[1, 16], [1, 17], [2, 17], [23, 16], [23, 17], [24, 17], [13, 3], [14, 3], [13, 13], [24, 9],
     [24, 10], [1, 9], [1, 10], [10, 8], [9, 17], [16, 8]])
-    M(x, y, 'koli', R() < .5 ? 'crate': 'mutfak', 0, 'crate')
+    M(x, y, 'koli', R() < .5 ? 'crate': 'mutfak', 0, 'crate');
+  mrdKur()
 }
 function lambaAs(add0, LA, LY) {
   if (!LA.length) return;

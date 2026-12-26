@@ -121,6 +121,7 @@ function zemAt(x, z) {
   if (ZEMY.g != G) zemKur(); else if (ZEMY.t < time || ZEMY.t > time + 2) zemKur();
   const X = x * ZEMY.R | 0, Z = z * ZEMY.R | 0;
   if (X < 0 || Z < 0 || X >= G.w * ZEMY.R || Z >= G.h * ZEMY.R) return 0;
+  if (G.mrd) {const y = mrdY(x, z); if (y) return y + .086}
   const h = ZEMY.a[Z * G.w * ZEMY.R + X] / 1000;
   return h || (G.kind == 'home' && S.fl[(x | 0) + ',' + (z | 0)] ? .017: 0)
 }

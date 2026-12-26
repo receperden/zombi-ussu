@@ -154,7 +154,7 @@ async function depoGit() {
   await perdeyle('Depo hazırlanıyor…', async() => {scene('depo')});
   useGun = inSlot(GK[g]) ? g: 0;
   hud();
-  say(phone ? 'Fener düğmesi ışığı açar. Lambaların altı aydınlık, gerisi karanlık.':
-    'F: fener. Lambaların altı aydınlık, gerisi karanlık.',
+  say(phone ? 'Fener düğmesi ışığı açar. Üst katın merdiveni sol üst köşede.':
+    'F: fener. Üst katın merdiveni sol üst köşede.',
     6)
 }

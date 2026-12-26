@@ -83,7 +83,7 @@ const CLAN = [{name: 'Deniz', c: '#3fa7a0'}, {name: 'Ege', c: '#d9a53a'}, {name:
 const AVIK = {};
 const PLACES = {sergi: {n: 'Eşya sergisi', d: 'Bütün dekorlar yan yana.', w: 60, h: 60, g: '#4a4a47', z: 0,
   mix: ['walker']},
-  depo: {n: 'Karanlık depo', d: 'Silah ve ışık denemesi.', w: 26, h: 20, g: '#4a4843', z: 4,
+  depo: {n: 'Karanlık depo', d: 'Silah ve ışık denemesi.', w: 68, h: 20, g: '#4a4843', z: 4,
     mix: ['walker', 'walker', 'runner']},
   avm: {n: 'Alışveriş merkezi', d: 'Üç katlı dev bina.', w: 250, h: 390, g: '#5a5a50', z: 88,
     mix: ['walker', 'walker', 'walker', 'runner', 'tank']},

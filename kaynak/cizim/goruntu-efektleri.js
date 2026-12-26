@@ -45,7 +45,7 @@ function sight(dt) {
     vmc.height = h;
     vmt.dispose()
   }
-  const g = vmx, s = w / W, o = proj(P.x, .35, P.y), N1 = 96, mx = BAK + .17, pt = [];
+  const g = vmx, s = w / W, o = proj(P.x, .35 + (G.mrd ? MRK.v: 0), P.y), N1 = 96, mx = BAK + .17, pt = [];
   g.setTransform(1, 0, 0, 1, 0, 0);
   g.globalCompositeOperation = 'source-over';
   g.fillStyle = '#000';

@@ -35,6 +35,7 @@
  "depo/depo-plani.js",
  "avm/isik.js",
  "depo/isik.js",
+ "depo/merdiven.js",
  "mekanik/fener.js",
  "depo/esya-sergisi.js",
  "ev/eve-donus-baskin.js",

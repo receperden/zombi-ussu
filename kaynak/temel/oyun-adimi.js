@@ -133,6 +133,7 @@ function step(dt) {
   }
   if (G.big) ygTik(dt);
   if (G.avm) avmTik(dt);
+  if (G.mrd) mrdTik();
   for (const u of G.units) {
     if (u.hit > 0) u.hit -= dt;
     if (u.sw > 0) u.sw -= dt;

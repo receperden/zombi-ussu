@@ -143,6 +143,7 @@ function scene(kind, arg) {
       herd(m)
     }
   }
+  if (kind == 'depo') mrdHalk();
   paint();
   kutHazir();
   yolYaz();

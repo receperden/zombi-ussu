@@ -50,6 +50,7 @@ function draw() {
   cam.x = clamp(cam.x, 2.5 * T, (G.w - 2.5) * T);
   cam.y = clamp(cam.y, 2.5 * T, (G.h - 1.5) * T);
   if (G.kind == 'yol') yolKam();
+  const ky = G.mrd ? mrdKam(dt): 0;
   const span = (W < H ? 9.6: 11.25) * (G.zum || 1), tan = Math.tan(eye.fov * Math.PI / 360),
     D = span / 2 / tan / (W < H ? eye.aspect: 1);
   Z = Math.min(W, H) / (span * T);
@@ -67,13 +68,13 @@ function draw() {
   eye.near = Math.max(1, D - 14);
   eye.far = D + 60;
   eye.updateProjectionMatrix();
-  eye.position.set(X + Math.sin(YAW) * Math.cos(PITCH) * D, Math.sin(PITCH) * D + .4,
+  eye.position.set(X + Math.sin(YAW) * Math.cos(PITCH) * D, Math.sin(PITCH) * D + .4 + ky,
     Y + Math.cos(YAW) * Math.cos(PITCH) * D);
-  eye.lookAt(X, .4, Y);
+  eye.lookAt(X, .4 + ky, Y);
   if (G.kus) {eye.position.set(X, D, Y + .02); eye.lookAt(X, 0, Y)}
   eye.updateMatrixWorld();
   const px = P.x / T, py = P.y / T;
-  scr.set(px, .7, py).applyMatrix4(eye.matrixWorldInverse);
+  scr.set(px, .7 + ky, py).applyMatrix4(eye.matrixWorldInverse);
   const vz = -scr.z;
   scr.applyMatrix4(eye.projectionMatrix);
   U.uP.value.set((scr.x + 1) / 2, (scr.y + 1) / 2, build ? -99: vz, 1);
@@ -117,14 +118,14 @@ function draw() {
     BKU.value.set(Math.sin(BKV.a), Math.cos(BKV.a), Math.cos(BAK), BKV.v)
   }
   const fo = fenOn(pa);
-  torch.position.set(px + s0 * fo, 1.02, py + c0 * fo);
+  torch.position.set(px + s0 * fo, 1.02 + ky, py + c0 * fo);
   torch.target.position.set(px + s0 * 5.5, .1, py + c0 * 5.5);
   torch.intensity = cur.torch * on;
   cone.position.copy(torch.position);
   cone.lookAt(torch.target.position);
   cone.material.uniforms.a.value = cur.cone * on;
   cone.visible = n > .02 && cur.cone > 0;
-  lamp.position.set(px, 1.7, py);
+  lamp.position.set(px, 1.7 + ky, py);
   lamp.intensity = cur.lamp;
   {
     const f = G.flash, az = S.efz || calm, L = az ? .06: .085, q = f ? time - f.t: 9;
@@ -426,6 +427,7 @@ function draw() {
   g.sat.value = cur.sat * (1 - .2 * (G.kind == 'home' ? YG.k: 0));
   if (isR) isitCiz();
   if (TST.k != 'ucboyut') comp.render();
+  if (G.mrd) mrdSon();
   if (TST.k != 'yazi') overlay()
 }
 function rr(x, y, w, h, r, f) {
@@ -460,7 +462,7 @@ function overlay() {
   }
   for (const u of G.units) {
     if (u == P || u.hp <= 0 || !shown(u)) continue;
-    const p = proj(u.x, u.type == 'tank' ? 1.75: u.type == 'dog' ? 1: u.type == 'pig' ? 1.1: 1.6, u.y);
+    const p = proj(u.x, u.type == 'tank' ? 1.75: u.type == 'dog' ? 1: u.type == 'pig' ? 1.1: 1.6 + (G.mrd && u.zy || 0), u.y);
     /* ? kuşkulandı (doldukça fark eder), ! fark etti */
     if (u.side != 'me' && u.type != 'solo' && G.kind != 'home') {
       const n = u.ex != null && time - u.ex < .9,
@@ -511,7 +513,7 @@ function overlay() {
       const X = v.x - P.x, Y = v.y - P.y, d = X * ax + Y * ay;
       if (d > 20 && d < L && Math.abs(X * ay - Y * ax) < v.r + 5) {L = d - v.r * .6; t = 1}
     }
-    const a = proj(P.x + ax * 46, .85, P.y + ay * 46), b = proj(P.x + ax * L, .85, P.y + ay * L),
+    const a = proj(P.x + ax * 46, .85 + (G.mrd ? MRK.v: 0), P.y + ay * 46), b = proj(P.x + ax * L, .85, P.y + ay * L),
       g = c.createLinearGradient(a.x, a.y, b.x, b.y);
     if (L > 50) {
       g.addColorStop(0, t ? '#ff6a4a88': '#ffffff77');

@@ -25,7 +25,7 @@ function nav(side) {
     while (q.length) {
       const i = q.pop(), x = i % w;
       for (const j of[x > 0 ? i - 1: -1, x < w - 1 ? i + 1: -1, i - w, i + w])
-        if (j >= 0 && j < n && p[j] && z[j] < 0) {z[j] = L; q.push(j)}
+        if (j >= 0 && j < n && p[j] && z[j] < 0 && !(G.mrd && mrdKes(x, i / w | 0, j % w, j / w | 0))) {z[j] = L; q.push(j)}
     }
     L++
   }
@@ -109,7 +109,7 @@ function path(u, tx, ty) {
       const X = x + a, Y = y + b;
       if (X < 0 || Y < 0 || X >= w || Y >= G.h) continue;
       const j = Y * w + X;
-      if (!m.p[j] || St[j] == id + 1 || a && b && (!m.p[y * w + X] || !m.p[Y * w + x])) continue;
+      if (!m.p[j] || St[j] == id + 1 || a && b && (!m.p[y * w + X] || !m.p[Y * w + x]) || G.mrd && mrdKes(x, y, X, Y)) continue;
       const k = Gs[i] + (a && b ? 1.414: 1) * m.c[j];
       if (St[j] != id || k < Gs[j]) {
         St[j] = id;

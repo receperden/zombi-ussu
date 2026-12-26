@@ -5,7 +5,7 @@ const KC = .1, KUTM = new Map();
 /* gövde: 0.3-1.6 m, mermi ve fener: 1-1.1 m (araba kaputu altında, kabini üstünde kalır), görüş: 1.5-1.6 m */
 const KKAT = [[.3, 1.6], [1, 1.1], [1, 1.1], [1.5, 1.6]], KYUR = 0, KMER = 1, KFEN = 2, KGOR = 3;
 /* gölet su, ot ve çalı yumuşak: kütlesi çıkarılmaz */
-const KYOK = /^(golet|grass|weed|shrub|fern|cali|foot|ring|blood|notch|rogar|paper|balikE)/;
+const KYOK = /^(golet|grass|weed|shrub|fern|cali|foot|ring|blood|notch|rogar|paper|balikE|mrd)/;
 function kutKur(k) {
   let m = KUTM.get(k);
   if (m !== undefined) return m;

@@ -90,6 +90,7 @@ Bütün yollar `kaynak/` klasörünün içindedir.
 |---|---|
 | `depo-plani.js` | Karanlık silah deneme deposunun yerleşimi ve asılı lambalar |
 | `isik.js` | Deponun ışığı |
+| `merdiven.js` | Deponun üst katı ve siyah ekransız çıkılan merdiven |
 | `esya-sergisi.js` | Bütün dekorların dizildiği deneme yolu |
 
 ## Alışveriş merkezi (`avm/`)
