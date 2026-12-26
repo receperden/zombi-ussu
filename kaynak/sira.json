@@ -71,6 +71,7 @@
  "model/cati-ve-dukkan-esyalari.js",
  "cizim/ic-duvar-ve-tabela.js",
  "avm/dukkan-listesi.js",
+ "avm/merdiven-bagla.js",
  "avm/kat-planlari.js",
  "avm/modeller.js",
  "avm/kurulum.js",

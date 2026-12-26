@@ -100,6 +100,7 @@ Bütün yollar `kaynak/` klasörünün içindedir.
 | `isik.js` | AVM'nin karanlığı ve lambaları |
 | `dukkan-listesi.js` | AVM ölçüleri, dükkân adları, türleri, satılanlar |
 | `kat-planlari.js` | Üç katın planı: koridorlar, dükkânlar, odalar |
+| `merdiven-bagla.js` | AVM merdivenlerinin yerleri ve siyah ekransız kat değiştirmesi |
 | `modeller.js` | Yürüyen merdiven, bariyer, asansör, bowling modelleri |
 | `kurulum.js` | AVM dünyasının kurulması, dış alan, merdiven geçişleri |
 | `kapilar.js` | Açılıp kapanan kapılar: hangileri, çizimi, zombinin kırması |

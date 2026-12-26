@@ -126,9 +126,9 @@ function avTaban(g, L, s, ax, ay, aw, ah, cat = 0, seed = 5) {
       F('#171510', Bx + x, By + y, w, h);
       for (let i = 0; i < h / .45; i++) F(c, Bx + x + .1, By + y + i * .45, w - .2, .24)
     };
-    for (const [x, k]of[[26, 5], [131, 5], [26, 65], [131, 65]]) {
-      if (L) mrd(x, k, 2, 3, '#f0c040');
-      if (L < 2) mrd(x + 3, k, 2, 3, '#d9a040')
+    for (const [x, k]of AVMO) {
+      if (L) mrd(x, k + 1, 2, 5, '#f0c040');
+      if (L < 2) mrd(x, k + 7, 2, 5, '#d9a040')
     }
     if (L < 2) for (const x of[66, 93]) mrd(x, 38, 3, 5, '#f0c040');
     if (L) for (const [x, y, ok]of[[73, L == 1 ? 32: 31, 1], [75, L == 1 ? 32: 31, 0], [85, 37, 0], [87, 37, 1]]) {
@@ -372,10 +372,10 @@ function avYazi(q, L, X, Y, z, tam, dis, aln) {
   };
   for (const g of AVG) if (g.L == L && g.L2 != L) {
     const x = X(Bx + (g.t[0] + g.t[2]) / 2), y0 = (g.t[1] + g.t[3]) / 2;
-    const yn = /ang/.test(g.k) && L == 1 && g.L2 > 1 ? -1: 0, sy = clamp(z * 1.7, 8, 17);
-    ok(x + (/ang/.test(g.k) && L == 1 ? (g.L2 > 1 ? 1.5 * z: -1.5 * z): aln && /ampa/.test(g.k) ? 5 * z: 0),
+    const sy = clamp(z * 1.7, 8, 17);
+    ok(x + (aln && /ampa/.test(g.k) ? 5 * z: 0),
       aln && /ampa/.test(g.k) ? clamp(Y(By + y0), Y(aln[1]) + sy, Y(aln[1] + aln[3]) - sy):
-        Y(By + y0 + (/ampa/.test(g.k) ? 0: .75)) + yn * sy * 1.25,
+        Y(By + y0 + (/ampa/.test(g.k) ? 0: .75)),
       g.L2 > L ? '▲ ' + (g.L2 == 0 ? '-1': g.L2): '▼ ' + (g.L2 == 0 ? '-1': g.L2), g.L2 > L ? '#8fe07a': '#ffc04a')
   }
   if (L == 1 && (dis || !tam)) {

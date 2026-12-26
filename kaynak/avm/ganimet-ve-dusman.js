@@ -142,6 +142,7 @@ function avmPlan() {
   for (let y = .8; y < 166; y += 1.6)
     for (const x of[.6, w - .6])
       if (!AVEX.some(e => Math.abs(e[1] - x) < 6 && Math.abs(e[2] - y) < 6)) G.cit.push([x, y, 1.57]);
+  avMrdKur();
   avDisPay();
   G.exits = AVEX.map(([n, x, y]) => ({n, x: x * T, y: y * T}));
   {
@@ -391,7 +392,7 @@ function avmTik(dt) {
   const x = P.x / T - AVX, wy = P.y / T, L = avKt(wy), y = wy - AVY[L];
   if (!G.gc && P.hp > 0 && !(P.down > 0) && !(time < (G.gcT || 0)))
     for (const g of AVG)
-      if (g.L == L && x > g.t[0] && x < g.t[2] && y > g.t[1] && y < g.t[3]) {avTasi(g.L2, g.v, g.k); break}
+      if (!g.yu && g.L == L && x > g.t[0] && x < g.t[2] && y > g.t[1] && y < g.t[3]) {avTasi(g.L2, g.v, g.k); break}
   /* yük asansörü */
   const a = AVL.findIndex(([a, b]) => Math.hypot(a - x, b - y) < 1.15);
   if (a < 0) G.asn = 0; else if (!G.asn && !G.gc && !paused) {

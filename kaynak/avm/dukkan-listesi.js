@@ -1,7 +1,7 @@
 /* KONU: AVM ölçüleri, dükkân adları, türleri, satılanlar */
 /* ==== ALIŞVERİŞ MERKEZİ ====
    162×81 karelik üç kat aynı ızgarada durur: çekirdek (merdiven, asansör, atriyum) her katta aynı karelerdedir.
-   Dünyada katlar alt alta dizilir; merdivenler oyuncuyu aynı noktanın üst ya da alt katına taşır. */
+   Dünyada katlar alt alta dizilir; merdivenler (merdiven-bagla.js) oyuncuyu aynı noktanın üst ya da alt katına taşır. */
 const AVW = 250, AVH = 390, AW = 162, AH = 81, AVX = 44, AVY = [305, 40, 205], AVK = ['Otopark', '1. kat', '2. kat'];
 /* no, ad, tür, ganimet, değer (1 sıradan, 3 yüksek), renk */
 const AVD = {1: ['Bereket Hipermarket', 'market', 'mutfak', 2, '#2f7a45'],

@@ -94,36 +94,6 @@ for (let v = 0; v < 3; v++) yap('avKazan' + v, q => {
     q.s(.13, .13, .04, .3, 1.1, -.12, '#c9a13a', 12, 1.57)
   }
 });
-/* merdiven kuyusu: güneyden girilir, kuzeye iner */
-const avIn = (ad, w, d, rng) => yap(ad, q => {
-  const n = Math.round(d / .3), h = 2.6 / n;
-  for (let i = 0; i < n; i++) {
-    const z = d / 2 - .15 - i * d / n;
-    q.k(w - .06, .14, d / n + .02, 0, -h * (i + .5) - .02, z, rng[i % 2]);
-    q.k(w - .06, .02, .05, 0, -h * (i + .5) + .055, z + d / n / 2 - .03, '#c79a2e')
-  }
-  for (const s of[-1, 1]) q.k(.08, 2.9, d, s * (w / 2), -1.42, 0, '#5c5951');
-  q.k(w, 2.9, .08, 0, -1.42, -d / 2, '#3a3832');
-  for (const s of[-1, 1]) {
-    q.k(.05, .05, Math.hypot(d, 2.6), s * (w / 2 - .1), -.45, 0, '#8a5a2c', 0, Math.atan2(2.6, d) * -1)
-  }
-});
-avIn('avIn2', 2, 3, ['#8b877c', '#817d72']);
-avIn('avIn3', 3, 5, ['#8b877c', '#7d796e']);
-yap('avCik3', q => {
-  const n = 14;
-  for (let i = 0; i < n; i++) {
-    const z = 2.5 - (i + .5) * 5 / n, y = (i + 1) * 2.3 / n;
-    q.k(2.86, y, 5 / n, 0, y / 2, z, '#7c786e');
-    q.k(2.9, .03, 5 / n + .03, 0, y, z + .01, '#a5a093');
-    q.k(2.9, .032, .05, 0, y + .002, z + 5 / n / 2, '#c79a2e')
-  }
-  for (const s of[-1, 1]) {
-    for (let i = 0; i < n; i += 3)
-      q.k(.04, .85, .04, s * 1.4, (i + 1) * 2.3 / n + .42, 2.5 - (i + .5) * 5 / n, '#2c2e30');
-    q.k(.06, .06, 5.4, s * 1.4, 2.05, 0, '#6a4a30', 0, .431)
-  }
-});
 /* yürüyen merdiven: 2 × 12 kare, 3 metre çıkar, kuzeye tırmanır. 0 hasarlı ama geçilir, 1 çökmüş */
 for (const v of[0, 1]) yap('avYur' + v, q => {
   const n = 30, rn = TOH(v * 7 + 3), e = 3 / 9, a = Math.atan2(3, 9),

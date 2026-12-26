@@ -269,17 +269,11 @@ function avm3(add0, add) {
   }
   /* merdivenler ve boşluklar */
   const D = (k, L, x, y, z, ry, s) => sab(k, AVX + x, y, AVY[L] + z, ry, s);
-  for (const [x, k]of[[26, 5], [131, 5], [26, 65],
-    [131, 65]]) {D('avIn2', 1, x + 4, 0, k + 1.5); D('avIn2', 2, x + 1, 0, k + 1.5)}
-  for (const x of[66, 93]) {D('avIn3', 1, x + 1.5, 0, 40.5); D('avCik3', 0, x + 1.5, .09, 40.5)}
-  D('avYur0', 1, 74, .09, 38);
+  avMrdSahne(sab);
   D('avYur1', 1, 76, .09, 38);
   D('avYur1', 1, 86, .09, 43, Math.PI);
-  D('avYur0', 1, 88, .09, 43, Math.PI);
-  D('avYur0', 2, 74, -2.95, 37);
   D('avYur1', 2, 76, -2.95, 37);
   D('avYur1', 2, 86, -2.95, 43, Math.PI);
-  D('avYur0', 2, 88, -2.95, 43, Math.PI);
   for (const [L, x, z, r]of[[1, 76, 44.5, 0], [1, 86, 36.5, 0], [2, 76, 30.5, 0], [2, 86, 49.5, 0]])
     D('avBariyer', L, x, .09, z, r);
   for (const L of[0, 1, 2]) D('avAsn', L, 81, .09, L ? 28.5: 41.5);
@@ -288,13 +282,12 @@ function avm3(add0, add) {
   for (const L of[1, 2]) {
     const g = avOd[L].g,
       ac = (x, y) =>
-        L == 2 && (y == 30 && x > 72 && x < 77 || y == 49 && x > 84 && x < 89) ||
-          AVG.some(t =>
-            t.L == L && x + .5 > t.t[0] && x + .5 < t.t[2] && Math.abs(y + .5 - (t.t[1] + t.t[3]) / 2) < .9 &&
-              /erdiven/.test(t.k) &&
-              !/ürüyen/.test(t.k));
+        L == 2 && (y == 30 && x > 72 && x < 77 || y == 49 && x > 84 && x < 89);
     for (let y = 1; y < AH - 1; y++) for (let x = 1; x < AW - 1; x++) {
       if (g[y][x] != '~') continue;
+      /* basamaklı merdivenin korkuluğu kendi modelindedir */
+      const mc = mrdC(AVX + x, AVY[L] + y);
+      if (mc && !G.mrd[mc - 1 >> 1].yr) continue;
       for (const [a, b, r]of[[0, -1, 0], [0, 1, 0], [-1, 0, 1.5708], [1, 0, 1.5708]]) {
         const c = g[y + b][x + a];
         if (c == '~' || c == '#' || ac(x + a, y + b)) continue;

@@ -41,18 +41,12 @@ function avKat(L) {
     for (const [no, w]of W) {dukkan(no, x, w, y0, s, ar, sa, sv); x += w + 1}
   };
   /* yangın merdivenleri: beş kare en, iki uçtan kapılı */
-  const mer = (x0, y0, ust) => {
-    const x = x0, k = ust ? y0: y0 + 2;
+  const mer = (x0, y0) => {
     kutu(x0, y0, 5, 13);
     C(x0 + 2, y0 - 1, '+');
     C(x0 + 2, y0 + 13, '+');
     O(x0, y0, 5, 13, 'merdiven', 'Yangın merdiveni', '');
-    if (L == 1 || L == 0) {
-      const X = L == 1 ? x: x + 3;
-      C(X, k, '^');
-      for (let i = 0; i < 2; i++) for (let j = 0; j < 3; j++) C(X + i, k + j, '^')
-    }
-    if (L) R(L == 1 ? x + 3: x, k, 2, 3, '~')
+    if (L) R(x0, y0 + (L == 1 ? 7: 1), 2, 5, '~')
   };
   const lift = () => {
     for (const [x, y, d]of[[21, 6, 5], [137, 71, 75]]) {
@@ -70,10 +64,7 @@ function avKat(L) {
     for (const [x0]of[[33], [98]]) {R(x0, 26, 31, 29, '#')}
     R(26, 4, 110, 15, '#');
     R(26, 62, 110, 15, '#');
-    mer(26, 5, 1);
-    mer(131, 5, 1);
-    mer(26, 63, 0);
-    mer(131, 63, 0);
+    for (const [x, y]of AVMO) mer(x, y);
     R(26, 19, 7, 43, '.');
     R(129, 19, 7, 43, '.');
     R(64, 26, 34, 29, '.');
@@ -335,7 +326,7 @@ function avKat(L) {
       C(146, 62, '#')
     }
   } else { /* ---- otopark ---- */
-    for (const x of[26, 131]) {mer(x, 5, 1); mer(x, 63, 0)}
+    for (const [x, y]of AVMO) mer(x, y);
     R(1, 18, 24, 1, '#');
     R(25, 1, 1, 18, '#');
     R(15, 1, 1, 17, '#');

@@ -112,7 +112,7 @@ function draw() {
   fenTara(px, py);
   FNU.F.value.set(px, py, 1, 0);
   {
-    const on = G.avm && !S.bko && !build && P.hp > 0 && !(P.down > 0) ? 1: 0;
+    const on = G.avm && !S.bko && !build && !MRK.ic && P.hp > 0 && !(P.down > 0) ? 1: 0;
     BKV.v = damp(BKV.v, on, 6, dt);
     const va = P.va || 0;
     BKV.a += wrapA(va - BKV.a) * (1 - Math.exp(-8 * dt));

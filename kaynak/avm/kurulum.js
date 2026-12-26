@@ -123,16 +123,13 @@ const AVA = [[31, 28, 188, 7], [31, 130, 188, 7],
 /* katlar arası geçişler: kat, tetik [x0,y0,x1,y1], varış katı ve yeri, tür */
 const AVG = (() => {
   const o = [], iki = (L, t, v, L2, t2, v2, k) => o.push({L, t, L2, v, k}, {L: L2, t: t2, L2: L, v: v2, k});
-  for (const [x, k]of[[26, 5], [131, 5], [26, 65], [131, 65]]) {
-    iki(1, [x, k + 2.9, x + 1.85, k + 3.5], [x + 1, k + 4.6], 2, [x, k + 2.9, x + 1.85, k + 3.5], [x + 1, k + 4.6],
-      'Yangın merdiveni');
-    iki(1, [x + 3.15, k + 2.9, x + 5, k + 3.5], [x + 4, k + 4.6], 0, [x + 3.15, k + 2.9, x + 5, k + 3.5],
-      [x + 4, k + 4.6], 'Yangın merdiveni')
+  /* yürünen merdivenler (AVMR) siyah ekransız geçilir; buradaki kayıtları yalnız harita ve yükleme kullanır (g.yu) */
+  for (const [k, A, x0, x1, z0, z1, y, kay]of AVMR) {
+    const uc = (z, d) => [[x0, z - .5, x1, z + .5], [(x0 + x1) / 2, z + d * 1.6]],
+      a = uc(y > 0 ? z1: z0, y > 0 ? 1: -1), b = uc((y > 0 ? z0: z1) + kay, y > 0 ? -1: 1);
+    iki(A, a[0], a[1], A + 1, b[0], b[1], k);
+    o[o.length - 1].yu = o[o.length - 2].yu = 1
   }
-  for (const x of[66, 93])
-    iki(1, [x, 42.9, x + 3, 43.5], [x + 1.5, 44.7], 0, [x, 42.9, x + 3, 43.5], [x + 1.5, 44.7], 'Beton merdiven');
-  iki(1, [73, 43.9, 75, 44.5], [74, 29.4], 2, [73, 30.5, 75, 31.1], [74, 45.7], 'Yürüyen merdiven');
-  iki(1, [87, 36.5, 89, 37.1], [88, 50.7], 2, [87, 48.9, 89, 49.5], [88, 35.3], 'Yürüyen merdiven');
   for (const [x, y, w, h, s]of AVRAMP) {
     const X = x - AVX, Y = y - AVY[1];
     iki(1, s > 0 ? [X, Y + h - .1, X + w, Y + h + .5]: [X, Y - .5, X + w, Y + .1], [X + w / 2, s > 0 ? 78: 2.6], 0,

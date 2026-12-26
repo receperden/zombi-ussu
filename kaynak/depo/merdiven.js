@@ -2,31 +2,71 @@
 /* Üst kat, aynı deponun MRX kare sağda duran ikizidir; ikisi hiç aynı anda çizilmez. Merdiven boşluğu iki katta da aynı
    karelerdedir. Oyuncu basamağın ortasında öbür kattaki aynı basamağa geçer: konumu, yüksekliği ve kamerası kaymaz,
    yalnız çevresi değişir. Eski çevre donuk resim olarak hızla silinir. */
-const MRX = 42, MRG = 26, MRH = 2.8, MRB = {x0: 1, x1: 3, z0: 3, z1: 8}, MRK = {v: 0, gec: 0, el: null};
+/* Merdiven tarifi, alt katın dünya karesiyle: x0..x1, z0..z1 boşluk; dx, dz üst kattaki yeri; y 1 kuzeye, -1 güneye çıkar;
+   H yükseklik, f uçlardaki düzlük, e basamak payı, in yan duvarın kalınlığı; tu/td çıkarken ve inerken geçiş yeri (0 dip, 1 baş);
+   u0,u1 üst katta kullanılan aralık. Kareler G.mrc içinde durur: 0 yok, 1 + sıra * 2 + üst mü */
+const MRX = 42, MRG = 26, MRH = 2.8, MRB = {x0: 1, x1: 3, z0: 3, z1: 8},
+  MRK = {v: 0, gec: 0, s: null, el: null, yk: 0, yt: 0, ic: 0};
 const mrdKt = x => x >= MRX * T ? 1: 0,
-  /* yerel kare noktası merdivenin içinde mi */
+  /* oyuncunun bu merdivene göre katı: 0 alt, 1 üst, -1 ikisi de değil */
+  mrdPk = s => {const k = G.avm ? avKt(P.y / T): mrdKt(P.x); return k == s.A ? 0: k == s.B ? 1: -1},
+  mrdC = (x, z) => G.mrc[(z | 0) * G.w + (x | 0)] || 0,
+  /* dipten uzaklık (0-1) */
+  mrdT = (s, k, z) => (s.y > 0 ? s.z1 - z + k * s.dz: z - k * s.dz - s.z0) / (s.z1 - s.z0),
   mrdIc = (x, z) => x > MRB.x0 && x < MRB.x1 && z > MRB.z0 && z < MRB.z1;
+function mrdEkle(L) {
+  G.mrd = L.map(q => ({dx: 0, dz: 0, y: 1, H: MRH, f: 0, e: .06, in: 0, tu: .5, td: .42, u0: q.z0, u1: q.z1, A: 0, B: 1, ...q}));
+  G.mrc = new Uint8Array(G.w * G.h);
+  G.mrn = [];
+  G.mpes = [];
+  Object.assign(MRK, {v: 0, gec: 0, yk: 0, yt: 0, ic: 0});
+  G.mrd.forEach((s, i) => {
+    for (const k of[0, 1]) {
+      const c = 1 + i * 2 + k, z0 = (k ? s.u0: s.z0) + k * s.dz, z1 = (k ? s.u1: s.z1) + k * s.dz, x0 = s.x0 + k * s.dx,
+        x1 = s.x1 + k * s.dx;
+      for (let z = z0 - 1; z <= z1; z++) for (let x = x0 - 1; x <= x1; x++) {
+        if (x < 0 || z < 0 || x >= G.w || z >= G.h) continue;
+        const j = z * G.w + x;
+        (G.mrn[j] = G.mrn[j] || []).push(c);
+        if (x >= x0 && x < x1 && z >= z0 && z < z1) {G.mrc[j] = c; if (G.cells[j]) set(x, z, null)}
+      }
+    }
+  })
+}
 /* basamak yüksekliği (metre), merdiven dışında 0 */
 function mrdY(x, z) {
-  const k = x >= MRX ? 1: 0;
-  return mrdIc(x - k * MRX, z) ? (MRB.z1 - z) / (MRB.z1 - MRB.z0) * MRH + .06 - k * MRH: 0
+  const c = mrdC(x, z);
+  if (!c) return 0;
+  const s = G.mrd[c - 1 >> 1], k = c - 1 & 1, L = s.z1 - s.z0;
+  return clamp((mrdT(s, k, z) * L - s.f) / (L - 2 * s.f), 0, 1) * s.H + s.e - k * s.H
 }
-/* yandaki korkuluk ve üst kattaki boşluğun kenarı: ince, karenin tam sınırında */
+/* korkuluklar ve kapalı uç: ince, karenin tam sınırında */
 function mrdBlk(X, Y, r) {
-  const k = mrdKt(X), x = X - k * MRX * T, q = r * .75;
-  return Math.abs(x - MRB.x1 * T) < q && Y > MRB.z0 * T - q && Y < MRB.z1 * T + (k ? q: 0) ||
-    !!k && Math.abs(Y - MRB.z1 * T) < q && x < MRB.x1 * T
+  const L = G.mrn[(Y / T | 0) * G.w + (X / T | 0)];
+  if (!L) return false;
+  for (const c of L) {
+    const s = G.mrd[c - 1 >> 1], k = c - 1 & 1, q = r * .75 / T, x = X / T - k * s.dx, z = Y / T - k * s.dz, a = s.x0 + s.in,
+      b = s.x1 - s.in, l = k ? s.u0: s.z0, h = k ? s.u1: s.z1, ust = !!k == s.y > 0;
+    if ((Math.abs(x - a) < q || Math.abs(x - b) < q) && z > l - (ust ? 0: q) && z < h + (ust ? q: 0) ||
+      Math.abs(z - (ust ? h: l)) < q && x > a - q && x < b + q)
+      return true
+  }
+  return false
 }
 /* yol arayan için: iki komşu kare arasını korkuluk kesiyor mu */
 function mrdKes(x, y, X, Y) {
-  if (x != X && y != Y) return mrdKes(x, y, X, y) || mrdKes(X, y, X, Y) || mrdKes(x, y, x, Y) || mrdKes(x, Y, X, Y);
-  const k = x >= MRX ? MRX: 0, a = Math.min(x, X) - k, b = Math.min(y, Y);
-  return x != X ? a == MRB.x1 - 1 && y >= MRB.z0 && y < MRB.z1: !!k && b == MRB.z1 - 1 && a < MRB.x1
+  const w = G.w, a = G.mrc[y * w + x], b = G.mrc[Y * w + X];
+  if (x != X && y != Y) {
+    if (!a && !b && !G.mrc[y * w + X] && !G.mrc[Y * w + x]) return false;
+    return mrdKes(x, y, X, y) || mrdKes(X, y, X, Y) || mrdKes(x, y, x, Y) || mrdKes(x, Y, X, Y)
+  }
+  if (a == b) return false;
+  if (x != X || a && b) return true;
+  const c = a || b, s = G.mrd[c - 1 >> 1], k = c - 1 & 1, i = (a ? y: Y) - k * s.dz, o = (a ? Y: y) - k * s.dz;
+  return !!k == s.y > 0 ? !(i == (k ? s.u0: s.z0) && o == i - 1): !(i == (k ? s.u1: s.z1) - 1 && o == i + 1)
 }
 /* alt kat kurulduktan sonra: arkaya sandık, aynısını üst kata kopyala, arayı doldur */
 function mrdKur() {
-  G.mrd = 1;
-  MRK.v = MRK.gec = 0;
   const L = G.cells.filter(e => e && e.x < MRG);
   for (const e of L) set(e.x + MRX, e.y, {...e, x: e.x + MRX});
   for (let y = 0; y < G.h; y++) for (let x = MRG; x < MRX; x++) blk(x, y);
@@ -34,6 +74,7 @@ function mrdKur() {
     const e = nat(x, y, 'crate', 1);
     if (e) Object.assign(e, {lt: 'crate', wr: 1, mob: 'koli', im: 1, ry: 0, dx: 0, dy: 0, of2: 0, top: 0, bt: 'insaat'})
   }
+  mrdEkle([{...MRB, dx: MRX}]);
   P.x = MRG / 2 * T
 }
 /* ateş denemesi için ölmeyen, kıpırdamayan, vurmayan hedefler: [x, y]; üst basamak, orta basamak, alt kat zemini.
@@ -64,63 +105,90 @@ function mrdHalk() {
     herd([unit(u.type, u.x + MRX * T, u.y, 'zed', {ang: u.ang})])
   }
 }
-function mrdModel() {
-  if (LIB.mrdAlt) return;
-  const n = 16, D = MRB.z1 - MRB.z0, W2 = MRB.x1 - MRB.x0, dz = D / n, dy = MRH / n, A = Math.atan2(MRH, D),
-    kor = (q, z0, z1, y0, y1) => {
+/* basamaklı merdiven: w en; sag, sol: o yanda korkuluk var mı. 'mrdA' alt kattan, 'mrdU' üst kattan görünen hali.
+   Kendi malzemesi vardır: AVM'de bakınca saydamlaşmaz, basamak ayağının altından kaybolmaz */
+let mrdM = null;
+function mrdMalz() {
+  if (!mrdM) {mrdM = MS({vertexColors: true, map: mBoya.map, roughness: mBoya.roughness, color: mBoya.color}); MATS.add(mrdM)}
+  return mrdM
+}
+function mrdModel(w = 2, sag = 1, sol = 0) {
+  const ad = '' + w + sag + sol;
+  if (LIB['mrdA' + ad]) return ad;
+  const n = 16, D = 5, dz = D / n, dy = MRH / n,
+    kor = (q, x, z0, z1, y0, y1) => {
       const m = 5, L = Math.hypot(z1 - z0, y1 - y0), a = Math.atan2(y1 - y0, z0 - z1);
-      for (let i = 0; i <= m; i++) q.k(.05, .92, .05, W2 / 2 - .03, lerp(y0, y1, i / m) + .46, lerp(z0, z1, i / m), '#33373a');
+      for (let i = 0; i <= m; i++) q.k(.05, .92, .05, x, lerp(y0, y1, i / m) + .46, lerp(z0, z1, i / m), '#33373a');
       for (const [h, c]of[[.94, '#8a5a2c'], [.5, '#33373a']])
-        q.k(.06, .06, L, W2 / 2 - .03, (y0 + y1) / 2 + h, (z0 + z1) / 2, c, 0, a)
-    };
-  for (const u of[0, 1]) yap(u ? 'mrdUst': 'mrdAlt', q => {
-    for (let i = 0; i < n; i++) {
-      const y = (i + 1) * dy - u * MRH, z = D / 2 - (i + .5) * dz, h = u ? .5: y,
-        c = hx(i % 2 ? '#7d796e': '#868176');
-      q.k(W2 - .02, h, dz + .01, 0, y - h / 2, z, c);
-      q.k(W2 - .02, .024, .05, 0, y + .004, z + dz / 2 - .025, hx('#c79a2e'))
-    }
-    if (!u) return kor(q, D / 2, -D / 2, 0, MRH);
-    q.k(.06, MRH, D, -W2 / 2, -MRH / 2, 0, '#5c5951');
-    kor(q, D / 2, -D / 2, 0, 0);
-    for (const x of[-W2 / 2 + .05, 0]) q.k(.05, .92, .05, x, .46, D / 2, '#33373a');
-    for (const [h, c]of[[.94, '#8a5a2c'], [.5, '#33373a']]) q.k(W2, .06, .06, 0, h, D / 2, c)
-  })
+        q.k(.06, .06, L, x, (y0 + y1) / 2 + h, (z0 + z1) / 2, c, 0, a)
+    }, yan = [sag && w / 2 - .03, sol && .03 - w / 2].filter(x => x);
+  for (const u of[0, 1]) {
+    yap((u ? 'mrdU': 'mrdA') + ad, q => {
+      for (let i = 0; i < n; i++) {
+        const y = (i + 1) * dy - u * MRH, z = D / 2 - (i + .5) * dz, h = u ? .5: y, c = hx(i % 2 ? '#7d796e': '#868176');
+        q.k(w - .02, h, dz + .01, 0, y - h / 2, z, c);
+        q.k(w - .02, .024, .05, 0, y + .004, z + dz / 2 - .025, hx('#c79a2e'))
+      }
+      for (const x of yan) kor(q, x, D / 2, -D / 2, 0, u ? 0: MRH);
+      if (!u) return;
+      q.k(.06, MRH, D, -w / 2, -MRH / 2, 0, '#5c5951');
+      for (const x of[-w / 2 + .05, 0]) q.k(.05, .92, .05, x, .46, D / 2, '#33373a');
+      for (const [h, c]of[[.94, '#8a5a2c'], [.5, '#33373a']]) q.k(w, .06, .06, 0, h, D / 2, c)
+    });
+    LIB[(u ? 'mrdU': 'mrdA') + ad][0].m = mrdMalz()
+  }
+  return ad
 }
 /* merdivenleri koyar; zemin parçalarını (üst katta delikli) [x, z, en, boy] verir */
 function mrdSahne() {
-  mrdModel();
+  const ad = mrdModel();
   gmesh.visible = false;
   const x = (MRB.x0 + MRB.x1) / 2, z = (MRB.z0 + MRB.z1) / 2;
-  for (const [k, X]of[['mrdAlt', x], ['mrdUst', x + MRX]])
+  for (const [k, X]of[['mrdA' + ad, x], ['mrdU' + ad, x + MRX]])
     G.deco.push({k, x: X, z, s: 1, ry: 0, t: WHITE, big: 1, mx: new THREE.Matrix4().makeTranslation(X, .086, z)});
   const w = MRG - .5, h = G.h - .5, B = MRB, o = MRX;
   return [[.5, .5, w - .5, h - .5], [o + .5, .5, w - .5, B.z0 - .5], [o + .5, B.z1, w - .5, h - B.z1],
     [o + B.x1, B.z0, w - B.x1, B.z1 - B.z0], [o + .5, B.z0, B.x0 - .5, B.z1 - B.z0]]
 }
-const mrdKay = (u, d) => {
-  u.x += d * MRX * T;
-  if (u.zy != null) u.zy -= d * MRH;
+const mrdKay = (u, d, s) => {
+  u.x += d * s.dx * T;
+  u.y += d * s.dz * T;
+  if (u.zy != null) u.zy -= d * s.H;
   u.pt = u.path = u.gl = u.fq = null
+}, mrdSal = u => {
+  u.lk = {x: P.x, y: P.y, vx: 0, vy: 0, t: time, u: P};
+  u.cb = u.pt = u.path = u.gl = null;
+  u.awake = 1
 };
 /* oyuncu öbür kata geçer; merdivendeki herkes, yerdekiler ve havadaki mermiler onunla gelir */
 function mrdGec() {
-  const d = MRK.gec, k = mrdKt(P.x), D = d * MRX * T, ic = o => mrdKt(o.x) == k && mrdIc(o.x / T - k * MRX, o.y / T);
+  const d = MRK.gec, s = MRK.s;
   MRK.gec = 0;
   if (!d) return;
+  const c = mrdC(P.x / T, P.y / T), X = d * s.dx * T, Z = d * s.dz * T, ic = o => mrdC(o.x / T, o.y / T) == c;
+  const kay = o => {o.x += X; o.y += Z}, pes = [];
   for (const u of G.units) {
-    if (u == P || u.hp <= 0 || mrdKt(u.x) != k) continue;
-    if (ic(u)) {mrdKay(u, d); if (u.lk) u.lk.x += D} else if (u.side == 'zed' && u.awake && dist(u, P) < 420) u.mrT = time + 25
+    if (u == P || u.hp <= 0) continue;
+    /* daha ilk basamaktaki kovalayan, dışarıdaki gibi sonradan gelir */
+    const t = ic(u) ? mrdT(s, d > 0 ? 0: 1, u.y / T): -1;
+    if (d > 0 ? t > .08: t >= 0 && t < .92) {mrdKay(u, d, s); if (u.lk) kay(u.lk)}
+      else if (u.awake && (u.side == 'zed' || u.side == 'foe') && dist(u, P) < 420)
+        G.avm ? pes.push(u): u.mrT = time + 25
   }
-  for (const f of G.fx) if (f.k == 'c' ? ic(f.u): f.x != null && ic(f)) {if (f.k == 'c') mrdKay(f.u, d); if (f.x != null) f.x += D}
-  for (const q of G.kan || []) if (ic(q)) q.x += D;
-  for (const s of G.shots) {s.x += D; s.x0 += D}
-  mrdKay(P, d);
-  cam.x += D;
-  MRK.v -= d * MRH;
+  /* AVM'de uzak kat durur: kovalayan, yolu kadar sonra merdivenin girdiği ucundan çıkar */
+  for (const u of pes.sort((a, b) => dist(a, P) - dist(b, P)).slice(0, 7))
+    G.mpes.push({u, s, k: d > 0 ? 1: 0, t: time + .3 + dist(u, P) / 95, x: u.x, y: u.y});
+  for (const f of G.fx) if (f.k == 'c' ? ic(f.u): f.x != null && ic(f)) {if (f.k == 'c') mrdKay(f.u, d, s); if (f.x != null) kay(f)}
+  for (const q of G.kan || []) if (ic(q)) kay(q);
+  for (const q of G.shots) if (Math.abs(q.x - P.x) < 1200 && Math.abs(q.y - P.y) < 1200) {kay(q); q.x0 += X; q.y0 += Z}
+  mrdKay(P, d, s);
+  cam.x += X;
+  cam.y += Z;
+  MRK.v -= d * s.H;
   P.auto = P.chop = G.act = null;
   G.nc = null;
-  G.field = null
+  G.field = null;
+  if (G.avm && avKt(P.y / T) != 1 && G.yg) G.yg.t = Math.max(G.yg.t, 20)
 }
 /* çizimden hemen sonra: eski katın son görüntüsü saklanır, sonra geçilir. Ortası boştur, oyuncu ve basamaklar hep canlıdır */
 function mrdSon() {
@@ -145,37 +213,64 @@ function mrdSon() {
 }
 function mrdTik() {
   if (MRK.gec) mrdGec();
-  const k = mrdKt(P.x), x = P.x / T - k * MRX, z = P.y / T;
-  if (mrdIc(x, z)) {
-    if (!k && z < 4) MRK.gec = 1;
-    if (k && z > 4.4) MRK.gec = -1
+  const px = P.x / T, pz = P.y / T, pc = mrdC(px, pz);
+  if (!(MRK.yt > time && MRK.yt < time + 1)) {
+    MRK.yt = time + .2;
+    MRK.yk = G.mrd.some(s => {
+      const k = mrdPk(s);
+      return k >= 0 && Math.abs(px - k * s.dx - (s.x0 + s.x1) / 2) < 13 && Math.abs(pz - k * s.dz - (s.z0 + s.z1) / 2) < 15
+    })
+  }
+  MRK.ic = pc;
+  if (pc && P.hp > 0) {
+    const s = G.mrd[pc - 1 >> 1], k = pc - 1 & 1, t = mrdT(s, k, pz);
+    if (k ? t < s.td: t > s.tu) {MRK.gec = k ? -1: 1; MRK.s = s}
   }
   for (const u of G.units) {
-    if (u == P || u.hp <= 0) continue;
-    const c = mrdKt(u.x), a = u.x / T - c * MRX, b = u.y / T, d = k - c;
-    if (mrdIc(a, b)) {
+    if (u == P || u.hp <= 0 || u.hdf) continue;
+    const c = mrdC(u.x / T, u.y / T);
+    if (c) {
       /* merdivendeki, oyuncunun bulunduğu kattan görünür; ucundan çıkan o kata geçer */
-      const y = b > MRB.z1 - .4 ? 0: b < MRB.z0 + .4 ? 1: k;
-      if (y != c) {
-        mrdKay(u, y - c);
-        if (u.mrT && y == k) {u.mrT = 0; u.lk = {x: P.x, y: P.y, vx: 0, vy: 0, t: time, u: P}; u.cb = null}
+      const s = G.mrd[c - 1 >> 1], k = c - 1 & 1, p = mrdPk(s), t = mrdT(s, k, u.y / T), z = u.y / T - k * s.dz;
+      let y = t < .08 ? 0: t > .92 ? 1: p < 0 ? k: p;
+      if (y && (z < s.u0 || z >= s.u1)) y = 0;
+      if (y != k) {
+        mrdKay(u, y - k, s);
+        if (u.mrT && y == p) {u.mrT = 0; mrdSal(u)}
       }
-    } else if (u.mrT && d) {
-      if (u.mrT < time || !u.awake) {u.mrT = 0; continue}
+    } else if (u.mrT) {
+      const s = G.mrd[0], k = mrdKt(u.x), p = mrdPk(s);
+      if (u.mrT < time || !u.awake || p == k) {u.mrT = 0; continue}
       const g = u.mrG || (u.mrG = {hp: 1});
-      g.x = (c * MRX + 2) * T;
-      g.y = (c ? MRB.z0 + .9: MRB.z1 - .9) * T;
+      g.x = (s.x0 + s.x1) / 2 * T + k * s.dx * T;
+      g.y = (k ? s.z0 + .9: s.z1 - .9) * T;
       u.cb = null;
       u.lk = {x: g.x, y: g.y, vx: 0, vy: 0, t: time, u: g}
-    } else u.mrT = 0
+    }
   }
+  if (G.mpes.length) G.mpes = G.mpes.filter(q => {
+    const {u, s, k} = q;
+    if (u.hp <= 0 || mrdPk(s) != k || P.hp <= 0) return false;
+    if (time < q.t) return true;
+    if (Math.hypot(u.x - q.x, u.y - q.y) > 420) return false;
+    const L = s.z1 - s.z0, a = k ? .1 * L: .9 * L;
+    let t = a / L;
+    /* üst kattaki aralığın dışında kalan rampada en dipteki yerinden */
+    if (k) while (t < .9 && ((z => z < s.u0 || z >= s.u1)(s.y > 0 ? s.z1 - t * L: s.z0 + t * L))) t += .05;
+    u.x = ((s.x0 + s.x1) / 2 + k * s.dx + rnd(-.25, .25)) * T;
+    u.y = ((s.y > 0 ? s.z1 - t * L: s.z0 + t * L) + k * s.dz) * T;
+    u.zy = null;
+    u.vx = u.vy = 0;
+    mrdSal(u);
+    return false
+  })
 }
 /* kameranın yüksekliği: oyuncunun bastığı basamağa yumuşakça uyar */
 function mrdKam(dt) {
-  const k = mrdKt(P.x) * MRX;
   MRK.v = damp(MRK.v, mrdPh(), 9, dt);
+  if (Math.abs(MRK.v) < .002) MRK.v = 0;
   mrdEg(dt);
-  cam.x = clamp(cam.x, (k + 2.5) * T, (k + MRG - 2.5) * T);
+  if (!G.avm) {const k = mrdKt(P.x) * MRX; cam.x = clamp(cam.x, (k + 2.5) * T, (k + MRG - 2.5) * T)}
   return MRK.v
 }
 /* ---- yukarı ve aşağı ateş ----
@@ -183,6 +278,7 @@ function mrdKam(dt) {
    yönde görünür; nişan, düşmana görünen yerinden alınınca gerçek yerine çevrilir. Kendiliğinden hedefe dönmez */
 const mrdPh = () => mrdY(P.x / T, P.y / T);
 function mrdAci(a) {
+  if (!MRK.yk) return a;
   const h = mrdPh();
   let b = null, m = .5, d = 0;
   for (const u of G.units) {
@@ -217,6 +313,8 @@ function mrdVar(x, y, dx, dy, kim) {
 }
 /* mermi namludan hedefe dümdüz gider */
 function mrdMer(s) {
+  s.h0 = s.h1 = s.hd = 0;
+  if (!MRK.yk) return;
   const V = Math.hypot(s.vx, s.vy) || 1, q = mrdVar(s.x0, s.y0 + 14, s.vx / V, s.vy / V, s.u);
   s.h0 = mrdY(s.x0 / T, (s.y0 + 14) / T);
   s.hd = q[0];
@@ -225,7 +323,7 @@ function mrdMer(s) {
 /* silahın eğimi (radyan, aşağı artı) */
 function mrdEg(dt) {
   let e = 0;
-  if (useGun && P.aim > 0 && P.hp > 0) {
+  if (MRK.yk && useGun && P.aim > 0 && P.hp > 0) {
     const a = P.ang || 0, q = mrdVar(P.x, P.y, Math.sin(a), Math.cos(a), P);
     e = clamp(Math.atan2(mrdPh() - q[1], q[0] / T), -.75, .75)
   }
