@@ -32,7 +32,8 @@ const cone = new THREE.Mesh(new THREE.ConeGeometry(2.2, 5.5, 28, 1, true).transl
       'void main(){float f=pow(abs(dot(n,v)),1.6)*fenH(q-miF.xy);gl_FragColor=vec4(vec3(1.,.93,.78)*a*f*pow(1.-clamp(d,0.,1.),1.6),1.);}',
     blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, side: 2}));
 sc.add(cone);
-{
+/* gökyüzü yansıması; ekran kartı görüntüyü bırakıp geri alınca silinir, yeniden hazırlanır */
+function gokYansi() {
   const pm = new THREE.PMREMGenerator(gl), s = new THREE.Scene();
   s.add(new THREE.Mesh(new THREE.SphereGeometry(20, 24, 12),
     new THREE.ShaderMaterial({side: 1,
@@ -40,6 +41,8 @@ sc.add(cone);
       fragmentShader: 'varying vec3 p;void main(){vec3 d=normalize(p);float h=d.y;vec3 c=mix(vec3(.10,.095,.07),vec3(.75,.82,.85),smoothstep(-.15,.55,h));c+=vec3(1.,.8,.55)*pow(max(dot(d,normalize(vec3(-.6,.35,-.5))),0.),12.);gl_FragColor=vec4(c,1.);\n#include <encodings_fragment>\n}'})));
   sc.environment = pm.fromScene(s, .02).texture
 }
+gokYansi();
+gl.domElement.addEventListener('webglcontextrestored', () => {try {gokYansi()} catch(e) {console.warn('yansıma', e)}});
 const DAY = {sun: '#ffe6bd', si: 2.4, sky: '#b4c4cc', gr: '#4c4530', hi: .62, env: .4, fog: '#66705f', f: [6, 40],
   mist: .12, ex: 1, tint: [.99, 1.01, .95], torch: 0, fire: 2.4, bulb: .8, lamp: 0, cone: 0, sat: .86},
   DUSK = {...DAY, sun: '#ffcf9e', si: 2.3, sky: '#9aabb8', hi: .62, env: .3, fog: '#4d5454', mist: .18, ex: 1.05,

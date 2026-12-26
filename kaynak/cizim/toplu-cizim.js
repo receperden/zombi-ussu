@@ -57,13 +57,26 @@ instanceMatrix=mat4(tpA.x,tpB.x,tpC.x,0.,tpA.y,tpB.y,tpC.y,0.,tpA.z,tpB.z,tpC.z,
     const q = TOP.s[(n - TOP.NI) / 3];
     if (!q) return de(md, n, ty, of);
     const a = TOP.golge ? q.nG: q.n;
-    if (a) e.multiDrawElementsInstancedWEBGL(md, q.C, 0, x.UNSIGNED_INT, q.O, 0, q.I, 0, a)
+    if (a) TOP.e.multiDrawElementsInstancedWEBGL(md, q.C, 0, x.UNSIGNED_INT, q.O, 0, q.I, 0, a)
   };
+  topGolge();
+  /* ekran kartı görüntüyü bırakıp geri alırsa eklenti yeniden istenir, sayfalar baştan kurulur; yoksa raflar görünmez kalır */
+  gl.domElement.addEventListener('webglcontextrestored', () => {
+    TOP.e = x.getExtension('WEBGL_multi_draw');
+    TOP.G = null;
+    t.needsUpdate = true;
+    topGolge()
+  })
+}
+/* gölge çizilirken yalnız gölge düşürenler sayılır */
+function topGolge() {
   const g = gl.shadowMap.render;
+  if (g.top) return;
   gl.shadowMap.render = function() {
     TOP.golge = 1;
     try {return g.apply(this, arguments)} finally {TOP.golge = 0}
-  }
+  };
+  gl.shadowMap.render.top = 1
 }
 function topSayfa() {
   const i = TOP.s.length;
@@ -112,7 +125,9 @@ function topKoy(q) {
   for (let i = 0; i < ni; i++) I[x + i] = J[i] + v;
   const isle = (b, o, k) => {
     const r = b.updateRange;
-    if (b.bek == frameN) {r.count = o + k - r.offset} else {r.offset = o; r.count = k; b.bek = frameN}
+    /* three gönderince count -1 olur: gönderilmemiş parça varsa (o kare çizilememişse) üstüne yazma, genişlet */
+    if (r.count >= 0) r.count = o + k - r.offset; else if (b.bek) {r.offset = o; r.count = k}
+    b.bek = 1
     b.needsUpdate = true
   };
   for (const k of['position', 'normal', 'uv', 'color']) isle(A[k], v * A[k].itemSize, nv * A[k].itemSize);
