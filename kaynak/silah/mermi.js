@@ -1,5 +1,22 @@
 /* KONU: Mermi atma, gürültü, görüş hattı */
 const KBOY = 1.75 * T, pomK = L => Math.max(11, 91 - 20 * Math.floor(L / KBOY)) / 91;
+const duvVar = (x, y) => {const e = at(x / T | 0, y / T | 0); return e && e.t == 'brick' && !e.km ? e: null},
+  /* iki adım arasında atlanan duvar köşesi */
+  duvAra = (x0, y0, x1, y1) => {
+    const n = Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 4);
+    for (let i = 1; i < n; i++) {const e = duvVar(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n); if (e) return e}
+    return null
+  };
+/* köşeye yaslanınca namlu duvarın öbür yanına taşar: atanla namlu arasında duvar varsa mermi orada kalır */
+function namDuv(s, u) {
+  const X = s.x - u.x, Y = s.y + 14 - u.y, n = Math.ceil(Math.hypot(X, Y) / 2);
+  if (n > 40) return;
+  for (let i = 1, k = 0; i <= n; i++) {
+    const x = u.x + X * i / n, y = u.y + Y * i / n, e = duvVar(x, y);
+    k = e ? k + 1: 0;
+    if (k > 2) {s.x = x; s.y = y - 14; s.dv = e; return}
+  }
+}
 function shoot(a, b, d, side, col = '#ffd98a', hi = 0, u = null) {
   const L = dist(a, b) || 1, V = u == P || u && u.type == 'solo' ? 900: 620;
   G.flash = {x: a.x, y: a.y + 14, t: time, u, r: R() * 6,
@@ -9,7 +26,8 @@ function shoot(a, b, d, side, col = '#ffd98a', hi = 0, u = null) {
   if (u && u.an) u.an.snp = 1;
   kovAt(u);
   G.shots.push({x: a.x, y: a.y, pm: u && ((u == P ? EW(gs()): u.w) || {}).k == 'shotgun' ? 1: 0, x0: a.x, y0: a.y,
-    vx: (b.x - a.x) / L * V, vy: (b.y - a.y) / L * V, d, side, l: 4, col, hi, u, nw: 1})
+    vx: (b.x - a.x) / L * V, vy: (b.y - a.y) / L * V, d, side, l: 4, col, hi, u, nw: 1});
+  if (u) namDuv(G.shots[G.shots.length - 1], u)
 }
 const load = () => kgOf(S.bag), pieces = () => S.bag.i.reduce((n, o) => n + o.n, 0);
 function gain(k, n, x, y) {

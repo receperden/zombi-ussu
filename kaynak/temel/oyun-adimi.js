@@ -234,7 +234,8 @@ function step(dt) {
     }
     if (s.x < -99 || s.y < -99 || s.x > G.w * T + 99 || s.y > G.h * T + 99) {s.l = 0; break}
     /* ince eşyanın içinden atlamasın: kütle olan yerde adımın ortasına da bakılır */
-    const w = kutAt(s.x, s.y + 14) && stops(s.x - s.vx * dt / 6, s.y + 14 - s.vy * dt / 6, s.side, s.hi) || stops(s.x, s.y + 14, s.side, s.hi);
+    const w = s.dv || duvAra(s.x - s.vx * dt / 3, s.y + 14 - s.vy * dt / 3, s.x, s.y + 14) ||
+      kutAt(s.x, s.y + 14) && stops(s.x - s.vx * dt / 6, s.y + 14 - s.vy * dt / 6, s.side, s.hi) || stops(s.x, s.y + 14, s.side, s.hi);
     if (w) {
       s.l = 0;
       snd(matOf(w) == 'dem' ? 'demv': w.t == 'tree' ? 'odunv': 'sekme', {x: s.x, y: s.y}, .7);
