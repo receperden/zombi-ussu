@@ -3052,113 +3052,6 @@ p{
 #bl .it .sag{
   bottom:4px
 }
-#bek{
-  position:absolute;
-  transform:translateX(-50%);
-  display:grid;
-  gap:8px;
-  justify-items:center;
-  width:max-content
-}
-#bek .yv,#bek .sc{
-  display:flex;
-  gap:8px;
-  justify-content:center;
-  flex-wrap:wrap
-}
-#bek .yv button{
-  width:70px;
-  height:74px;
-  padding:3px;
-  background:#161713f0;
-  border:2px solid #45463b;
-  border-radius:4px;
-  display:grid;
-  grid-template-rows:1fr auto;
-  place-items:center;
-  overflow:hidden
-}
-#bek .yv svg{
-  width:44px;
-  height:44px
-}
-#bek .yv i{
-  font-style:normal;
-  font-size:32px;
-  line-height:1;
-  color:#7f7d6c
-}
-#bek .yv small{
-  font-size:15px;
-  line-height:1;
-  color:#e4e1d0
-}
-#bek .yv .on{
-  border-color:#d9c24a;
-  background:#2f2d1c
-}
-#bek .sc button{
-  display:flex;
-  gap:8px;
-  align-items:center;
-  text-align:left;
-  background:#161713f0;
-  border:2px solid #45463b;
-  border-radius:4px;
-  padding:4px 12px 4px 6px;
-  min-height:52px;
-  font-size:17px;
-  max-width:250px
-}
-#bek .sc svg{
-  width:40px;
-  height:40px;
-  flex:none
-}
-#bek .sc small{
-  display:block;
-  font-size:14px;
-  line-height:1.1;
-  color:#c9c7b4;
-  font-weight:500
-}
-#bek .sc .on{
-  border-color:#6fd044
-}
-#bek .sc :disabled{
-  opacity:.6
-}
-#bench.low #bek .yv button{
-  width:52px;
-  height:58px
-}
-#bench.low #bek .yv{
-  gap:5px;
-  flex-wrap:nowrap
-}
-#bench.low #bek .yv svg{
-  width:32px;
-  height:32px
-}
-#bench.low #bek .sc button{
-  min-height:44px;
-  font-size:15px;
-  max-width:152px;
-  padding:2px 8px 2px 4px
-}
-#bench.low #bek .sc small{
-  font-size:12px
-}
-#bench.low #bek .sc svg{
-  width:30px;
-  height:30px
-}
-#bench.low #bek{
-  gap:5px
-}
-#bench.low.modk #bi{
-  width:288px
-}
 .krt2,#bench.low .krt{
   display:grid;
   grid-template-columns:1fr 1fr
@@ -3214,21 +3107,6 @@ p{
   min-height:42px;
   margin:4px 8px 0!important;
   width:calc(100% - 16px)
-}
-#bench.port #bek .sc button{
-  max-width:182px;
-  font-size:15px;
-  min-height:48px
-}
-#bench.port #bek .sc small{
-  font-size:12px
-}
-#bench.port #bek .yv button{
-  height:64px
-}
-#bench.port #bek .yv svg{
-  width:36px;
-  height:36px
 }
 #bench.low #bt,#bench.port #bt{
   overflow:auto hidden;

@@ -73,7 +73,7 @@ const REC = [{k: 'axe', t: 0, c: {wood: 8, stone: 5}, s: 'Ağaç devirmek için 
   }
 }
 const BTB = () => bench && bench.mz ? [4]: [0, 1, 7, 2, 3, 5, 6],
-  RTAB = ['Yakın dövüş', 'Ateşli', 'Giyim', 'Sağlık', 'Malzeme', 'Eklenti', 'Tamir', 'Tuzak'],
+  RTAB = ['Yakın dövüş', 'Ateşli', 'Giyim', 'Sağlık', 'Malzeme', 'Eklenti', 'Silah ve tamir', 'Tuzak'],
   RANK = ['pan', 'knife', 'axe', 'bbat', 'crowbar', 'machete', 'bat', 'sledge', 'pack0', 'pack1', 'packd', 'pack2', ...KZS];
 const STAT = {olta: () => [['Balık', 'tutar']], axe: () => [['+' + MELEE[1].d, 'Hasar'], ['Ağaç', 'keser']],
   pickaxe: () => [['+' + MELEE[3].d, 'Hasar'], ['Taş', 'kırar']], bat: () => [['+' + MELEE[2].d, 'Hasar']],

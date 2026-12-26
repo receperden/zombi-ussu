@@ -59,6 +59,10 @@ function layBench() {
   bench.b = b;
   const L = $('bl');
   L.style.cssText = `width:${cols*c+(port?0:1)}px;max-height:${rows*c+1}px;--c:${c}px`;
+  if (bench.t == MODT && !port) {
+    const tp = $('bt').getBoundingClientRect().bottom;
+    L.style.cssText = `width:${low ? 84: 130}px;top:${tp + 6}px;bottom:auto;transform:none;max-height:${h - tp - 14}px`
+  }
   if (port) {L.style.left = (w - cols * c) / 2 + 'px'; $('bi').style.bottom = rows * c + 22 + 'px'}
     else $('bi').style.bottom = L.style.left = '';
   drawBench();
@@ -167,19 +171,20 @@ function benchDraw() {
   const now = performance.now() / 1000, dt = Math.min(.05, now - (bench.last || now));
   bench.last = now;
   const {bs, be, ham, h0, spotI, M2, chips} = B3, f = bench.free, ease = x => 1 - Math.pow(1 - x, 3);
-  const ppu = Math.min(f.w / (W < H ? 1.12: 1.2), (f.h - 34) / .7), t = Math.tan(15 * Math.PI / 180),
-    D = clamp(H / (2 * t * ppu), 1.2, 5.2), el = 1.06;
+  const ppu = bench.t == MODT ? modPpu(f): Math.min(f.w / (W < H ? 1.12: 1.2), (f.h - 34) / .7), t = Math.tan(15 * Math.PI / 180),
+    D = clamp(H / (2 * t * ppu), bench.t == MODT ? .8: 1.2, 5.2), el = 1.06;
   be.aspect = W / H;
   const px = calm ? 0: bench.mx * .05, py = calm ? 0: bench.my * .035;
   be.position.set(px, Math.sin(el) * D, Math.cos(el) * D + py);
   be.lookAt(0, 0, 0);
-  be.setViewOffset(W, H, W / 2 - (f.x + f.w / 2), H / 2 - (f.y + f.h / 2 - 12), W, H);
+  be.setViewOffset(W, H, W / 2 - (f.x + f.w / 2), H / 2 - (f.y + f.h / 2 - (bench.t == MODT ? 0: 12)), W, H);
   be.updateMatrixWorld();
   bench.in = calm ? 1: Math.min(1, bench.in + dt * 3.4);
   const q = ease(bench.in);
   const X0 = bench.t == MODT ? 0: MSX;
   let y = .009 + (1 - q) * .16, s = (.86 + .14 * q) * (X0 ? bench.sc: 1);
   spotI.position.x = X0;
+  spotI.position.z = X0 ? -.075: 0;
   if (bench.pop > 0) {
     bench.pop = Math.max(0, bench.pop - dt * 1.7);
     const p = 1 - bench.pop;
@@ -233,6 +238,7 @@ function benchDraw() {
     scr.set(-.03 - (bench.yr.length < 4 ? .02: .01), 0, 0).project(be);
     ok.style.transform = `translate(-50%,-50%) translate(${(scr.x+1)/2*W}px,${(1-scr.y)/2*H}px)`
   }
+  if (bench.t == MODT) modCizgi(be, W, H);
   U.uP.value.z = -99;
   const p = comp.passes[0];
   p.scene = bs;
@@ -266,7 +272,7 @@ function kartS(k, w, q) {
       const a = clamp(v, 0, 100), c = z == null ? a: clamp(z, 0, 100);
       br = `<i><u style="width:${Math.min(a,c)}%"></u>${a!=c?`<u class="${a>c?'iy':'ko'}" style="left:${Math.min(a,c)}%;width:${Math.abs(a-c)}%"></u>`:''}</i>`
     }
-    L.push(`<div class="${o2.bar?'cb':''}${o2.bas?' bas':''}"><span>${ad}</span>${f?`<em class="${iy?'iy':'ko'}">${iy?'▲':'▼'} (${f>0?'+':'−'}${sy1(Math.abs(f),bs)})</em>`:''}<b>${o2.y?o2.y(o):sy1(v,bs)+bir}</b>${br}</div>`)
+    L.push(`<div class="${o2.bar?'krb':''}${o2.bas?' bas':''}"><span>${ad}</span>${f?`<em class="${iy?'iy':'ko'}">${iy?'▲':'▼'} (${f>0?'+':'−'}${sy1(Math.abs(f),bs)})</em>`:''}<b>${o2.y?o2.y(o):sy1(v,bs)+bir}</b>${br}</div>`)
   };
   if (o.ml) {
     R('Hasar', o => o.d, {bas: 1});
@@ -353,38 +359,6 @@ const MODT = 6, modS = () => {
   return L.sort((a, b) => (IT[a.k].eq == 'g' ? 0: 1) - (IT[b.k].eq == 'g' ? 0: 1))
 };
 const modW = () => {const L = bench.mw || []; return L.find(q => q.w == bench.ws) || L[0] || null};
-function modCiz() {
-  const c = bench.c, r = modW();
-  bench.ws = r && r.w;
-  $('bl').innerHTML = `<div class="grid" style="height:${bench.b.h*c}px">` + bench.b.i.map((o, i) => {
-    const [iw, ih] = dim(o.k, 0), w = o.r0.w;
-    return `<button class="it${w==bench.ws?' sel':''}" data-w="${i}" aria-label="${IT[o.k].n}" title="${IT[o.k].n}, ${o.r0.y.toLocaleLowerCase('tr')}" style="left:${o.x*c}px;top:${o.y*c}px;width:${iw*c}px;height:${ih*c}px">${icon(o.k)}${sagB(w)}</button>`
-  }).join('') + '</div>';
-  $('btags').innerHTML = '';
-  const s = B3.spotI, E = $('bek');
-  s.clear();
-  for (const g of B3.M2) g.clear();
-  if (!r) {
-    $('bi').innerHTML = '<h3>Tamir edilecek şey yok</h3><div class="bb"><p style="display:block!important">Önce bir silah ya da zırh üret, ya da şehirde bul.</p></div>';
-    E.hidden = true;
-    return
-  }
-  const {k, w} = r, g = IT[k].eq == 'g', t = tamirC(w), ok = t && can(t), h = w.du >= 99.5;
-  s.add(modelW(k, w));
-  $('bi').innerHTML = `<h3>${IT[k].n}</h3><div class="bb mod">${kartS(k,w,bench.pw)}${h?'':`<div class="nd">${Object.entries(t).map(([q,n])=>`<div class="${total(q)>=n||!S.mal?'':'low'}">${icon(q)}<span>${IT[q].n}</span><b>${total(q)}/${n}</b></div>`).join('')}</div>`}<button id="btm" class="hot" ${ok&&!h?'':'disabled'}>${h?ZIR(k)?'Mavi dolu':'Sağlam':ok?'Tamir et':'Tamir malzemesi yetmiyor'}</button></div><footer><span>${r.y}</span><span>${kgS(k,w)}</span></footer>`;
-  E.hidden = !g;
-  if (!g) return;
-  const Y = EKY[k];
-  if (!Y[bench.yu]) bench.yu = Object.keys(Y)[0];
-  const y = bench.yu, on = w.ek[y];
-  E.innerHTML = `<div class="sc">${Y[y].map(e=>{const n=total(e),me=on==e;return`<button data-e="${e}" class="${me?'on':''}" ${me||n?'':'disabled'}>${icon(e)}<span>${IT[e].n}<small>${me?'Takılı, çıkar':n?IT[e].d:'Sende yok, Eklenti kısmında yap'}</small></span></button>`}).join('')}</div><div class="yv">${Object.keys(Y).map(q=>`<button data-y="${q}" class="${q==y?'on':''}" aria-pressed="${q==y}">${w.ek[q]?icon(w.ek[q]):'<i>+</i>'}<small>${YUV[q]}</small></button>`).join('')}</div>`;
-  const f = bench.free;
-  if (f) {
-    E.style.left = f.x + f.w / 2 + 'px';
-    E.style.maxWidth = Math.max(220, f.w - 10) + 'px';
-    E.style.bottom = innerHeight - f.y - f.h + 8 + 'px'
-  }
-}
 function modTak(e) {
   const r = modW();
   if (!r || bench.an) return;
@@ -422,6 +396,7 @@ function modTamir() {
   modCiz()
 }
 function modSec(w) {
+  bench.yu = null;
   bench.ws = w;
   bench.pw = null;
   bench.in = 0;
@@ -435,15 +410,6 @@ $('bl').addEventListener('click', e => {
 $('bi').addEventListener('click', e => {
   if (e.target.id == 'btm') modTamir()
 });
-$('bek').onclick = e => {
-  const y = e.target.closest('[data-y]'), q = e.target.closest('[data-e]');
-  if (y) {
-    bench.yu = y.dataset.y;
-    bench.pw = null;
-    snd('tik');
-    modCiz()
-  } else if (q) modTak(q.dataset.e)
-};
 /* masada üstünde eklentileriyle duran silah */
 function modelW(k, w) {
   const o = B3.model(k).clone(), i = o.children[0] && o.children[0].children[0];

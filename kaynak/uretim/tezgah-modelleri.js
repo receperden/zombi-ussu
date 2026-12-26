@@ -689,6 +689,7 @@ function buildBench() {
     r.position.set(-q.x * f, -b.min.y * f, -q.z * f);
     o.userData.h = z.y * f;
     o.userData.w = z.x * f;
+    o.userData.z = z.z * f;
     return cache[k] = o
   }
   function pile(k) {

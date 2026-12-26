@@ -226,6 +226,7 @@ Bütün yollar `kaynak/` klasörünün içindedir.
 | `tezgah-modelleri.js` | Tezgâh ekranındaki 3B modeller |
 | `arastirma-agaci.js` | Araştırma ağacı |
 | `tezgah-ekrani.js` | Çalışma masası ekranı, silah parçası takma, ayarlar paneli |
+| `silah-ekrani.js` | Silah parçası ekranı: ortada silah, köşelerde yuva kartları, çizgiler, parça seçme ve etkileri |
 
 ## Sesler (`ses/`)
 
