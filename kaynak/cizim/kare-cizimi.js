@@ -517,7 +517,7 @@ function overlay() {
     let ya0 = .85, yb = .85;
     if (G.mrd) {
       mrdVar(P.x, P.y, ax, ay, P);
-      if (Math.abs(MRV[1] - MRK.v) > .2) L = Math.min(L, MRV[0]);
+      if (Math.abs(MRV[1] - MRK.v) > .2 || MRV[2] < L) L = Math.min(L, MRV[0]);
       ya0 += MRK.v;
       yb += lerp(MRK.v, MRV[1], Math.min(1, L / MRV[0]))
     }

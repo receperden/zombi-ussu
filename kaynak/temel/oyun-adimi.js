@@ -226,6 +226,12 @@ function step(dt) {
       }
     }
     if (PLG && polVur(s, dt)) {s.l = 0; break}
+    if (s.son && Math.hypot(s.x - s.x0, s.y - s.y0) > s.son) {
+      /* merdivende: öbür kata çıktı ya da gövdeye çarptı */
+      s.l = 0;
+      if (s.crp) {snd('sekme', {x: s.x, y: s.y}, .7); puff(s.x - s.vx * .012, s.y - s.vy * .012, '#a9a49a', 3)}
+      break
+    }
     if (s.x < -99 || s.y < -99 || s.x > G.w * T + 99 || s.y > G.h * T + 99) {s.l = 0; break}
     /* ince eşyanın içinden atlamasın: kütle olan yerde adımın ortasına da bakılır */
     const w = kutAt(s.x, s.y + 14) && stops(s.x - s.vx * dt / 6, s.y + 14 - s.vy * dt / 6, s.side, s.hi) || stops(s.x, s.y + 14, s.side, s.hi);

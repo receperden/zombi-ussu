@@ -139,7 +139,8 @@ function kutHazir() {
   }
   for (const e of G.cells) if (e && (e.of && e.of.km || e.vo && e.vo.km)) e.km = 1;
   for (const o of G.deco || []) {
-    if (!LIB[o.k] || KYOK.test(o.k)) continue;
+    /* yürüyen merdivenin yüksekliği değişir, mermi hesabı depo/merdiven.js içinde */
+    if (!LIB[o.k] || KYOK.test(o.k) || G.mrd && /^avYur/.test(o.k)) continue;
     const mx = o.mx || mat(new THREE.Matrix4(), o.x, o.yk || 0, o.z, o.ry || 0, o.s || 1);
     kutKoy(o.k, mx, null, (B, K) => {
       let n = 0;

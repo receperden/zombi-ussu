@@ -292,34 +292,98 @@ function mrdAci(a) {
   return b ? a + d * clamp((.5 - m) / .3, 0, 1): a
 }
 function mrdMan(m) {
+  if (m.fr) return m;
   const a = mrdAci(Math.atan2(m.x, m.y));
   m.x = Math.sin(a);
   m.y = Math.cos(a);
   return m
 }
-/* (x,y) noktasından d yönüne giden atışın varacağı uzaklık ve yükseklik: [piksel, metre] */
-const MRV = [0, 0];
+/* (x,y) noktasından d yönüne giden atış: [hedefin uzaklığı (piksel), oradaki yükseklik (metre), merminin biteceği uzaklık, çarptı mı].
+   Mermi merdiven boyunca basamakları izler. Üst ucundan çıkarsa öbür kata gitmiştir, biter; yandan yüksek yerine gelirse
+   gövdeye çarpar; yanından aşağı atılırsa zemine iner */
+const MRV = [0, 0, 1e9, 0];
+function mrdYol(x, y, dx, dy) {
+  const R = Math.max(30, reach({x, y}, dx, dy, 14 * T, 'me')), c0 = mrdC(x / T, y / T), h0 = mrdY(x / T, y / T);
+  let c = c0, boy = !!c0, pz = y / T, ph = h0;
+  MRV[0] = R;
+  MRV[1] = 0;
+  MRV[2] = 1e9;
+  MRV[3] = 0;
+  for (let i = 8; i <= R + 8; i += 8) {
+    const X = (x + dx * i) / T, Z = (y + dy * i) / T, n = i > R ? 0: mrdC(X, Z);
+    if (n != c) {
+      if (c && boy) {
+        /* izlenen merdivenden çıkış */
+        const s = G.mrd[c - 1 >> 1], k = c - 1 & 1, t = mrdT(s, k, Z);
+        if (i > R) {MRV[0] = R; MRV[1] = ph; return}
+        if (t >= 1) {MRV[0] = i; MRV[1] = k ? 0: s.H; if (!k) MRV[2] = i}
+          else if (t <= 0) {MRV[0] = i; MRV[1] = k ? -s.H: 0; if (k && !s.yr) MRV[2] = i}
+          else if (!k) {if (c0 != c) {MRV[0] = i; MRV[1] = ph}}
+          else {
+            MRV[0] = i;
+            MRV[1] = c0 == c ? h0: ph;
+            if (!s.yr && MRV[1] < -.8) {MRV[2] = i; MRV[3] = 1}
+          }
+        return
+      }
+      if (n && !c) {
+        const s = G.mrd[n - 1 >> 1], k = n - 1 & 1, t = mrdT(s, k, pz);
+        boy = k ? t > 1: t < 0;
+        if (!boy && !k && mrdY(X, Z) > 1) {MRV[0] = MRV[2] = i; MRV[3] = 1; return}
+      }
+      c = n
+    }
+    pz = Z;
+    if (c) ph = mrdY(X, Z)
+  }
+}
 function mrdVar(x, y, dx, dy, kim) {
+  mrdYol(x, y, dx, dy);
   let L = 1e9, h = 0;
   for (const u of G.units) {
     if (u == kim || u.hp <= 0 || !hostile(kim ? kim.side: 'me', u.side)) continue;
     const X = u.x - x, Y = u.y - y, d = X * dx + Y * dy;
-    if (d > 8 && d < L && d < 14 * T && Math.abs(X * dy - Y * dx) < u.r + 8 + d * .16) {L = d; h = mrdY(u.x / T, u.y / T)}
+    if (d > 8 && d < L && d < 14 * T && Math.abs(X * dy - Y * dx) < u.r + 8 + d * .1 &&
+      (d < MRV[2] || mrdC(u.x / T, u.y / T))) {L = d; h = mrdY(u.x / T, u.y / T)}
   }
-  if (L > 1e8) {L = Math.max(30, reach({x, y}, dx, dy, 10 * T, 'me')); h = mrdY((x + dx * L) / T, (y + dy * L) / T)}
-  MRV[0] = L;
-  MRV[1] = h;
+  if (L < 1e8) {MRV[0] = L; MRV[1] = h; if (L > MRV[2]) MRV[2] = 1e9}
   return MRV
 }
 /* mermi namludan hedefe dümdüz gider */
 function mrdMer(s) {
   s.h0 = s.h1 = s.hd = 0;
   if (!MRK.yk) return;
-  const V = Math.hypot(s.vx, s.vy) || 1, q = mrdVar(s.x0, s.y0 + 14, s.vx / V, s.vy / V, s.u);
-  s.h0 = mrdY(s.x0 / T, (s.y0 + 14) / T);
-  s.hd = q[0];
-  s.h1 = q[1]
+  const V = Math.hypot(s.vx, s.vy) || 1, dx = s.vx / V, dy = s.vy / V, u = s.u || {x: s.x0, y: s.y0 + 14},
+    /* namlu, atanın önünde: merdivenin kenarını aşmış olabilir, hesap atanın yerinden yapılır */
+    o = (s.x0 - u.x) * dx + (s.y0 + 14 - u.y) * dy, q = mrdVar(s.x0 - dx * o, s.y0 + 14 - dy * o, dx, dy, s.u);
+  s.h0 = mrdY(u.x / T, u.y / T);
+  s.hd = Math.max(20, q[0] - o);
+  s.h1 = q[1];
+  s.son = q[2] - o;
+  s.crp = q[3]
 }
+/* AVM'nin 2. katındaki orta boşluk mu */
+const avBos = (x, z) => G.avm && avKt(z) == 2 && (avOd[2].g[z - AVY[2] | 0] || '')[x - AVX | 0] == '~' && Math.abs(x - AVX - 81) < 11;
+/* farenin gösterdiği yer: ışın basamaklara ya da zemine değdiği yerde durur (zeminden .8 yukarısı) */
+function mrdFare() {
+  if (!G.mrd || !MRK.yk) return rc.ray.intersectPlane(aimPl, aimPt);
+  const o = rc.ray.origin, d = rc.ray.direction;
+  if (d.y > -.05) return null;
+  /* imleç başka yükseklikteki düşmanın gövdesindeyse onun yüksekliğinde: çukurdaki düşmanın önünü üst katın kenarı kapatabilir */
+  for (const u of G.units) {
+    if (u == P || u.hp <= 0 || dist(u, P) > 14 * T || !hostile('me', u.side) || !shown(u) || !mrdC(u.x / T, u.y / T)) continue;
+    const y = mrdY(u.x / T, u.y / T) + .85, n = (y - o.y) / d.y, x = o.x + d.x * n, z = o.z + d.z * n;
+    if (Math.hypot(x - u.x / T, z - u.y / T) < .6) return aimPt.set(x, y, z)
+  }
+  for (let y = 4.2; y > -3; y -= .08) {
+    const n = (y - o.y) / d.y, x = o.x + d.x * n, z = o.z + d.z * n;
+    if (x < 0 || z < 0 || x >= G.w || z >= G.h) continue;
+    if (y <= (mrdC(x, z) ? mrdY(x, z): avBos(x, z) ? -3: 0) + .8) return aimPt.set(x, y, z)
+  }
+  return null
+}
+/* yürüyen merdivenin yüksek yanı, oyuncu merdivendeyken görüşü ve mermiyi kesmez */
+const ykV = e => e.yk && !(G.mrd && MRK.ic);
 /* silahın eğimi (radyan, aşağı artı) */
 function mrdEg(dt) {
   let e = 0;

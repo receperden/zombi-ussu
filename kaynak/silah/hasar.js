@@ -27,9 +27,9 @@ function manual() {
   }
   if (mouse.l || mouse.r) {
     rc.setFromCamera({x: mouse.x / W * 2 - 1, y: 1 - mouse.y / H * 2}, eye);
-    if (rc.ray.intersectPlane(aimPl, aimPt)) {
+    if (mrdFare()) {
       const x = aimPt.x * T - P.x, y = aimPt.z * T - P.y, L = Math.hypot(x, y);
-      if (L > 6) return {x: x / L, y: y / L, s: .06}
+      if (L > 6) return {x: x / L, y: y / L, s: .06, fr: 1}
     }
   }
   return null

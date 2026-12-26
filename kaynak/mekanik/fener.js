@@ -37,7 +37,7 @@ const fnTek = (x, y) => {
   return 1
 };
 const fnDuv = e =>
-  !e ? 0: e.yk ? 1: e.t == 'brick' ? fnTek(e.x, e.y) ? 3: 1: (e.t == 'wall' || e.t == 'door') && !e.pn ? 2: 0;
+  !e ? 0: ykV(e) ? 1: e.t == 'brick' ? fnTek(e.x, e.y) ? 3: 1: (e.t == 'wall' || e.t == 'door') && !e.pn ? 2: 0;
 function fenTara(x, y) {
   if (Math.abs(x - fnX) < .004 && Math.abs(y - fnY) < .004 && fnV == G && fnS == G.cv && time - fnTm < .25 &&
     time >= fnTm)

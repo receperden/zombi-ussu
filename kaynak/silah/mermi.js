@@ -48,7 +48,7 @@ function stops(x, y, side, hi) {
     if (e && e.km) return null
   }
   if (!e) return null;
-  if (e.t == 'brick' || e.yk) return e;
+  if (e.t == 'brick' || ykV(e)) return e;
   if (e.pn) return null;
   /* pencereden ateş edilir */
   if (e.t == 'wall' || e.t == 'door') return hi && e.side == side || !inceVar(e, x, y, 8.5) ? null: e;
@@ -72,7 +72,7 @@ const see = (a, b, side, hi) => {
 /* bakış: önde geniş açı, arkada bir metre; duvarın ardı görünmez */
 const BAK = 1.1,
   MET = 36, fresh1 = () => mouse.t != null && time - mouse.t < 4,
-  wallB = e => !!e && (e.t == 'brick' || e.yk || (e.t == 'wall' || e.t == 'door') && e.side != 'me'),
+  wallB = e => !!e && (e.t == 'brick' || ykV(e) || (e.t == 'wall' || e.t == 'door') && e.side != 'me'),
   los = (a, b, g = gorE) => {
   const L = dist(a, b), n = Math.ceil(L / 10);
   for (let i = 1; i < n; i++)
@@ -88,13 +88,12 @@ function sees(u) {
 }
 function mouseG() {
   rc.setFromCamera({x: mouse.x / W * 2 - 1, y: 1 - mouse.y / H * 2}, eye);
-  if (!rc.ray.intersectPlane(aimPl, aimPt)) return null;
+  if (!mrdFare()) return null;
   const x = aimPt.x * T - P.x, y = aimPt.z * T - P.y, L = Math.hypot(x, y);
   return L > 8 ? {a: Math.atan2(x, y), L}: null
 }
 function gaze(dt) {
   mouse.g = fresh1() && !build && !inv ? mouseG(): null;
-  if (G.mrd && mouse.g) mouse.g.a = mrdAci(mouse.g.a);
   if (P.hp <= 0 || P.down > 0) return;
   if (mouse.g && !P.man && !(P.toolT > 0) && !P.chop && !P.auto && !G.act && !(P.sw > 0) && !P.run) P.ang = mouse.g.a;
   P.va = wrapA((P.va || 0) + wrapA((P.ang || 0) - (P.va || 0)) * (1 - Math.exp(-11 * dt)));
