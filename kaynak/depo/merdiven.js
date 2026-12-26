@@ -37,7 +37,6 @@ function mrdEkle(L) {
 function mrdY(x, z) {
   const c = mrdC(x, z);
   if (!c) return 0;
-  if (c == BOS) return -3;
   const s = G.mrd[c - 1 >> 1], k = c - 1 & 1, L = s.z1 - s.z0;
   return clamp((mrdT(s, k, z) * L - s.f) / (L - 2 * s.f), 0, 1) * s.H + s.e - k * s.H
 }
@@ -46,11 +45,10 @@ function mrdBlk(X, Y, r) {
   const L = G.mrn[(Y / T | 0) * G.w + (X / T | 0)];
   if (!L) return false;
   for (const c of L) {
-    if (c == BOS) {if (bosKenar(X / T, Y / T, r * .75 / T)) return true; continue}
     const s = G.mrd[c - 1 >> 1], k = c - 1 & 1, q = r * .75 / T, x = X / T - k * s.dx, z = Y / T - k * s.dz, a = s.x0 + s.in,
       b = s.x1 - s.in, l = k ? s.u0: s.z0, h = k ? s.u1: s.z1, ust = !!k == s.y > 0;
     if ((Math.abs(x - a) < q || Math.abs(x - b) < q) && z > l - (ust ? 0: q) && z < h + (ust ? q: 0) ||
-      !(k && s.yr) && Math.abs(z - (ust ? h: l)) < q && x > a - q && x < b + q)
+      Math.abs(z - (ust ? h: l)) < q && x > a - q && x < b + q)
       return true
   }
   return false
@@ -63,13 +61,6 @@ function mrdKes(x, y, X, Y) {
     return mrdKes(x, y, X, y) || mrdKes(X, y, X, Y) || mrdKes(x, y, x, Y) || mrdKes(x, Y, X, Y)
   }
   if (a == b) return false;
-  if (a == BOS || b == BOS) {
-    /* boşluğun tabanından yalnız yürüyen merdivenin dibine geçilir */
-    const c = a == BOS ? b: a, s = G.mrd[c - 1 >> 1];
-    if (!c || x != X || !s.yr) return true;
-    const i = (a == BOS ? Y: y) - s.dz, o = (a == BOS ? y: Y) - s.dz;
-    return !(s.y > 0 ? i == s.z1 - 1 && o == s.z1: i == s.z0 && o == s.z0 - 1)
-  }
   if (x != X || a && b) return true;
   const c = a || b, s = G.mrd[c - 1 >> 1], k = c - 1 & 1, i = (a ? y: Y) - k * s.dz, o = (a ? Y: y) - k * s.dz;
   return !!k == s.y > 0 ? !(i == (k ? s.u0: s.z0) && o == i - 1): !(i == (k ? s.u1: s.z1) - 1 && o == i + 1)
@@ -174,7 +165,6 @@ function mrdGec() {
   const d = MRK.gec, s = MRK.s;
   MRK.gec = 0;
   if (!d) return;
-  if (s.yr) avBosGec(d > 0 ? 2: 1);
   const c = mrdC(P.x / T, P.y / T), X = d * s.dx * T, Z = d * s.dz * T, ic = o => mrdC(o.x / T, o.y / T) == c;
   const kay = o => {o.x += X; o.y += Z}, pes = [];
   for (const u of G.units) {
@@ -182,7 +172,7 @@ function mrdGec() {
     /* daha ilk basamaktaki kovalayan, dışarıdaki gibi sonradan gelir */
     const t = ic(u) ? mrdT(s, d > 0 ? 0: 1, u.y / T): -1;
     if (d > 0 ? t > .08: t >= 0 && t < .92) {mrdKay(u, d, s); if (u.lk) kay(u.lk)}
-      else if (u.awake && (u.side == 'zed' || u.side == 'foe') && dist(u, P) < 420 && mrdC(u.x / T, u.y / T) != BOS)
+      else if (u.awake && (u.side == 'zed' || u.side == 'foe') && dist(u, P) < 420)
         G.avm ? pes.push(u): u.mrT = time + 25
   }
   /* AVM'de uzak kat durur: kovalayan, yolu kadar sonra merdivenin girdiği ucundan çıkar */
@@ -226,7 +216,6 @@ function mrdTik() {
   const px = P.x / T, pz = P.y / T, pc = mrdC(px, pz);
   if (!(MRK.yt > time && MRK.yt < time + 1)) {
     MRK.yt = time + .2;
-    if (G.avm) avBosTik();
     MRK.yk = G.mrd.some(s => {
       const k = mrdPk(s);
       return k >= 0 && Math.abs(px - k * s.dx - (s.x0 + s.x1) / 2) < 13 && Math.abs(pz - k * s.dz - (s.z0 + s.z1) / 2) < 15
@@ -240,11 +229,10 @@ function mrdTik() {
   for (const u of G.units) {
     if (u == P || u.hp <= 0 || u.hdf) continue;
     const c = mrdC(u.x / T, u.y / T);
-    if (c == BOS) continue;
     if (c) {
       /* merdivendeki, oyuncunun bulunduğu kattan görünür; ucundan çıkan o kata geçer */
       const s = G.mrd[c - 1 >> 1], k = c - 1 & 1, p = mrdPk(s), t = mrdT(s, k, u.y / T), z = u.y / T - k * s.dz;
-      let y = t < .08 && !(s.yr && p == 1) ? 0: t > .92 ? 1: p < 0 ? k: p;
+      let y = t < .08 ? 0: t > .92 ? 1: p < 0 ? k: p;
       if (y && (z < s.u0 || z >= s.u1)) y = 0;
       if (y != k) {
         mrdKay(u, y - k, s);
@@ -316,16 +304,14 @@ function mrdMan(m) {
 const MRV = [0, 0, 1e9, 0];
 function mrdYol(x, y, dx, dy) {
   const R = Math.max(30, reach({x, y}, dx, dy, 20 * T, 'me')), c0 = mrdC(x / T, y / T), h0 = mrdY(x / T, y / T);
-  let c = c0, boy = !!c0 && c0 != BOS, pz = y / T, ph = h0;
+  let c = c0, boy = !!c0, pz = y / T, ph = h0;
   MRV[0] = R;
-  MRV[1] = c0 == BOS ? h0: 0;
+  MRV[1] = 0;
   MRV[2] = 1e9;
   MRV[3] = 0;
   for (let i = 8; i <= R + 8; i += 8) {
     const X = (x + dx * i) / T, Z = (y + dy * i) / T, n = i > R ? 0: mrdC(X, Z);
     if (n != c) {
-      /* boşluğun tabanından atılan, balkonun altına girince biter */
-      if (c0 == BOS && !n) {MRV[0] = MRV[2] = i; return}
       if (c && boy) {
         /* izlenen merdivenden çıkış */
         const s = G.mrd[c - 1 >> 1], k = c - 1 & 1, t = mrdT(s, k, Z);
@@ -340,7 +326,7 @@ function mrdYol(x, y, dx, dy) {
           }
         return
       }
-      if (n && !c && n != BOS) {
+      if (n && !c) {
         const s = G.mrd[n - 1 >> 1], k = n - 1 & 1, t = mrdT(s, k, pz);
         boy = k ? t > 1: t < 0;
         if (!boy && !k && mrdY(X, Z) > 1) {MRV[0] = MRV[2] = i; MRV[3] = 1; return}
@@ -358,7 +344,7 @@ function mrdVar(x, y, dx, dy, kim) {
     if (u == kim || u.hp <= 0 || !hostile(kim ? kim.side: 'me', u.side)) continue;
     const X = u.x - x, Y = u.y - y, d = X * dx + Y * dy;
     if (d > 8 && d < L && d < 20 * T && Math.abs(X * dy - Y * dx) < u.r + 8 + d * .1 &&
-      (d < MRV[2] || mrdC(u.x / T, u.y / T) || mrdC(x / T, y / T) == BOS)) {
+      (d < MRV[2] || mrdC(u.x / T, u.y / T))) {
       L = d;
       h = mrdY(u.x / T, u.y / T);
       /* nişan alınan düşman, aynı doğrultuda başka yükseklikte duran yakındakine yeğlenir */
@@ -381,6 +367,8 @@ function mrdMer(s) {
   s.son = q[2] - o;
   s.crp = q[3]
 }
+/* AVM'nin 2. katındaki orta boşluk mu */
+const avBos = (x, z) => G.avm && avKt(z) == 2 && (avOd[2].g[z - AVY[2] | 0] || '')[x - AVX | 0] == '~' && Math.abs(x - AVX - 81) < 11;
 /* farenin gösterdiği yer: ışın basamaklara ya da zemine değdiği yerde durur (zeminden .8 yukarısı) */
 function mrdFare() {
   if (!G.mrd || !MRK.yk) return rc.ray.intersectPlane(aimPl, aimPt);
@@ -396,7 +384,7 @@ function mrdFare() {
   for (let y = 4.2; y > -3; y -= .08) {
     const n = (y - o.y) / d.y, x = o.x + d.x * n, z = o.z + d.z * n;
     if (x < 0 || z < 0 || x >= G.w || z >= G.h) continue;
-    if (y <= mrdY(x, z) + .8) return aimPt.set(x, y, z)
+    if (y <= (mrdC(x, z) ? mrdY(x, z): avBos(x, z) ? -3: 0) + .8) return aimPt.set(x, y, z)
   }
   return null
 }

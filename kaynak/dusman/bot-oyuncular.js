@@ -135,11 +135,8 @@ function ygKarar(u, t) {
 }
 /* ses: ayak sesine döner; silah sesinde kimi bakmaya gider, kimi uzaklaşır */
 function ygDuy(u, x, y, k, who, loud) {
-  /* AVM boşluğunda görünen botun aklı 1. kattadır */
-  const yk = u.bos && !bosW ? BOSD * T: 0;
-  y -= yk;
   if (!who || who.side == 'zed' || who.side == 'hay' || u.en && time - u.en.t < 4) return;
-  const d = Math.hypot(u.x - x, u.y - yk - y), j = 10 + 50 * k;
+  const d = Math.hypot(u.x - x, u.y - y), j = 10 + 50 * k;
   x += rnd(-j, j);
   y += rnd(-j, j);
   if (loud) {
@@ -171,7 +168,6 @@ function ygVur(u, d, by) {
       tut: rnd(.8, 1.6), kc: u.hp < 40 - u.agr * 15 ? 1: 0};
     u.sig = time + 2;
     u.cvn = 0;
-    if (u.bos && !bosW) u.en.y -= BOSD * T;
     u.cvr = u.gl = u.cb = u.hf = u.du = null;
     u.far.set(by, .9)
   }

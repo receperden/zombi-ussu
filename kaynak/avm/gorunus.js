@@ -286,7 +286,7 @@ function avm3(add0, add) {
       if (g[y][x] != '~') continue;
       /* basamaklı merdivenin korkuluğu kendi modelindedir */
       const mc = mrdC(AVX + x, AVY[L] + y);
-      if (mc && mc != BOS && !G.mrd[mc - 1 >> 1].yr) continue;
+      if (mc && !G.mrd[mc - 1 >> 1].yr) continue;
       for (const [a, b, r]of[[0, -1, 0], [0, 1, 0], [-1, 0, 1.5708], [1, 0, 1.5708]]) {
         const c = g[y + b][x + a];
         if (c == '~' || c == '#' || ac(x + a, y + b)) continue;

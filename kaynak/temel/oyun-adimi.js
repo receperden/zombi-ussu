@@ -161,7 +161,7 @@ function step(dt) {
     if (u != P && u.hp > 0 && !(P.down > 0 && u.type != 'raider' && G.kind == 'home' && dist(u, P) < 60) &&
       !(G.big && u.type != 'solo' && dist(u, P) > 1750)) {
       const a = u.ang;
-      u.bos ? avBotDus(u, dt): think(u, dt);
+      think(u, dt);
       if (a != null && u.side != 'hay' && u.ang != null) u.ang = wrapA(a + clamp(wrapA(u.ang - a), -9 * dt, 9 * dt))
     }
   }
