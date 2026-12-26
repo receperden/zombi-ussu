@@ -60,6 +60,7 @@ function hurt(u, d, o) {
   }
   const h0 = u.hp;
   u.hp -= u == P ? d - mv: o && o.ol ? u.hp: (d - mv) / (CANX[u.type] || 1);
+  if (u.hdf) u.hp = u.max;
   xpVur(u, h0, o);
   u.hit = .12;
   if (u != P && u.vl && u.hp <= 0) {

@@ -138,6 +138,7 @@ function step(dt) {
   for (const u of G.units) {
     if (u.hit > 0) u.hit -= dt;
     if (u.sw > 0) u.sw -= dt;
+    if (u.hdf) {hdfTik(u); continue}
     if (u != P && u.vl) {
       if (u.hp > 0) zStep(u, dt);
       continue

@@ -36,8 +36,22 @@ function mrdKur() {
   }
   P.x = MRG / 2 * T
 }
+/* ateş denemesi için ölmeyen, kıpırdamayan, vurmayan hedefler: [x, y]; üst basamak, orta basamak, alt kat zemini.
+   Bunlar dururken depoda başka zombi yoktur; eski hali için listeyi boşalt, `ayarlar.js` içinde depo z: 4 yap */
+const MRHD = [[1.45, 3.8], [1.45, 6.1], [3.4, 9.6]];
+function hdfTik(u) {
+  u.x = (u.hdf[0] + (mrdIc(...u.hdf) ? mrdKt(P.x) * MRX: 0)) * T;
+  u.y = u.hdf[1] * T;
+  u.hp = u.max;
+  u.vt = time;
+  u.vx = u.vy = 0;
+  u.kb = null;
+  u.ang = Math.atan2(P.x - u.x, P.y - u.y)
+}
 /* zombiler de iki katta aynı yerde başlar */
 function mrdHalk() {
+  for (const q of MRHD) unit('walker', q[0] * T, q[1] * T, 'zed', {hdf: q, sab: 1, awake: 1, aw: 1, ang: 0});
+  if (MRHD.length) return;
   const A = G.units.filter(u => u.side == 'zed');
   for (const u of A) {
     let x = u.x - mrdKt(u.x) * MRX * T;
