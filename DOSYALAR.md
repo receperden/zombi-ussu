@@ -149,7 +149,7 @@ Bütün yollar `kaynak/` klasörünün içindedir.
 | `ev-esyalari.js` | Sandık, kitaplık, radyo, pencere, tarla bitkileri |
 | `arastirma-masasi.js` | Araştırma masasının modeli |
 | `malzeme-tezgahi.js` | Malzeme tezgâhının modeli |
-| `balik-esyalari.js` | Olta, balık, şamandıra ve gölet modelleri |
+| `balik-esyalari.js` | Olta, balık ve şamandıra modelleri |
 | `kagit-presi.js` | Kağıt presi modeli: bisikletli merdane, dönen teker, geçen kağıt, ipe asılan kağıtlar |
 | `eritme-firini.js` | Eritme fırını (tuğla kubbe, `assets/firin.*`), ateşi, külçe ve cam modelleri |
 | `deri-esyalari.js` | Ham deri, tabaklama tezgâhı, deri çanta modelleri, deri kıyafetlerin boyası |
@@ -159,6 +159,7 @@ Bütün yollar `kaynak/` klasörünün içindedir.
 | `arabalar.js` | Araba modelleri |
 | `kan.js` | Kan izlerinin resmi: sıçrama, fışkırma, göl |
 | `yer-ve-ayak.js` | Yer karoları, ayak ve tezgâh parçaları |
+| `golet.js` | Gölet: dalgalı su, çamurlu kıyı, kaya ve otlar |
 
 ## Metro istasyonu (`metro/`)
 

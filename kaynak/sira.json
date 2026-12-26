@@ -96,6 +96,7 @@
  "karakter/karakter-cizimi.js",
  "model/arabalar.js",
  "model/yer-ve-ayak.js",
+ "model/golet.js",
  "model/eritme-firini.js",
  "model/kagit-presi.js",
  "model/kan.js",

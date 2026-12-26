@@ -1,5 +1,5 @@
-/* KONU: Olta, balık, şamandıra ve gölet modelleri */
-const GOLR = [3.1, 2.1], BLY = .16; /* göletin suyunun yarıçapı ve yüksekliği */
+/* KONU: Olta, balık ve şamandıra modelleri */
+const GOLR = [3.1, 2.1], BLY = .05; /* göletin suyunun yarıçapı ve yüksekliği; modeli model/golet.js'te */
 {
   const PI = Math.PI, balik = (q, x = 0, y = 0, z = 0) => {
     /* gövde +z yönünde uzanır */
@@ -58,28 +58,4 @@ const GOLR = [3.1, 2.1], BLY = .16; /* göletin suyunun yarıçapı ve yüksekli
   yap('oltaIp', q => q.k(.007, .007, 1, 0, 0, 0, '#e9e6da'), {cast: 0});
   LIB.dalga = [geoM(new THREE.RingGeometry(.47, .5, 26).rotateX(-PI / 2),
     MS({color: hx('#7fa3a8'), transparent: true, opacity: .3, depthWrite: false, roughness: 1}), {cast: 0, ro: 3})];
-  /* gölet: çamur kenar, taşlar, sazlar; su ayrı örgü */
-  yap('golet', q => {
-    const rn = TOH(4242), [A, B] = GOLR;
-    for (let i = 0; i < 40; i++) {
-      const a = i / 40 * 2 * PI, s = .3 + rn() * .22;
-      q.t(s, Math.cos(a) * (A + .12 + rn() * .2), .02, Math.sin(a) * (B + .12 + rn() * .2),
-        ['#5f5c55', '#6d6a61', '#524f48', '#656056'][rn() * 4 | 0], .55 + rn() * .3, 6, 4)
-    }
-    for (let k = 0; k < 4; k++) {
-      const a = [.5, 2.5, 3.7, 5.6][k];
-      for (let i = 0; i < 7; i++) {
-        const x = Math.cos(a) * (A - .35) + (rn() - .5) * .6, z = Math.sin(a) * (B - .3) + (rn() - .5) * .5,
-          h = .6 + rn() * .5, r = (rn() - .5) * .25;
-        q.k(.022, h, .012, x, .1 + h / 2, z, ['#5d7a35', '#6f8a3e', '#4d6a2d'][i % 3], rn() * 3, r, r);
-        if (i % 3 == 0) q.s(.026, .026, .14, x, .16 + h, z, '#5b3d26', 6)
-      }
-    }
-    for (let i = 0; i < 6; i++)
-      q.s(.16, .16, .012, (rn() - .5) * 3.6, BLY + .012, (rn() - .5) * 2, '#22401c', 9)
-  });
-  {
-    const g = new THREE.CircleGeometry(1, 36).rotateX(-PI / 2).scale(GOLR[0] + .1, 1, GOLR[1] + .1).translate(0, BLY, 0);
-    LIB.golet.push(geoM(g, MS({color: hx('#12292b'), roughness: .16, metalness: .1, envMapIntensity: .8}), {cast: 0}))
-  }
 }
