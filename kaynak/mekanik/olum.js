@@ -45,13 +45,14 @@ function die() {
     say('Yere düştün! Saldırganlar deponun bir kısmını alıp kaçıyor.', 5);
     return
   }
-  const n = pieces(), P0 = P.vur;
+  const n = pieces(), P0 = P.vur, xk = xpOl();
+  save();
   setTimeout(() => {
     S.bag.i = [];
     S.ef = {};
     S.hun = Math.max(S.hun, 45);
     S.thi = Math.max(S.thi, 45);
     home();
-    panel(`<h2>Öldün</h2><p>${P0?`Seni ${P0} öldürdü. `:''}${n?`Çantandaki her şey gitti.`:'Çantan boştu.'} Üstündeki silahlar, kıyafetler ve sandığın duruyor.</p><button class="hot" data-a="close">Evde uyan</button>`)
+    panel(`<h2>Öldün</h2><p>${P0?`Seni ${P0} öldürdü. `:''}${n?`Çantandaki her şey gitti.`:'Çantan boştu.'} Üstündeki silahlar, kıyafetler ve sandığın duruyor.${xk?` Yeteneklerin toplam ${xk} XP kaybetti, seviyen düşmedi.`:''}</p><button class="hot" data-a="close">Evde uyan</button>`)
   }, 900)
 }

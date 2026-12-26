@@ -34,6 +34,17 @@ function xpVer(k, n) {
     save()
   }
 }
+/* ölünce her yetenek, bulunduğu seviyenin gerektirdiği XP'nin %10'unu kaybeder; seviye düşmez. Kaybedilen toplamı döndürür */
+const XPOL = .1;
+function xpOl() {
+  let n = 0;
+  if (G.kind != 'sergi') for (const k in S.yt || {}) {
+    const q = S.yt[k], a = Math.min(q[1], yetXp(q[0]) * XPOL);
+    q[1] -= a;
+    n += a
+  }
+  return Math.round(n)
+}
 /* oyuncunun verdiği gerçek can kaybı kadar; tuzak ve dikenler sayılmaz */
 function xpVur(u, h0, o) {
   if (u == P || !o || (o.by || P) != P || o.t != 's' && o.t != 'm') return;
