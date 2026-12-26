@@ -122,7 +122,7 @@ function yap(ad, f, o = {}) {
       L.push([new THREE.CylinderGeometry(a, b, h, n), mt(x, y, z, 0, rx, rz), rk(c)]),
     t: (r, x, y, z, c, sy = 1, e = 10, b = 7) =>
       L.push([new THREE.SphereGeometry(r, e, b), mt(x, y, z).scale(new V3(1, sy, 1)), rk(c)]),
-    cam: (w, h, d, x, y, z, rx) => C.push([new THREE.BoxGeometry(w, h, d), mt(x, y, z, 0, rx)])});
+    cam: (w, h, d, x, y, z, rx, ry = 0) => C.push([new THREE.BoxGeometry(w, h, d), mt(x, y, z, ry, rx)])});
   LIB[ad] = [geoM(birles(L), mBoya, o)];
   if (C.length) LIB[ad].push(geoM(merge(C), mCamI, {cast: 0}))
 }

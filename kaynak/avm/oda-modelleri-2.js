@@ -74,7 +74,8 @@ function odaModel2() {
       const a = j * PI / 4 + PI / 8;
       q.k(.74, .8, .3, Math.sin(a) * .74, .4, Math.cos(a) * .74, AH2, a);
       q.k(.76, .05, .34, Math.sin(a) * .74, .82, Math.cos(a) * .74, '#c9a13a', a);
-      q.cam(.001, .001, .001, 0, .8, 0);
+      /* cam vitrinin sekiz kenarına uyar */
+      q.cam(.7, .24, .012, Math.sin(a) * .87, .965, Math.cos(a) * .87, 0, a);
       q.k(.6, .02, .26, Math.sin(a) * .74, .85, Math.cos(a) * .74, '#6a1f2c', a);
       for (let k = 0; k < 4; k++)
         q.s(.022, .022, .02, Math.sin(a) * .74 + Math.cos(a) * (-.21 + k * .14), .87,
@@ -92,7 +93,6 @@ function odaModel2() {
           Math.cos(a) * .16 + Math.cos(b) * .095, '#e0c060')
       }
     }
-    q.cam(1.5, .26, 1.5, 0, 1, 0)
   });
   yap('kasaD', q => {
     q.k(.94, 1.4, .7, 0, .72, 0, '#3b444a');
