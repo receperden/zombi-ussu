@@ -90,7 +90,20 @@ function icDuvar(b, sk) {
         tepe(x + BR[i], y + BR[j], x + BR[i + 1], y + BR[j + 1], YUK, C);
         for (const [a, d]of DIR.map(q => [q[0], q[1]])) {
           const ni = i + a, nj = j + d;
-          if (dolu(ni, nj)) continue;
+          if (dolu(ni, nj)) {
+            /* birleşme yeri: bitişik parça öbür yöne bağlı alçalıp bunu açıkta bırakabilir, üst yarısına yüz konur */
+            const o2 = ni != 1 ? 0: nj != 1 ? 1: yat ? 0: 1;
+            if (o2 == o || a < 0 || d < 0) continue;
+            const X = i - 1 || a, Z = j - 1 || d;
+            let r2 = -1;
+            for (const [p, q]of a ? [[X, -1], [X, 1], [-X, -1], [-X, 1]]: [[-1, Z], [1, Z], [-1, -Z], [1, -Z]])
+              if ((r2 = od2(x + p, y + q)) >= 0) break;
+            const ux = a ? BR[i + 1]: BR[i], uz = d ? BR[j + 1]: BR[j], vx = a ? ux: BR[i + 1], vz = d ? uz: BR[j + 1],
+              [mu, cu] = r2 < 0 ? ['siva', hx('#8f8a7e')]: gorR(r2, 1);
+            yuz(mu, cu, x + ux, y + uz, x + vx, y + vz, ALC, YUK - .1, a, d, C);
+            yuz('boya', r2 < 0 ? cu: gorR(r2, 3)[1], x + ux, y + uz, x + vx, y + vz, YUK - .1, YUK, a, d, C);
+            continue
+          }
           if (ni < 0 || ni > 2 || nj < 0 || nj > 2) {
             if ('#=!'.includes(ch(x + a, y + d)) && ch(x + a, y + d) != '!' && ch(x + a, y + d) != '=') continue
           }
