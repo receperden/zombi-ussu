@@ -150,7 +150,7 @@ function ekMasa(e, x, z, ht) {
     if (h) {
       put('tava', X, 0, Z, r);
       const k = e.oc.k, s = .13;
-      if (k != 'corba')
+      if (k != 'corba' && LIB['i_' + k]) /* suyun modeli yok, yalnız tava görünür */
         put('i_' + k, X + Math.cos(r) * .2 + Math.sin(r) * .05, .758, Z - Math.sin(r) * .2 + Math.cos(r) * .05, r,
           s, s, s)
     }
