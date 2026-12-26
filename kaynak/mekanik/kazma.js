@@ -1,11 +1,13 @@
-/* KONU: Kazmalar: bakır, demir ve altın; hızları, fazladan çıkardıkları, eşya bilgileri */
-/* hz: vuruş hızı çarpanı, ek: kaya bitince fazladan taş (madende yarısı). Sıra kötüden iyiye; çantadaki en iyisi kendiliğinden kullanılır */
-const KZM = {pickaxe: {hz: 1, ek: 0}, bkazma: {hz: 1.15, ek: 2}, dkazma: {hz: 1.3, ek: 4}, akazma: {hz: 1.5, ek: 6}}, KZL = Object.keys(KZM),
-  kzmEn = () => KZL.filter(hasTool).pop() || 'pickaxe';
-[['bkazma', 'Bakır kazma', 18, 2.6, 260, .32], ['dkazma', 'Demir kazma', 20, 2.8, 420, .28], ['akazma', 'Altın kazma', 22, 3, 1900, .24]].forEach(([k, n, d, kg, v, as]) => {
-  IT[k] = {n, w: 2, h: 3, s: 1, kg, v, d: `${d} hasar, taşı daha hızlı kırar ve daha çok çıkarır`, eq: 'm'};
+/* KONU: Kazmalar: bakır, demir ve altın; hangi madeni hangi kazmanın kırabildiği */
+/* Kazmalar güç vermez: hız, hasar ve çıkan miktar hepsinde aynıdır. Sıra kötüden iyiye; çantadaki en iyisi kendiliğinden kullanılır.
+   Bir maden kendi kazmasını (MINR[..].kz) ya da daha iyisini ister, sıradan taşı hepsi kırar */
+const KZL = ['pickaxe', 'bkazma', 'dkazma', 'akazma'], kzmEn = () => KZL.filter(hasTool).pop() || 'pickaxe',
+  kzGer = e => e.t == 'ore' ? MINR[e.mn || 'demir'].kz: 'pickaxe', kzYet = e => KZL.indexOf(kzmEn()) >= KZL.indexOf(kzGer(e));
+[['bkazma', 'Bakır kazma', 2.6, 260, 'Bakır madenini kırar'], ['dkazma', 'Demir kazma', 2.8, 420, 'Bakır ve demir madenini kırar'],
+  ['akazma', 'Altın kazma', 3, 700, 'Bütün madenleri kırar']].forEach(([k, n, kg, v, d]) => {
+  IT[k] = {n, w: 2, h: 3, s: 1, kg, v, d, eq: 'm'};
   MEL.push(k);
-  MELEE.push({n, d, g: 2});
-  KF.push(.3);
-  MAS.push(as)
+  MELEE.push({n, d: MELEE[3].d, g: 2});
+  KF.push(KF[3]);
+  MAS.push(MAS[3])
 });

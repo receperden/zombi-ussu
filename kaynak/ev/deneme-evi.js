@@ -89,7 +89,24 @@ function devMal() {
   });
   return az
 }
+/* kazmaları denemek için evin sağında bakır, demir ve altın kayası; "Malzeme ver" kırılanları geri getirir */
+const DVMD = [['bronz', 35, 27], ['demir', 38, 27], ['altin', 41, 27]];
+function devMaden() {
+  for (const [mn, x, y]of DVMD) {
+    const e = at(x, y);
+    if (e && (!e.nat || e.of)) continue;
+    if (e && e.t == 'ore') {e.n = 4; continue}
+    set(x, y, null);
+    Object.assign(nat(x, y, 'ore', 4), {mn});
+    for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) {
+      const q = at(x + a, y + b);
+      if (q && q != at(x, y) && q.nat && !q.of) set(x + a, y + b, null)
+    }
+  }
+  G.field = null
+}
 function devVer() {
+  devMaden();
   const n = devMal();
   save();
   hud();

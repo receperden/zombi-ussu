@@ -283,7 +283,7 @@ function unit3(u, dead = 0) {
     }
     const SW = me && P.toolT > 0 && SWK[u.swk], SG = SW ? SW.k: SWING,
       SD = me && !SW && !useGun && MELEE[S.melee].an || u.mel && MELEE[MEL.indexOf(u.mel)].an || .42,
-      TE = H1 && H1 != HOLD.bat, sd = SW ? SW.d * (u.weak ? 1.45: 1) / (u.hz || 1): SD;
+      TE = H1 && H1 != HOLD.bat, sd = SW ? SW.d * (u.weak ? 1.45: 1): SD;
     let sharp = 11;
     if (gun && A.snp) {sharp = 1e3; A.snp = 0}
     if (!gun && A.sw < sd && !dead && !act) {

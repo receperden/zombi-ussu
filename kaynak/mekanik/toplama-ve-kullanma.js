@@ -15,10 +15,19 @@ function chopAt(b) {
     }
     return
   }
+  if (!tr && !kzYet(b)) {
+    P.auto = null;
+    P.cd = .5;
+    if (!(P.nag > time)) {
+      P.nag = time + 2.5;
+      snd('olmaz');
+      say(`Kazman bu madene yetmiyor. En az ${IT[kzGer(b)].n.toLocaleLowerCase('tr')} gerek.`, 3)
+    }
+    return
+  }
   const s = SWK[tr ? 'chop': 'mine'];
   P.weak = P.tired ? 1: 0;
-  P.hz = tr ? 1: KZM[k].hz;
-  const d = s.d * (P.weak ? 1.45: 1) / P.hz;
+  const d = s.d * (P.weak ? 1.45: 1);
   P.cd = d + .04;
   P.sw = P.sw > .1 ? P.sw + .05: .2;
   P.swk = tr ? 'chop': 'mine';
@@ -50,7 +59,7 @@ function chopHit(b) {
   puff(tr ? cx(b): hx, (tr ? cy(b): hy) - 14, tr ? '#5f7f3a': or ? mr.renk: '#ffd98a', tr ? 4: or ? 6: 3);
   if (!calm) shake = Math.max(shake, tr ? 1.5: 2.5);
   if (!gain(k, 1, cx(b), cy(b) - 34)) {P.auto = null; return }
-  const yk = tr ? 'odun': 'maden', [yv, yt] = yetK(yk), ke = tr ? 0: KZM[toolOf(b)].ek, me = yt - 3 - yv + ke / 2;
+  const yk = tr ? 'odun': 'maden', [yv, yt] = yetK(yk), me = yt - 3 - yv;
   xpVer(yk, YTX.vurus);
   b.n -= 4 / yv;
   if (b.n > .05) return;
@@ -59,13 +68,13 @@ function chopHit(b) {
   G.field = null;
   P.auto = null;
   if (or) {gain(mk, mr.son + (mr.az ? 0: me), cx(b), cy(b) - 52); gain('stone', 3 + (mr.az ? me: 0), cx(b), cy(b) - 70)} else {
-    gain(k, yt - yv + ke, cx(b), cy(b) - 52);
+    gain(k, yt - yv, cx(b), cy(b) - 52);
     if (b.t == 'tree') {
       const n = give('dal', 3);
       if (n) float(cx(b), cy(b) - 70, `+${n} dal`)
     }
   }
-  if (G.kind == 'home') {(S.gone = S.gone || []).push([b.x, b.y, NT.indexOf(b.t)]); save()}
+  if (G.kind == 'home' && !or) {(S.gone = S.gone || []).push([b.x, b.y, NT.indexOf(b.t)]); save()}
   snd(tr ? 'catir': 'task', mid(b));
   if (tr) {
     G.fx.push({k: 'tree', x: b.x, y: b.y, v: b.v, a, l: 3.6});

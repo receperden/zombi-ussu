@@ -58,6 +58,7 @@ function scene(kind, arg) {
       if (n) S.stash.wood += n;
       delete S.rf
     }
+    if (S.dev) devMaden();
     toHome()
   }
   if (kind == 'city') cityPlan();

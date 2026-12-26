@@ -74,7 +74,7 @@ Bütün yollar `kaynak/` klasörünün içindedir.
 | `toplama-ve-kullanma.js` | Ağaç ve kaya kırma, vurma, arama, kullan düğmesi |
 | `balik.js` | Balık tutma: oltayı at, şamandıra batınca çek, dengeyi tut |
 | `deri.js` | Deri: ham deri, tabaklama tezgâhı, deri kıyafet ve çanta, sergide giyip deneme. `DERI` anahtarı `ayarlar.js` içinde |
-| `kazma.js` | Bakır, demir, altın kazma: hız, fazladan taş, eşya bilgisi |
+| `kazma.js` | Bakır, demir, altın kazma: hangi kazma hangi madeni kırar |
 | `zirh.js` | Kurşun geçirmez zırhın dört seviyesi (25, 50, 75, 100 mavi), mavi bar ve tamir bedeli |
 | `maden.js` | Mineraller (bakır, demir, altın) ve haritadaki yerleri (`MINS`, şimdilik boş) |
 | `yetenek.js` | Seviye sistemi: altı yetenek, XP, her seviyenin kazancı |
