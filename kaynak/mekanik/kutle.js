@@ -114,6 +114,9 @@ const gorE = (X, Y) => {
   if (G.kg && G.kg[i]) return !!kutVar(G.kt[i], X / T, Y / T, KGOR) || !!e && !e.km && wallB(e);
   return !!e && !e.km && wallB(e)
 };
+/* oyuncunun gözü: evindeki düz duvar ve kapalı kapı da keser; pencere ve açılmış kapı kesmez */
+const evDuv = e => !!e && !e.nat && !e.pn && (e.t == 'wall' || e.t == 'door' && (e.o || 0) < .4),
+  gorP = (X, Y) => gorE(X, Y) || G.kind == 'home' && evDuv(at(X / T | 0, Y / T | 0));
 /* harita çizime hazır olunca bir kez: kendi karesinde duran eşyalar cell3'ten, serbest duranlar G.deco'dan */
 function kutHazir() {
   G.kt = G.kg = null;

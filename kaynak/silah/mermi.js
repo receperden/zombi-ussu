@@ -69,14 +69,14 @@ const see = (a, b, side, hi) => {
   const L = dist(a, b) || 1;
   return reach(a, (b.x - a.x) / L, (b.y - a.y) / L, L - 8, side, hi) >= L - 8
 };
-/* bakış: önde geniş açı, arkada bir metre; duvarın ardı görünmez. Kendi duvarın engel sayılmaz */
+/* bakış: önde geniş açı, arkada bir metre; duvarın ardı görünmez */
 const BAK = 1.1,
   MET = 36, fresh1 = () => mouse.t != null && time - mouse.t < 4,
   wallB = e => !!e && (e.t == 'brick' || e.yk || (e.t == 'wall' || e.t == 'door') && e.side != 'me'),
-  los = (a, b) => {
+  los = (a, b, g = gorE) => {
   const L = dist(a, b), n = Math.ceil(L / 10);
   for (let i = 1; i < n; i++)
-    if (gorE(a.x + (b.x - a.x) * i / n, a.y + (b.y - a.y) * i / n)) return false;
+    if (g(a.x + (b.x - a.x) * i / n, a.y + (b.y - a.y) * i / n)) return false;
   return true
 };
 function sees(u) {
@@ -84,7 +84,7 @@ function sees(u) {
   const d = dist(P, u);
   if (d < MET + u.r) return true;
   return Math.abs(wrapA(Math.atan2(u.x - P.x, u.y - P.y) - (P.va || 0))) - Math.asin(Math.min(1, u.r / d)) < BAK &&
-    los(P, u)
+    los(P, u, gorP)
 }
 function mouseG() {
   rc.setFromCamera({x: mouse.x / W * 2 - 1, y: 1 - mouse.y / H * 2}, eye);

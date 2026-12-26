@@ -55,13 +55,13 @@ function sight(dt) {
     let d = 0, top = 0, kut = 0;
     while (d < 19 * T) {
       d += 9;
-      if (gorE(P.x + x * d, P.y + y * d)) {
-        for (d -= 8; !gorE(P.x + x * d, P.y + y * d);) d++;
+      if (gorP(P.x + x * d, P.y + y * d)) {
+        for (d -= 8; !gorP(P.x + x * d, P.y + y * d);) d++;
         const hx2 = P.x + x * d, hy = P.y + y * d, K = kutAt(hx2, hy), B = K && kutVar(K, hx2 / T, hy / T, KGOR);
         /* araç ve büyük eşya: gövdesi bütün görünür, karanlık arkasında başlar */
         if (B) {
           const d0 = d;
-          while (d < d0 + 10 * T && gorE(P.x + x * (d + 5), P.y + y * (d + 5))) d += 5;
+          while (d < d0 + 10 * T && gorP(P.x + x * (d + 5), P.y + y * (d + 5))) d += 5;
           top = B.h;
           kut = 1;
           break
@@ -70,6 +70,7 @@ function sight(dt) {
           const e = at(hx2 / T | 0, hy / T | 0), k = skins.find(k => inR(k.b, hx2 / T, hy / T));
           top = e && e.yk ? 2.8: k ? k.o > .5 ? k.b.H + .5: icBoy(k.b, hx2 / T, hy / T): e && e.sk ? 2.35: 1.35
         }
+        else if (G.kind == 'home') top = 1.38;
         d += T * .7;
         break
       }
