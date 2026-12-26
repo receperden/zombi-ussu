@@ -2274,6 +2274,7 @@ p{
   color:#a3a191
 }
 .dg.sec{
+  display:grid;
   outline:3px solid #fff;
   outline-offset:1px
 }

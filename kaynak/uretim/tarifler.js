@@ -3,6 +3,9 @@
 /* k: eşya, c: malzeme, n: kaç tane çıkar, x: yanında gelen mermi, t: hangi sekmede */
 const REC = [{k: 'axe', t: 0, c: {wood: 8, stone: 5}, s: 'Ağaç devirmek için şart.'},
   {k: 'pickaxe', t: 0, c: {wood: 8, metal: 6}, s: 'Taşı parçalayan ağır demir uç.'},
+  {k: 'bkazma', t: 0, c: {kalas: 2, kbronz: 5}, s: 'Turuncu ucu taşa daha çabuk işler.'},
+  {k: 'dkazma', t: 0, c: {kalas: 2, kdemir: 7}, s: 'Ağır demir uç, kayayı kolay yarar.'},
+  {k: 'akazma', t: 0, c: {kalas: 2, kaltin: 3}, s: 'Parıl parıl. En hızlısı bu.'},
   {k: 'olta', t: 0, c: {dal: 3, ip: 1}, s: 'Su kenarında sabırla beklersin, akşama balık var.'},
   {k: 'knife', t: 0, c: {metal: 4, bant: 1}, s: 'Hızlı ve sessiz. Arkadan yaklaşana göre.'},
   {k: 'bbat', t: 0, c: {kalas: 2, tutkal: 1}, s: 'Sert ağaçtan, vurduğunu geri savurur.'},
@@ -74,7 +77,7 @@ const REC = [{k: 'axe', t: 0, c: {wood: 8, stone: 5}, s: 'Ağaç devirmek için 
 }
 const BTB = () => bench && bench.mz ? [4]: [0, 1, 7, 2, 3, 5, 6],
   RTAB = ['Yakın dövüş', 'Ateşli', 'Giyim', 'Sağlık', 'Malzeme', 'Eklenti', 'Silah ve tamir', 'Tuzak'],
-  RANK = ['pan', 'knife', 'axe', 'bbat', 'crowbar', 'machete', 'bat', 'sledge', 'pack0', 'pack1', 'packd', 'pack2', ...KZS];
+  RANK = [...KZL, 'pan', 'knife', 'axe', 'bbat', 'crowbar', 'machete', 'bat', 'sledge', 'pack0', 'pack1', 'packd', 'pack2', ...KZS];
 const STAT = {olta: () => [['Balık', 'tutar']], axe: () => [['+' + MELEE[1].d, 'Hasar'], ['Ağaç', 'keser']],
   pickaxe: () => [['+' + MELEE[3].d, 'Hasar'], ['Taş', 'kırar']], bat: () => [['+' + MELEE[2].d, 'Hasar']],
   pistol: () =>
@@ -126,6 +129,7 @@ STAT.tufek = () => [['+12', 'Mermi']];
   e('lazer', ['+12', 'Kullanım'], ['+5', 'İsabet'])
 }
 for (const k of['helmet', 'pants', 'ceket', 'deldiven', 'cizme']) STAT[k] = () => [['%' + Math.round(IT[k].ar * 100), 'Daha az hasar']];
+for (const k of KZL.slice(1)) STAT[k] = () => [['+' + IT[k].d.split(' ')[0], 'Hasar'], ['+%' + Math.round(KZM[k].hz * 100 - 100), 'Kırma hızı'], ['+' + KZM[k].ek, 'Kaya başına taş']];
 for (const k of KZS) STAT[k] = () => [['+' + IT[k].zr, 'Mavi zırh'], [IT[k].sv + '/4', 'Seviye']];
 PACK.forEach((k, i) => STAT[k] = () => [[[28, 35, 49, 42][i], 'Kare'], [CAP[i] + ' kg', 'Taşıma']]);
 const inSlot = k => Object.values(S.eq).filter(q => q == k).length;

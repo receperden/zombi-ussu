@@ -2,7 +2,7 @@
 /* ---- eşya sergisi: geniş asfalt yolda bütün dekorlar ---- */
 /* yeni eklenen her şey önce SON EKLENENLER bölümüne konur. sg_ ile başlayanlar sergiParca içinde kurulur */
 const SERGI = [["SON EKLENENLER",
-  [["sg_bronz", "Bakır kayası"], ["sg_demir", "Demir kayası"], ["sg_altin", "Altın kayası"], ["sg_ibronz", "Ham bakır"],
+  [["sg_bkazma", "Bakır kazma"], ["sg_dkazma", "Demir kazma"], ["sg_akazma", "Altın kazma"], ["sg_bronz", "Bakır kayası"], ["sg_demir", "Demir kayası"], ["sg_altin", "Altın kayası"], ["sg_ibronz", "Ham bakır"],
     ["sg_idemir", "Ham demir"], ["sg_ialtin", "Ham altın"], ["sg_sera", "Mor yaprak serası"], ["sg_tarla", "Mor yaprak tarlası"],
     ["sg_mor", "Mor yaprak bitkisi"], ["sg_imor", "Mor yaprak"], ["sg_tmor", "Mor yaprak tohumu"],
     ["golet", "Balık göleti (dene)"], ["sg_olta", "Olta"], ["sg_balik", "Çiğ balık"],
@@ -204,6 +204,7 @@ function sergiParca() {
   kur('sg_ceket', [['dAski'], ['ceket']]);
   kur('sg_deldiven', [['dKutu'], ['deldiven', 0, .51, 0, 0, 1.5]]);
   kur('sg_cizme', [['dKutu'], ['cizme', 0, .5]]);
+  for (const k of KZL.slice(1)) kur('sg_' + k, [['i_' + k, 0, 0, 0, .5, 1.5]]);
   for (const k of KZS) kur('sg_' + k, [['dAski'], [k, 0, .98]]);
   kur('sg_packd', [['dKutu'], ['i_packd', 0, .72]]);
   kur('sg_tmor', [['i_tmor', 0, 0, 0, .28, .7]])
@@ -260,7 +261,7 @@ function sergiKur() {
       for (let b = Math.floor(q.y - q.d / 2 + .2); b < q.y + q.d / 2 - .2; b++) blk(a, b, 1)
   }
   G.gol = null;
-  G.dny = it.filter(q => IT[q.k.slice(3)] && IT[q.k.slice(3)].eq && q.k != 'sg_olta').map(q => ({t: 'dene', k: q.k.slice(3), x: q.x * T, y: q.y * T}));
+  G.dny = it.filter(q => IT[q.k.slice(3)] && IT[q.k.slice(3)].eq && IT[q.k.slice(3)].eq != 'm' && q.k != 'sg_olta').map(q => ({t: 'dene', k: q.k.slice(3), x: q.x * T, y: q.y * T}));
   for (const q of it) if (q.k == 'golet') {
     q.yy = .04;
     golKoy((q.x - q.cx) * T, (q.y - q.cz) * T, GOLR[0] * T, GOLR[1] * T, q.yy)

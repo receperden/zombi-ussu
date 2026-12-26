@@ -444,7 +444,7 @@ function buildBench() {
     packd: [-PI / 2, PI, 0, .5, .38], olta: [-PI / 2, PI / 2, 0, .8], shotgun: [-PI / 2, PI / 2, 0, .7], sniper: [-PI / 2, PI / 2, 0, .74],
     rifle: [-PI / 2, PI / 2, 0, .68], knife: [-PI / 2, PI / 2, 0, .34], machete: [-PI / 2, PI / 2, 0, .56],
     bbat: [-PI / 2, PI / 2, 0, .62], crowbar: [-PI / 2, PI / 2, 0, .58], sledge: [-PI / 2, PI / 2, 0, .56],
-    pan: [0, PI / 2, 0, .5], axe: [-PI / 2, PI / 2, 0, .56], pickaxe: [-PI / 2, PI / 2, 0, .5, .36],
+    pan: [0, PI / 2, 0, .5], axe: [-PI / 2, PI / 2, 0, .56], pickaxe: [-PI / 2, PI / 2, 0, .41, .36], bkazma: [-PI / 2, PI / 2, 0, .41, .36], dkazma: [-PI / 2, PI / 2, 0, .41, .36], akazma: [-PI / 2, PI / 2, 0, .41, .36],
     bat: [-PI / 2, PI / 2, 0, .62], pistol: [-PI / 2, PI / 2, 0, .36], susturucu: [-PI / 2, PI / 2, 0, .3],
     agizlik: [-PI / 2, PI / 2, 0, .2], uzsarjor: [-PI / 2, PI / 2, 0, .3], nokta: [0, 2.2, 0, .22],
     durbun: [-PI / 2, PI / 2, 0, .36], tutamak: [-PI / 2, PI / 2, 0, .24, .24], lazer: [0, 2.2, 0, .22],

@@ -101,10 +101,11 @@ const pbr = async(n, rep, o = {}) => {
   const [a, b] = await Promise.all([tex(n + '_d.jpg', 1, rep), tex(n + '_n.jpg', 0, rep)]);
   return new THREE.MeshStandardMaterial({map: a, normalMap: b, roughness: .9, ...o})
 };
-const sehirG = [glb('cephe.glb'), glb('esya.glb')], otoG = glb('otomat.glb'), degG = glb('degis3.glb'), firG = glb('firin.glb');
+const sehirG = [glb('cephe.glb'), glb('esya.glb')], otoG = glb('otomat.glb'), degG = glb('degis3.glb'), firG = glb('firin.glb'), kazG = glb('kazma.glb');
 otoG.catch(() => {});
 degG.catch(() => {});
 firG.catch(() => {});
+kazG.catch(() => {});
 const [gKit, gProp, mWall, mCorr, mPlank, mFloor, mBark, mRust, mConc, mTile, tLeaf, tMud, tAsph, tFir, gGun,
   binAnim,
   ...binChars] = await Promise.all([glb('kit.glb'), glb('prop.glb'), pbr('damaged_plaster', .75),
