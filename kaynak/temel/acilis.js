@@ -263,6 +263,7 @@ async function start(d) {
   await Promise.race([ikonR.decode().catch(() => {}), new Promise(k => setTimeout(k, 6000))]);
   try {await ikonKes()} catch(e) {console.warn('ikon', e)}
   try {kazmaKur(index(await kazG))} catch(e) {console.warn('kazma', e)}
+  try {madenModel(index(await madG))} catch(e) {console.warn('maden', e)}
   try {evIkon()} catch(e) {console.warn('ikon2', e)}
   try {degisKur(index(await degG))} catch(e) {console.warn('degis', e)}
   try {firinKur(index(await firG))} catch(e) {console.warn('firin', e)}

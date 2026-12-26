@@ -101,6 +101,7 @@
  "model/golet.js",
  "model/eritme-firini.js",
  "model/kazma.js",
+ "model/maden.js",
  "model/kagit-presi.js",
  "model/kan.js",
  "cizim/kareler.js",
