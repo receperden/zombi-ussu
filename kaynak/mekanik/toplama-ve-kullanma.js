@@ -235,7 +235,6 @@ function use() {
   if (e.t == 'malz') return openBench(1);
   if (e.t == 'lamba' && !e.nat) return lamAc(e);
   if (e.t == 'ocak' && !e.nat) return ocKul(e);
-  if (e.t == 'tabak' && !e.nat) return tbKul(e);
   if (ERM[e.t] && !e.nat) return erKul(e.of || e);
   if (e.t == 'kumes') return yumAl(e.of || e);
   if (e.t == 'varil' && sebDol(e) < YUD)

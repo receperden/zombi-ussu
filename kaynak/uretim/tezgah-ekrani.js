@@ -67,6 +67,15 @@ function layBench() {
   bench.free = port ? {x: 0, y: tp, w, h: inf.top - tp}: {x: li.right, y: tp, w: inf.left - li.right, h: h - tp};
   if (bench.t == MODT) modCiz()
 }
+/* masa: malzemeler solda, ortada ok, çıkan eşya sağda (MSX). 3'ten çok malzeme iki sütuna dizilir: [x, z] */
+const MSX = .34, masaYer = n => {
+  const a = n > 3 ? Math.ceil(n / 2): n, l = [];
+  for (let i = 0; i < n; i++) {
+    const s = i < a ? 0: 1, m = s ? n - a: a, j = s ? i - a: i;
+    l.push([n > 3 ? s ? -.24: -.48: -.36, m < 2 ? 0: m < 3 ? j * .34 - .17: j * .29 - .3])
+  }
+  return l
+};
 function drawBench() {
   $('bek').hidden = bench.t != MODT;
   $('bench').classList.toggle('modk', bench.t == MODT);
@@ -82,8 +91,9 @@ function drawBench() {
   }).join('') + '</div>';
   const kg = (IT[r.k].kg * (r.n || 1)).toFixed(2).replace(/0$/, '').replace('.', ',');
   $('bi').innerHTML = `<h3>${IT[r.k].n}${r.n?` ×${r.n}`:''}</h3><div class="bb"><p>${r.s}</p><div class="st">${STAT[r.k]().map(([a,b])=>`<div><b>${a}</b> ${b}</div>`).join('')}</div><div class="nd">${Object.entries(r.c).map(([k,n])=>`<div class="${total(k)>=n||!S.mal?'':'low'}">${icon(k)}<span>${IT[k].n}</span><b>${total(k)}/${n}</b></div>`).join('')}</div><button id="bgo" class="hot" ${ok&&!bench.an?'':'disabled'}>${bench.an?'Yapılıyor…':kl?'Kilitli':ok?'Üret':'Malzeme yetmiyor'}</button>${kl?'<p class="klp">Araştırma masasında açılır</p>':''}</div><footer><span>Sende ${own(r.k)} var</span><span>${kg} kg</span></footer>`;
+  const cok = Object.keys(r.c).length;
   $('btags').innerHTML = Object.entries(r.c).map(([k, n]) =>
-    `<b class="${total(k)>=n||!S.mal?'':'low'}">${n} ${IT[k].n.toLocaleLowerCase('tr')}</b>`).join('');
+    `<b class="${total(k)>=n||!S.mal?'':'low'}">${n}${cok > 3 ? '': ' ' + IT[k].n.toLocaleLowerCase('tr')}</b>`).join('') + '<i class="eok"></i>';
   const s = B3.spotI;
   s.clear();
   s.add(B3.model(r.k));
@@ -92,7 +102,8 @@ function drawBench() {
     const k = Object.keys(r.c)[i];
     if (k) g.add(B3.pile(k))
   });
-  bench.one = Object.keys(r.c).length == 1
+  bench.yr = masaYer(cok);
+  bench.sc = Math.min(1, .46 / (B3.model(r.k).userData.w || .46))
 }
 function pickRec(k) {
   if (!bench || bench.an || bench.k == k) return;
@@ -166,7 +177,9 @@ function benchDraw() {
   be.updateMatrixWorld();
   bench.in = calm ? 1: Math.min(1, bench.in + dt * 3.4);
   const q = ease(bench.in);
-  let y = .009 + (1 - q) * .16, s = .86 + .14 * q;
+  const X0 = bench.t == MODT ? 0: MSX;
+  let y = .009 + (1 - q) * .16, s = (.86 + .14 * q) * (X0 ? bench.sc: 1);
+  spotI.position.x = X0;
   if (bench.pop > 0) {
     bench.pop = Math.max(0, bench.pop - dt * 1.7);
     const p = 1 - bench.pop;
@@ -189,10 +202,10 @@ function benchDraw() {
         snd((c.cloth || 0) >= (c.metal || 0) && c.cloth ? 'makas': (c.metal || 0) > (c.wood || 0) ? 'orsd': 'cekic')
       }
     }
-    ham.position.set(.27, .055 + sw * .06 + (B3.model(bench.k).userData.h || 0), -.02);
+    ham.position.set(X0 + .27, .055 + sw * .06 + (B3.model(bench.k).userData.h || 0), -.02);
     ham.rotation.set(Math.PI / 2, Math.PI * .86, .1 + sw * .85, 'YZX');
     chips.visible = b > .5;
-    chips.position.set(0, .03 + Math.sin(hit * Math.PI) * .07, -.07);
+    chips.position.set(X0, .03 + Math.sin(hit * Math.PI) * .07, -.07);
     chips.scale.setScalar(.5 + hit * 1.3);
     y += sw < .12 ? -.004: 0;
     if (a >= 1) {chips.visible = false; done()}
@@ -202,17 +215,24 @@ function benchDraw() {
   spotI.scale.setScalar(s);
   const tags = [...$('btags').children];
   M2.forEach((g, i) => {
-    const x0 = bench.one ? 0: i ? .27: -.27, z0 = .235;
-    g.position.x = lerp(x0, 0, near0);
+    const yr = bench.yr && bench.yr[i];
+    if (!yr || bench.t == MODT) return;
+    const [x0, z0] = yr;
+    g.position.x = lerp(x0, X0, near0);
     g.position.z = lerp(z0, -.05, near0);
-    g.scale.setScalar(Math.max(.001, (1 - near0 * .95) * (.6 + .4 * q)));
+    g.scale.setScalar(Math.max(.001, (1 - near0 * .95) * (.6 + .4 * q) * (bench.yr.length > 2 ? .72: 1)));
     const e = tags[i];
     if (e) {
-      scr.set(x0, 0, z0 + .095).project(be);
+      scr.set(x0, 0, z0 + (bench.yr.length > 2 ? .055: .095)).project(be);
       e.style.transform = `translate(-50%,0) translate(${(scr.x+1)/2*W}px,${(1-scr.y)/2*H}px)`;
       e.style.opacity = bench.an ? 0: q
     }
   });
+  const ok = $('btags').lastElementChild;
+  if (ok && ok.className) {
+    scr.set(-.03 - (bench.yr.length < 4 ? .02: .01), 0, 0).project(be);
+    ok.style.transform = `translate(-50%,-50%) translate(${(scr.x+1)/2*W}px,${(1-scr.y)/2*H}px)`
+  }
   U.uP.value.z = -99;
   const p = comp.passes[0];
   p.scene = bs;

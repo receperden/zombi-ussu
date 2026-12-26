@@ -1,20 +1,23 @@
 /* KONU: Zamanla iş gören makineler: eritme fırını ve kağıt presi; ortak pencereleri */
 /* ERM: makine: {ad, bas: düğme, is: çalışırken, kul: yanındaki düğme, hz: bitince, yak: her seferinde gider, T: tarifler}
    T: çıkan eşya: {g: giren, o: bir tane için kaç giren, s: tanesi kaç saniye}. Yeni tarif buraya bir satır.
-   Bir seferde en çok ERN tane. e.oc = {k: çıkan, n, T, a: alınan}. Teker teker çıkar, çıkan hemen alınabilir */
+   Bir seferde en çok ERN (makinede en varsa o kadar) tane. e.oc = {k: çıkan, n, T, a: alınan}. Teker teker çıkar, çıkan hemen alınabilir */
 const ERN = 5, ERM = {
   eritme: {ad: 'Eritme fırını', bas: 'Erit', is: 'Eriyor', kul: 'Fırını kullan', hz: k => k == 'cam' ? 'Cam': 'Külçe', yak: {wood: 2},
     T: {kbronz: {g: 'bronz', o: 2, s: 60}, kdemir: {g: 'demir', o: 2, s: 60}, kaltin: {g: 'altin', o: 2, s: 60}, cam: {g: 'kcam', o: 2, s: 30}}},
-  pres: {ad: 'Kağıt presi', bas: 'Bas', is: 'Basılıyor', kul: 'Presi kullan', hz: () => 'Kağıt', yak: {}, T: {akagit: {g: 'hkagit', o: 4, s: 120}}}
+  pres: {ad: 'Kağıt presi', bas: 'Bas', is: 'Basılıyor', kul: 'Presi kullan', hz: () => 'Kağıt', yak: {}, T: {akagit: {g: 'hkagit', o: 4, s: 120}}},
+  tabak: {ad: 'Tabaklama tezgâhı', bas: 'İşle', is: 'Deri işleniyor', kul: 'Tezgâhı kullan', hz: () => 'Deri', en: TBN, yak: {}, T: {deri: {g: 'hderi', o: 1, s: TBS / TBN}}}
 };
 const erT = e => ERM[e.t].T;
+/* tek satırlık tarif oku: içinde süre yazar */
+const okS = s => `<span class="eok">${[s > 59 && (s / 60 | 0) + ' dk', s % 60 && s % 60 + ' sn'].filter(Boolean).join(' ')}</span>`;
 /* geçen saniye, çıkan, alınmayı bekleyen */
 const erGec = e => Math.max(0, (ZMN() - e.oc.T) / 1e3), erCik = e => Math.min(e.oc.n, erGec(e) / erT(e)[e.oc.k].s | 0),
   erBek = e => e.oc ? Math.max(0, erCik(e) - (e.oc.a || 0)): 0,
   erHal = e => !e.oc ? '': erCik(e) < e.oc.n ? 'is': 'hazir',
   erSure = e => {const s = Math.ceil(e.oc.n * erT(e)[e.oc.k].s - erGec(e)); return s > 59 ? Math.ceil(s / 60) + ' dakika': s + ' saniye'},
   erYazi = e => erBek(e) ? `${ERM[e.t].hz(e.oc.k)} hazır (${erBek(e)})`: erHal(e) ? ERM[e.t].is + ', ' + erSure(e): ERM[e.t].kul,
-  erAdet = (e, k) => Math.min(ERN, total(erT(e)[k].g) / erT(e)[k].o | 0);
+  erAdet = (e, k) => Math.min(ERM[e.t].en || ERN, total(erT(e)[k].g) / erT(e)[k].o | 0);
 /* pencere: üstte tarifler, altta giren malzeme, ok ve çıkan. erE: açık makine, erK: seçili tarif, erY: son çizilen hâl */
 let erE = null, erK = '', erY = '';
 {
@@ -23,12 +26,15 @@ let erE = null, erK = '', erY = '';
 #erp[hidden]{display:none}
 #erp h4{margin:0 48px 6px 4px;font-size:18px;line-height:30px}
 #erp #erx{position:absolute;right:4px;top:4px;width:44px;height:36px;min-height:0;padding:0;background:none}
-#erp .er,#erp .eb{display:grid;grid-template-columns:1.15fr 1.35fr 62px;align-items:center;gap:8px;width:100%;text-align:left;padding:0 8px}
+#erp .er,#erp .eb{display:grid;grid-template-columns:1.4fr 74px 1.1fr;align-items:center;gap:8px;width:100%;text-align:left;padding:0 8px}
 #erp .eb{font-size:13px;line-height:20px;color:var(--dim)}
 #erp .er{min-height:0;height:40px;margin-top:3px;background:#24251f;border:0;border-radius:4px;font-size:15px;box-shadow:inset 3px 0 0 #0000}
 #erp .er.sec{background:#38392f;box-shadow:inset 3px 0 0 #dcc43c}
 #erp .er span{display:flex;align-items:center;gap:6px;white-space:nowrap}
 #erp .er :is(svg,img){width:30px;height:30px;flex:none}
+#erp .er .eok,.eok{display:flex;align-items:center;justify-content:center;white-space:nowrap;height:24px;padding-right:12px;font-size:13px;background:#4b4c3f;clip-path:polygon(0 12%,80% 12%,80% 0,100% 50%,80% 100%,80% 88%,0 88%)}
+#erp .eb span:nth-child(2){text-align:center;padding-right:12px}
+#erp .er.sec .eok{background:#dcc43c;color:#17170f}
 #erp .er small{font-size:13px;color:var(--dim)}
 #erp .er .az{color:#ff8a72}
 #erp .ef{display:grid;grid-template-columns:76px 1fr 76px;align-items:center;gap:10px;margin-top:8px;padding:8px 14px;background:#0d0e0b;border-radius:4px}
@@ -61,8 +67,8 @@ function erKapa() {erE = null; $('erp').hidden = true}
 function erCiz() {
   const e = erE, h = erHal(e), o = e.oc, k = h ? o.k: erK, M = ERM[e.t], Q = M.T, {g, o: kac} = Q[k], n = h ? o.n: erAdet(e, k), bek = erBek(e),
     gir = h ? (o.n - erCik(e)) * kac: n * kac, kc = q => IT[q].n;
-  $('erp').innerHTML = `<h4>${M.ad}</h4><button id="erx" aria-label="Kapat">✕</button><div class="eb"><span>Eşya</span><span>Malzeme</span><span>Süre</span></div>` +
-    Object.keys(Q).map(q => `<button class="er${q == k ? ' sec': ''}" data-k="${q}" aria-pressed="${q == k}" ${h ? 'disabled': ''}><span>${icon(q)}${kc(q)}</span><span>${icon(Q[q].g)}${Q[q].o} ${kc(Q[q].g)} <small class="${total(Q[q].g) < Q[q].o ? 'az': ''}">(${total(Q[q].g)})</small></span><span>${Q[q].s < 60 ? Q[q].s + ' sn': Q[q].s / 60 + ' dk'}</span></button>`).join('') +
+  $('erp').innerHTML = `<h4>${M.ad}</h4><button id="erx" aria-label="Kapat">✕</button><div class="eb"><span>Malzeme</span><span>Süre</span><span>Eşya</span></div>` +
+    Object.keys(Q).map(q => `<button class="er${q == k ? ' sec': ''}" data-k="${q}" aria-pressed="${q == k}" ${h ? 'disabled': ''}><span>${icon(Q[q].g)}${Q[q].o} ${kc(Q[q].g)} <small class="${total(Q[q].g) < Q[q].o ? 'az': ''}">(${total(Q[q].g)})</small></span>${okS(Q[q].s)}<span>${icon(q)}${kc(q)}</span></button>`).join('') +
     `<div class="ef"><div class="ek${gir ? '': ' sol'}" role="img" aria-label="Giren: ${gir} ${kc(g)}">${icon(g)}<b>${gir}</b></div><div class="eo"><div class="ey"><i></i></div>` +
     (h ? '<span id="ert"></span>': `<button id="erb" class="hot" ${n && can(M.yak) ? '': 'disabled'}>${!n ? 'Malzeme yetmiyor': can(M.yak) ? M.bas: 'Odun yetmiyor'}</button>${M.yak.wood ? `<span>${M.yak.wood} odun yakar</span>`: ''}`) +
     `</div><button id="era" class="ek${bek ? ' al': ' sol'}" ${bek ? '': 'disabled'} aria-label="${bek ? bek + ' ' + kc(k) + ' al': kc(k)}">${icon(k)}<b>${h ? bek: n}</b></button></div>`

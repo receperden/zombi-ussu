@@ -3,7 +3,16 @@
 {
   /* yatay telefonda hepsi tek sıraya sığar */
   const st = document.createElement('style');
-  st.textContent = '@media(orientation:landscape){#tohm:has(.ock){max-width:min(580px,calc(100vw - 130px))}#tohm .ock{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}#tohm .ock button{width:auto;min-width:0}}';
+  st.textContent = `#tohm:has(.ock){width:min(600px,calc(100vw - 130px));max-width:none}#tohm h4 small{flex:1;margin-left:10px}
+#tohm .ock{display:grid;grid-template-columns:1fr 1fr}
+#tohm .ock button{display:grid;grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr);align-items:center;justify-items:start;gap:7px;width:auto;min-width:0;min-height:40px;padding:3px 7px;text-align:left}
+#tohm .ock button>span:not(.eok){display:flex;align-items:center;gap:4px;font-size:14px}
+#tohm .ock :is(svg,img){width:30px;height:30px;flex:none}
+#tohm .ock .cok :is(svg,img){width:23px;height:23px;margin-right:-3px}
+#tohm .ock .eok{width:54px}
+#tohm .ock button:not(:disabled) .eok{background:#dcc43c;color:#17170f}
+#tohm .ock button:disabled img{opacity:.4}
+@media(orientation:portrait){#tohm:has(.ock){width:calc(100vw - 16px)}#tohm .ock{grid-template-columns:1fr}}`;
   document.head.append(st)
 }
 const YEM = {pet: {c: {meat: 1}}, pbalik: {c: {balik: 1}}, kpat: {c: {patates: 1}}, kmis: {c: {misir: 1}},
@@ -28,11 +37,11 @@ const ocOlur = k => can({...YEM[k].c, wood: 1}) && (!YEM[k].su || !!suBul());
 function ocAc(e) {
   toh = e;
   const ks = kirSu(), kl = ks.reduce((n, q) => n + q[1].su, 0);
-  $('tohm').innerHTML = '<h4>Ocakta ne yapalım?<button data-k="" aria-label="Kapat">✕</button></h4><div class="ock">' +
-    `<button data-k="su" ${ks.length && can({wood: 1})?'':'disabled'}>${icon('water')}<b>Su kaynat</b><small>${ks.length?lt(kl)+' kirli su':'kirli su yok'}</small></button>` +
+  $('tohm').innerHTML = '<h4>Ocakta ne yapalım?<small>Her seferinde 1 odun yakar</small><button data-k="" aria-label="Kapat">✕</button></h4><div class="ock">' +
+    `<button data-k="su" ${ks.length && can({wood: 1})?'':'disabled'}><span>${icon('ksu')}${ks.length?lt(kl)+' kirli su':'Kirli su yok'}</span>${okS(PISS)}<span>${icon('water')}Temiz su</span></button>` +
     YEMK.map(k =>
-      `<button data-k="${k}" ${ocOlur(k)?'':'disabled'}>${icon(k)}<b>${IT[k].n}</b><small>${YEM[k].su?'havuç, patates, domates, su':Object.entries(YEM[k].c).map(([q,n])=>n+' '+IT[q].n.toLocaleLowerCase('tr')).join(', ')}</small></button>`).join('') +
-    '</div><p>Her seferinde 1 odun yakar</p>';
+      `<button data-k="${k}" ${ocOlur(k)?'':'disabled'}>${YEM[k].su?`<span class="cok">${[...Object.keys(YEM[k].c),'water'].map(icon).join('')}</span>`:`<span>${Object.entries(YEM[k].c).map(([q,n])=>`${icon(q)}${n} ${IT[q].n}`).join('')}</span>`}${okS(PISS)}<span>${icon(k)}${IT[k].n}</span></button>`).join('') +
+    '</div>';
   $('tohm').hidden = false
 }
 function ocKul(e) {

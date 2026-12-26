@@ -21,35 +21,8 @@ Object.assign(IT,
 #ivd:not(.port *) :is(#sl-l,#sl-w){top:64px}#ivd:not(.port *) #sl-f{left:64px}#ivd:not(.port *) #ivar{left:65px;top:0;width:44px;font-size:11px;line-height:1.1}}`;
   document.head.append(st)
 }
-/* ==== tabaklama tezgâhı: en çok TBN ham deri birden, TBS saniyede deri olur. e.oc = {k: 'deri', n, T} ==== */
+/* tabaklama tezgâhı: en çok TBN ham deri birden, hepsi TBS saniyede biter. Penceresi ortak: mekanik/makine.js */
 const TBN = 4, TBS = 300;
-const tbHal = e => !e.oc ? '': ZMN() - e.oc.T < TBS * 1e3 ? 'is': 'hazir';
-function tbSure(e) {
-  const s = Math.max(1, Math.ceil(TBS - (ZMN() - e.oc.T) / 1e3));
-  return s > 59 ? Math.ceil(s / 60) + ' dakika': s + ' saniye'
-}
-const tbYazi = e => ({'': total('hderi') ? 'Ham deri koy': 'Ham deri gerekli', is: 'Deri işleniyor', hazir: 'Deriyi al'})[tbHal(e)];
-function tbKul(e) {
-  const h = tbHal(e);
-  if (h == 'is') return say(`${e.oc.n} deri işleniyor, ${tbSure(e)} kaldı.`);
-  if (h == 'hazir') {
-    const n = give('deri', e.oc.n);
-    if (!n) return say('Koyacak yerin yok.');
-    e.oc.n -= n;
-    if (e.oc.n < 1) e.oc = null;
-    snd('koy');
-    float(cx(e), cy(e) - 26, `+${n} deri`, '#c5ec84')
-  } else {
-    const n = Math.min(TBN, total('hderi'));
-    if (!n) return say('Ham deri gerek. Domuz ve köpekten çıkar.');
-    pay({hderi: n});
-    e.oc = {k: 'deri', n, T: ZMN()};
-    snd('koy', mid(e));
-    say(`${n} ham deri gerildi, ${tbSure(e)} sonra hazır.`)
-  }
-  save();
-  hud()
-}
 /* ==== sergide giyip deneme: kayda ve çantaya dokunmaz, G.giy yalnız çizimi değiştirir ==== */
 function dnyYakin(m) {
   let b = null;

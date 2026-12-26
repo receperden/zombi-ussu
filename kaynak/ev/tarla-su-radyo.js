@@ -35,7 +35,6 @@ function evYazi(e) {
   if (e.t == 'malz') return 'Malzeme üret';
   if (e.t == 'posta') {const n = posYeni(); return n ? `Postayı oku (${n})`: 'Posta kutusu'}
   if (e.t == 'lamba') return e.on ? 'Lambayı söndür': 'Lambayı yak';
-  if (e.t == 'tabak') return tbYazi(e);
   if (ERM[e.t]) return erYazi(e.of || e);
   if (e.t == 'ocak') {
     const h = ocHal(e);

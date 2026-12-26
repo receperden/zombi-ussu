@@ -438,7 +438,7 @@ function buildBench() {
   /* masadaki eşya */
   const PI = Math.PI, cache = {}, heap = {};
   const lib0 = (p, k) => {
-    for (const q of LIB[k]) A(p, q.g, q.m)
+    for (const q of LIB[k] || LIB['i_' + k] || []) A(p, q.g, q.m)
   };
   const POSE = {kz1: [-PI / 2, 0, 0, .36], kz3: [-PI / 2, 0, 0, .42], kz4: [-PI / 2, 0, 0, .44], ceket: [-PI / 2, 0, 0, .46], deldiven: [-PI / 2, 0, 0, .26], cizme: [0, .5, 0, .26],
     packd: [-PI / 2, PI, 0, .5, .38], olta: [-PI / 2, PI / 2, 0, .8], shotgun: [-PI / 2, PI / 2, 0, .7], sniper: [-PI / 2, PI / 2, 0, .74],
@@ -688,6 +688,7 @@ function buildBench() {
     r.scale.setScalar(f);
     r.position.set(-q.x * f, -b.min.y * f, -q.z * f);
     o.userData.h = z.y * f;
+    o.userData.w = z.x * f;
     return cache[k] = o
   }
   function pile(k) {
@@ -737,7 +738,7 @@ function buildBench() {
     }
     return g
   }
-  const spotI = Gp(0, -.075, 0, .009), M2 = [Gp(-.27, .235, .12, .009), Gp(.27, .235, -.1, .009)];
+  const spotI = Gp(0, -.075, 0, .009), M2 = [.12, -.1, .08, -.06, .1].map(a => Gp(-.33, 0, a, .009));
   const chips = A(bs,
     merge(arr(16,
       i =>

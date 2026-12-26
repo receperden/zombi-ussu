@@ -2663,6 +2663,16 @@ p{
   white-space:nowrap;
   pointer-events:none
 }
+#btags .eok{
+  position:absolute;
+  left:0;
+  top:0;
+  width:46px;
+  height:30px;
+  padding:0;
+  background:#dcc43c;
+  pointer-events:none
+}
 #btags .low{
   background:#7d2a1cf0
 }
