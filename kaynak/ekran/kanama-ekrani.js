@@ -21,7 +21,7 @@ function kanEkran(dt) {
   k.firstElementChild.style.opacity = KEK.n.toFixed(3)
 }
 /* kanama durana kadar gitmeyen işaretler: kan damlalı minik tuş (basınca sarar), can çubuğunun kenarı, karakterin başında damla */
-$('act').insertAdjacentHTML('beforeend', `<button id="kanU" hidden aria-label="Kanaman var, bandaj sar" title="Bandaj sar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.6 4.9 6.4 8.3 6.4 12.2a6.4 6.4 0 0 1-12.8 0C5.6 10.5 8.4 7.1 12 2.2z" fill="currentColor"/></svg></button>`);
+$('top').insertAdjacentHTML('beforeend', `<button id="kanU" hidden aria-label="Kanaman var, bandaj sar" title="Bandaj sar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.6 4.9 6.4 8.3 6.4 12.2a6.4 6.4 0 0 1-12.8 0C5.6 10.5 8.4 7.1 12 2.2z" fill="currentColor"/></svg></button>`);
 $('kanU').onclick = () => {
   $('kanU').blur();
   useItem(cnt(S.bag, 'band') || !cnt(S.bag, 'ilkyardim') ? 'band': 'ilkyardim');

@@ -10,7 +10,6 @@ const txt = (i, t) => {
 }, hid = (i, b) => {
   if ($(i).hidden != b) $(i).hidden = b
 };
-let resKey = '';
 function hud() {
   if (!G) return;
   paraCiz();
@@ -40,13 +39,6 @@ function hud() {
   txt('bagt', `${Math.round(n)}/${capKg()} kg`);
   $('bagw').classList.toggle('dolu', n > capKg() * .85);
   belt();
-  const o = h ? Object.fromEntries(RES.map(k => [k, total(k)])): G.bag, k = JSON.stringify(o) + h;
-  if (k != resKey) {
-    resKey = k;
-    $('res').innerHTML = Object.keys(N).filter(q => q != 'yaprak').map(q =>
-      `<span title="${N[q]}"><svg viewBox="0 0 17 17" width="20" height="20" role="img" aria-label="${N[q]}">${IC[q]}</svg><b>${o[q]}</b></span>`).join('');
-    artGoster('res' + h, Object.keys(N).filter(q => q != 'yaprak').map((q, i) => [$('res').children[i], q, o[q]]))
-  }
   hid('bPlan', !G.big);
   hid('bFen', !!G.tren || !!build || !S.mt.gir);
   hid('bYet', $('bFen').hidden);

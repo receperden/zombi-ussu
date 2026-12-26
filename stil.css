@@ -257,7 +257,9 @@ button:disabled{
   padding-right:34px;
   border-left:2px solid #d9c24a
 }
+/* ekranda malzeme sayısı gösterilmez; çantada, tezgâhta ve inşa ekranında görünür */
 #yuk .res{
+  display:none;
   background:none;
   padding:0 0 0 12px;
   margin-left:10px;
@@ -3787,10 +3789,10 @@ p{
     font-size:14px
   }
 }
-#act #kanU{
-  position:absolute;
-  right:176px;
-  bottom:56px;
+#top #kanU{
+  position:relative;
+  justify-self:start;
+  margin:4px 0 0 4px;
   width:46px;
   height:46px;
   min-width:0;
@@ -3803,10 +3805,10 @@ p{
   border-radius:50%;
   color:#fff
 }
-#act #kanU[hidden]{
+#top #kanU[hidden]{
   display:none
 }
-#act #kanU::after{
+#top #kanU::after{
   content:'';
   position:absolute;
   inset:-6px;
@@ -3815,9 +3817,20 @@ p{
   pointer-events:none;
   animation:kanU 1.1s ease-in-out infinite
 }
-#act #kanU svg{
+#top #kanU svg{
   width:26px;
   height:26px
+}
+.inv-on #top #kanU{
+  display:none
+}
+@media(max-height:480px) and (orientation:landscape){
+  #top #kanU{
+    position:absolute;
+    left:calc(14px + env(safe-area-inset-left));
+    top:calc(78px + env(safe-area-inset-top));
+    margin:0
+  }
 }
 #can.kny::after{
   content:'';
@@ -3832,5 +3845,5 @@ p{
   50%{opacity:.15}
 }
 @media(prefers-reduced-motion:reduce){
-  #act #kanU::after,#can.kny::after{animation:none}
+  #top #kanU::after,#can.kny::after{animation:none}
 }
