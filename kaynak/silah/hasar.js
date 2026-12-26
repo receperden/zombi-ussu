@@ -91,6 +91,7 @@ function hurt(u, d, o) {
   }
   if (u == P) {
     G.act = null;
+    sarKes('Yara aldın, sargı yarım kaldı.');
     if (inv) {closeInv(); say('Saldırı altındasın!', 1.5)}
   }
   if (u == P && d > mv) kana(d0, o, (d - mv) / d);

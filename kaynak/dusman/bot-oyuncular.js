@@ -327,7 +327,7 @@ function ygSar(u, dt) {
   }
   u.cr = 1;
   halt(u, dt);
-  if ((u.srg.t += dt) > 1.7) {
+  if ((u.srg.t += dt) > SARS.band) {
     u.srg = null;
     rem(u.bag, 'band', 1);
     u.hp = Math.min(u.max, u.hp + 50);

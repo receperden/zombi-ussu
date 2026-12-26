@@ -296,6 +296,7 @@ function useItem(k, from, it) {
       v.ef && S.ef[v.ef[0]] > v.ef[1] * .4 ? 'Etkisi hâlâ sürüyor.':
         az || v.ef ? '': v.hun > 0 ? 'Karnın tok.': v.thi > 0 ? 'Susamadın.': 'Canın zaten dolu.';
   if (no) {inv ? say2(no): say(no); return false}
+  if (SARS[k] && !sarOk) return sarBas(k, b);
   rem(b, k, 1);
   if (v.ac) {
     let n = add(b, v.ac[0], v.ac[1]);
@@ -400,7 +401,7 @@ function act2(a) {
     return
   }
   if (a == 'eq') ok = equip(o);
-  if (a == 'us') {useItem(o.it.k, o.box, o.it); ok = o.it.n < 1}
+  if (a == 'us') {useItem(o.it.k, o.box, o.it); if (!inv) return; ok = o.it.n < 1}
   if (a == 'sp') {
     const h = o.it.n >> 1, p = spot({...o.box, g: 0}, o.it.k);
     if (!p) {say2('Bölmek için boş kare yok.'); return }

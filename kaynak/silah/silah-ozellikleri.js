@@ -58,7 +58,7 @@ function asin(w, n) {
 const sapma = o =>
   (1 - o.is / 100) * .12 * (P.cr ? .55: 1) * (P.mv ? 1.4: 1) * (1 - .45 * (P.stb || 0)) + (P.bl || 0);
 function doldur(oto) {
-  if (!useGun || P.rl || P.hp <= 0 || P.down > 0 || P.vl || build) return;
+  if (!useGun || P.rl || P.sar || P.hp <= 0 || P.down > 0 || P.vl || build) return;
   const s = gs(), w = EW(s);
   if (!w) return;
   const o = silO(w.k, w);

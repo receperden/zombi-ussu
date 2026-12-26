@@ -600,6 +600,7 @@ function overlay() {
     c.stroke()
   };
   if (G.act) ring(G.act.t / G.act.d, '#ffd98a');
+    else if (P.sar) ring(P.sar.t / P.sar.d, '#9be07a');
     else if (P.rl) ring(P.rl.t / P.rl.d, P.rl.jam ? '#ff8a5a': '#e9e6d8');
   if (G.leave) ring(Math.min(1, G.leave / (G.big ? 5: 1.2)), '#b5e36f');
   const yh = G.kind == 'yol' && yolHedef(), hm = G.kind == 'home',

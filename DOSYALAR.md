@@ -79,6 +79,7 @@ Bütün yollar `kaynak/` klasörünün içindedir.
 | `maden.js` | Mineraller (bakır, demir, altın) ve haritadaki yerleri (`MINS`, şimdilik boş) |
 | `yetenek.js` | Seviye sistemi: altı yetenek, XP, her seviyenin kazancı |
 | `makine.js` | Eritme fırını ve kağıt presi: tarifler (`ERM`), süre, ortak pencere |
+| `bandaj.js` | Bandaj ve ilk yardım sarma: süre, yarıda kesilme, sarma hareketi |
 | `kanama.js` | Kanama: bandaj sarana kadar can azalır |
 | `olum.js` | Ölünce ne olur |
 | `fener.js` | El feneri, karanlık, ışığın duvarda kesilmesi |

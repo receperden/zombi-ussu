@@ -10,7 +10,7 @@ const IT = {wood: {n: 'Odun', w: 2, h: 1, s: 10, kg: .5, d: 'İnşaat ve üretim
     d: '1 litre alır. Her içişte 0,25 litre gider, susuzluğu 15 azaltır', use: {thi: 15}},
   ksu: {n: 'Kirli su', w: 1, h: 1, s: 1, kg: .1,
     d: 'Yağmur varilinden. İçersen canın azalır, ocakta kaynat ya da tarlayı sula', use: {thi: 8}},
-  band: {n: 'Bandaj', w: 1, h: 1, s: 5, kg: .1, d: '50 can verir, kanamayı durdurur', use: {hp: 50}},
+  band: {n: 'Bandaj', w: 1, h: 1, s: 5, kg: .1, d: '2,5 saniyede sarılır, 50 can verir, kanamayı durdurur', use: {hp: 50}},
   ammo: {n: 'Mermi', w: 1, h: 1, s: 60, kg: .01, d: 'Tabanca kullanır'},
   pick: {n: 'Maymuncuk', w: 1, h: 1, s: 5, kg: .05, d: 'Kapıyı sessizce açar'},
   axe: {n: 'Balta', w: 1, h: 3, s: 1, kg: 1.8, d: '18 hasar, iki kat toplar', eq: 'm'},
@@ -50,7 +50,7 @@ const GK = ['', 'pistol', 'smg', 'shotgun', 'sniper', 'rifle'],
   e('enerji', 'Enerji içeceği', 1, 1, 4, .3, 'Susuzluğu 10 giderir. 45 sn enerjin hızlı dolar',
     u({thi: 10, st: 60, ef: ['enerji', 45]}));
   e('meyve', 'Meyve suyu', 1, 1, 4, .35, 'Susuzluğu 24 giderir', u({thi: 24}));
-  e('ilkyardim', 'İlk yardım çantası', 2, 1, 1, .9, 'Canı tamamen doldurur, kanamayı durdurur', u({hp: 100}));
+  e('ilkyardim', 'İlk yardım çantası', 2, 1, 1, .9, '4 saniyede sarılır, canı tamamen doldurur, kanamayı durdurur', u({hp: 100}));
   e('agri', 'Ağrı kesici', 1, 1, 5, .05, '60 sn daha az hasar alırsın', u({ef: ['agri', 60]}));
   e('antib', 'Antibiyotik', 1, 1, 5, .05, '60 sn boyunca canın yavaşça dolar', u({ef: ['antib', 60]}));
   e('vitamin', 'Vitamin', 1, 1, 5, .05, '5 dakika yarı hızda acıkır, susarsın', u({ef: ['vitamin', 300]}));

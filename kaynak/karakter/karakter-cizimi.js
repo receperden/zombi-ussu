@@ -258,7 +258,7 @@ function unit3(u, dead = 0) {
       u.hk ? u.elde:
         me ? (P.toolT > 0 ? P.tool: useGun ? GK[useGun]: MEL[S.melee]):
           u.type == 'solo' ? u.elde: u.type == 'guard' ? 'pistol': 'smg',
-      gun = GK.indexOf(it) > 0, H1 = HOLD[it], act = me ? G.act: u.act || u.srg;
+      gun = GK.indexOf(it) > 0, H1 = HOLD[it], act = me ? G.act: u.act || u.srg, sr = !dead && sarDur(u);
     if (it == 'olta') blPoz();
     const rL = me ? P.rl: u.rlo, rlk = rL && gun ? Math.sin(clamp(rL.t / rL.d, 0, 1) * Math.PI): 0,
       aim = me ? P.aim > 0 && !P.rl: time - (u.shot || -9) < (u.type == 'solo' ? .5: 1.1) && !rL,
@@ -266,7 +266,7 @@ function unit3(u, dead = 0) {
     let pz = H1 ? aim && (gun || A.sw < .6) ? H1.aim: c > .5 ? H1.crouch: runS ? H1.run: mw > .4 ? H1.walk: H1.idle:
       null,
       w = pz ? pz.w: 0, lh = pz ? pz.l: 0, tw = pz ? pz.tw: 0;
-    if (dead || act || u.down > 0) w = lh = tw = 0;
+    if (dead || act || sr || u.down > 0) w = lh = tw = 0;
     if (V) {
       lh = 0;
       if (u.vl.uz) {
@@ -357,7 +357,7 @@ function unit3(u, dead = 0) {
       }
       wk = 1
     }
-    if (act) {
+    if (sr) sarPoz(sr); else if (act) {
       for (const [a, sd]of[[7, 1], [11, -1]]) {
         wP.copy(GP[NECK]);
         wP.x += sd * .1 + Math.sin(time * 9 + sd) * .06;
@@ -423,7 +423,9 @@ function unit3(u, dead = 0) {
   if (G.met) r.m.material.color.multiplyScalar(1.55);
   if (u.hit > 0) r.m.material.color.multiplyScalar(1.3);
   r.m.material.emissive.setRGB(u.hit > 0 ? .012: 0, 0, 0);
-  if (wk && !dead && !(me ? G.act: u.act || u.srg) && !(u.down > 0)) {
+  const sg = !dead && !z && !u.yem && sarDur(u);
+  if (sg) sarCiz(sg);
+  if (wk && !dead && !sg && !(me ? G.act: u.act || u.srg) && !(u.down > 0)) {
     mW.compose(mP, mQ, one);
     putM(A.it, mD.multiplyMatrices(mU, mW));
     if (me && A.it == 'olta') blUc.set(0, 0, 1.72).applyMatrix4(mD);

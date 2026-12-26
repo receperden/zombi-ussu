@@ -52,12 +52,12 @@ function step(dt) {
   if (!P.vl && L > .15 && !(build && KT.on) && !(P.down > 0) && P.hp > 0) {
     if (L > 1) {mx /= L; my /= L}
     const q = Math.hypot(mx, my),
-      fast = (keys.shift || stickRun() && !keyMove()) && !P.cr && !(P.aim > 0) && !(P.slow > 0) && !P.tired;
+      fast = (keys.shift || stickRun() && !keyMove()) && !P.cr && !(P.aim > 0) && !(P.slow > 0) && !P.tired && !P.sar;
     P.run = fast;
     if (fast) tire(16 * dt, .05);
     tv0 = (P.cr ? 54:
       fast ? 196:
-        P.slow > 0 ? 58: P.aim > 0 ? useGun ? 56 + silO(GK[useGun], EW(gs())).er * .26: 74: P.tired ? 76: 90) *
+        P.slow > 0 || P.sar ? 58: P.aim > 0 ? useGun ? 56 + silO(GK[useGun], EW(gs())).er * .26: 74: P.tired ? 76: 90) *
       (1 - (fast ? .35: .15) * load() / capKg()) *
       (fast ? 1: Math.min(1, .5 + q * .6)) *
       (efk('adrenalin') ? 1.14: 1) *
@@ -113,6 +113,7 @@ function step(dt) {
     }
   }
   blTik(dt);
+  sarTik(dt);
   if (P.auto) {
     if (P.mv || P.hit > 0 || P.down > 0 || P.hp <= 0 || at(P.auto.x, P.auto.y) != P.auto) P.auto = null;
       else if (P.cd <= 0) chopAt(P.auto)
