@@ -81,7 +81,6 @@ function avTaban(g, L, s, ax, ay, aw, ah, cat = 0, seed = 5) {
       r = o.no ? '#5d5648':
         o.k == 'servis' ? '#3a3227':
           o.k == 'merdiven' ? '#5a4a2a':
-            o.k == 'asansor' ? '#3f4a4e':
               o.ar || o.k == 'depo' ? '#433c30':
                 o.k == 'teknik' ? '#3f3a33':
                   o.k == 'otopark' ? '#383631':
@@ -121,7 +120,7 @@ function avTaban(g, L, s, ax, ay, aw, ah, cat = 0, seed = 5) {
     }
     const b = avB['A' + L];
     if (b) for (const [x, y]of doorCells(b)) F('#ffb04a', x, y, 1.02, 1.02);
-    /* merdivenler, yürüyen merdivenler, asansörler */
+    /* merdivenler, yürüyen merdivenler */
     const mrd = (x, y, w, h, c, ok) => {
       F('#171510', Bx + x, By + y, w, h);
       for (let i = 0; i < h / .45; i++) F(c, Bx + x + .1, By + y + i * .45, w - .2, .24)
@@ -153,18 +152,6 @@ function avTaban(g, L, s, ax, ay, aw, ah, cat = 0, seed = 5) {
       g.arc((Bx + 81 - ax) * s, (By + 41 - ay) * s, 2.9 * s, 0, 7);
       g.fillStyle = L == 1 ? '#36565a': '#1a2628';
       g.fill()
-    }
-    for (const [x, y]of[[21, 6], [137, 71]]) {
-      F('#5b6a70', Bx + x, By + y, 4, 4);
-      g.strokeStyle = '#cfd8da';
-      g.lineWidth = s * .14;
-      g.strokeRect((Bx + x - ax + .3) * s, (By + y - ay + .3) * s, 3.4 * s, 3.4 * s);
-      g.beginPath();
-      g.moveTo((Bx + x - ax + .3) * s, (By + y - ay + .3) * s);
-      g.lineTo((Bx + x - ax + 3.7) * s, (By + y - ay + 3.7) * s);
-      g.moveTo((Bx + x - ax + 3.7) * s, (By + y - ay + .3) * s);
-      g.lineTo((Bx + x - ax + .3) * s, (By + y - ay + 3.7) * s);
-      g.stroke()
     }
   }
   if (L == 1) for (const b of avDis) {
@@ -297,12 +284,6 @@ function avYazi(q, L, X, Y, z, tam, dis, aln) {
     if (o.k == 'merdiven') {
       const s = clamp(z * 1.5, 7, 17);
       if (z > 3) yz('YANGIN', cx, cy + z * 1.6, s, '#f0c040'), yz('MERD.', cx, cy + z * 1.6 + s, s, '#f0c040');
-      continue
-    }
-    if (o.k == 'asansor') {
-      if (avOd[L].od.find(q => q.k == o.k && q.x == o.x) != o) continue;
-      const s = clamp(z * 1.2, 7, 15);
-      if (z > 3.4) yz('YÜK AS.', cx, cy, s, '#dfe8ea');
       continue
     }
     const D = o.h > o.w * 2.2, uz = (D ? o.h: o.w) * z * .94, kl = D ? o.ad.split(' '): null;

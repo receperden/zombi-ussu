@@ -277,7 +277,6 @@ function avm3(add0, add) {
   for (const [L, x, z, r]of[[1, 76, 44.5, 0], [1, 86, 36.5, 0], [2, 76, 30.5, 0], [2, 86, 49.5, 0]])
     D('avBariyer', L, x, .09, z, r);
   for (const L of[0, 1, 2]) D('avAsn', L, 81, .09, L ? 28.5: 41.5);
-  for (const [x, y]of AVL) for (const L of[0, 1, 2]) D('avYuk', L, x, .09, y + (y < 40 ? .4: 0));
   /* korkuluklar: boşluğun yürünen kenarları; merdiven ağızları açık */
   for (const L of[1, 2]) {
     const g = avOd[L].g,

@@ -41,7 +41,7 @@ function avHaz() {
       for (let y = o.y; y < o.y + o.h; y++) for (let x = o.x; x < o.x + o.w; x++) no[y * AW + x] = i
     });
     avOd[L] = {od, no, g, kpb, akp: avKapSec(L, g, od, kpb)};
-    const GK2 = {koridor: 'avKor', servis: 'depo', merdiven: 'depo', asansor: 'depo', teknik: 'avTek',
+    const GK2 = {koridor: 'avKor', servis: 'depo', merdiven: 'depo', teknik: 'avTek',
       personel: 'camasir', otopark: 'avOto', lobi: 'avLobi', yemek: 'avYemek', ofis: 'ofis', depo: 'depo',
       mutfak: 'mutfak', wc: 'wc', fuaye: 'fuaye', salonS: 'salonS'},
       DKG = {eczane: 'eczane', elektronik: 'elektronik', telefon: 'elektronik', pc: 'elektronik', giyim: 'giyim',
@@ -136,7 +136,7 @@ const AVG = (() => {
       s > 0 ? [X, 79.2, X + w, 81]: [X, 0, X + w, 1.8], [X + w / 2, s > 0 ? Y + h + 1.9: Y - 1.9], 'Otopark rampası')
   }
   return o
-})(), AVL = [[23, 7.6], [139, 73]];
+})();
 /* yerleşim: [model, kat, sol üst kare x,y, en, boy, dönüş]; kare doluysa ya da kapı önüyse konmaz. en 0: yalnız görüntü, x,y orta nokta */
 const AVBOY = {forklift: 2,
   paletA: 1.4, paletB: 1, paletY: .95, depoArb: 1.35, varil: .93, kahve: 1.7, konteyner: 1.8, durak: 2.4, jener: .75,

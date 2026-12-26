@@ -393,18 +393,6 @@ function avmTik(dt) {
   if (!G.gc && P.hp > 0 && !(P.down > 0) && !(time < (G.gcT || 0)))
     for (const g of AVG)
       if (!g.yu && g.L == L && x > g.t[0] && x < g.t[2] && y > g.t[1] && y < g.t[3]) {avTasi(g.L2, g.v, g.k); break}
-  /* yük asansörü */
-  const a = AVL.findIndex(([a, b]) => Math.hypot(a - x, b - y) < 1.15);
-  if (a < 0) G.asn = 0; else if (!G.asn && !G.gc && !paused) {
-    G.asn = 1;
-    panel(`<h2>Yük asansörü</h2><p>Jeneratör hâlâ çalışıyor. Kapı kapanırken ses çıkarır.</p><div class="row" style="margin-bottom:10px">${[2,1,0].map(k=>`<button data-kat="${k}" ${k==L?'disabled':''}>${AVK[k]}</button>`).join('')}</div><button data-a="close" class="hot">Vazgeç</button>`);
-    for (const b of $('card').querySelectorAll('[data-kat]')) b.onclick = () => {
-      close();
-      G.asn = 1;
-      noise(9);
-      avTasi(+b.dataset.kat, [x, y], 'Yük asansörü')
-    }
-  }
   /* peşten gelenler */
   if (G.pes && G.pes.length) G.pes = G.pes.filter(q => {
     if (q.u.hp <= 0) return false;

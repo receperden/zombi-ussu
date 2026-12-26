@@ -48,13 +48,6 @@ function avKat(L) {
     O(x0, y0, 5, 13, 'merdiven', 'Yangın merdiveni', '');
     if (L) R(x0, y0 + (L == 1 ? 7: 1), 2, 5, '~')
   };
-  const lift = () => {
-    for (const [x, y, d]of[[21, 6, 5], [137, 71, 75]]) {
-      kutu(x, y, 4, 4);
-      C(x + 1, d, '+');
-      O(x, y, 4, 4, 'asansor', 'Yük asansörü', '')
-    }
-  };
   if (L) { /* ---- 1. ve 2. kat ortak iskelet ---- */
     for (const y of[4, 76]) R(25, y, 112, 1, '#');
     R(25, 1, 1, 79, '#');
@@ -87,7 +80,6 @@ function avKat(L) {
       O(x, 39, 29, 3, 'servis', 'Personel geçidi', 'crate')
     };
     O(26, 19, 110, 43, 'koridor', 'Ana koridor', 'crate');
-    lift();
     if (L == 1) {
       dizi(32, [[2, 11], [3, 8], [4, 8], [5, 9]], 4, 1, 3, 9);
       dizi(91, [[6, 8], [7, 11], [8, 11], [9, 6]], 4, 1, 3, 9);
@@ -154,8 +146,6 @@ function avKat(L) {
           'D...BB...BB...B....', '...................', '...................', 'D...BB...BB...B.........',
           'D...BB...BB...B.........', '........................', '........................',
           'DDD.BBB.DDD.BBB.DDD.BBB.']);
-      kutu(21, 6, 4, 4);
-      C(22, 5, '+');
       O(1, 1, 24, 17, 'depo', 'Mal kabul ve yükleme', 'crate', {risk: 2});
       C(12, 18, '+');
       /* yemek katı */
@@ -229,7 +219,6 @@ function avKat(L) {
         for (let x = 138; x < 160; x++) if (x % 6 && x != 150 && x != 151) C(x, y, x % 3 ? 'D': 'B');
       for (const y of[72, 75]) for (let x = 144; x < 160; x++) if (x % 5) C(x, y, 'D');
       O(137, 63, 24, 17, 'depo', 'Güneydoğu deposu', 'crate', {deg: 2, risk: 2});
-      lift();
       /* atriyum: danışma, banklar, çiçeklikler */
       Y(79, 50, ['KK$K']);
       O(64, 26, 34, 29, 'koridor', 'Merkez atriyum', '');
@@ -322,7 +311,6 @@ function avKat(L) {
           'I................', 'I....VV...VV.....', 'I................', '........#########', '........#gg...DD.',
           '........+........', '........#DD...DD.', '.................']);
       O(137, 63, 24, 17, 'ofis', 'Teknik ofis ve makine dairesi', 'elk', {deg: 3, risk: 2});
-      lift();
       C(146, 62, '#')
     }
   } else { /* ---- otopark ---- */
@@ -371,7 +359,6 @@ function avKat(L) {
     O(137, 63, 24, 17, 'depo', 'Depo A', 'crate', {deg: 2});
     C(136, 78, '+');
     C(150, 62, '+');
-    lift();
     /* batı: personel koridoru ve dört depo */
     R(4, 19, 1, 43, '#');
     R(14, 19, 1, 43, '#');
