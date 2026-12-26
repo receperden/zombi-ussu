@@ -51,6 +51,7 @@ function draw() {
   cam.y = clamp(cam.y, 2.5 * T, (G.h - 1.5) * T);
   if (G.kind == 'yol') yolKam();
   const ky = G.mrd ? mrdKam(dt): 0;
+  aimPl.constant = -.8 - ky;
   const span = (W < H ? 9.6: 11.25) * (G.zum || 1), tan = Math.tan(eye.fov * Math.PI / 360),
     D = span / 2 / tan / (W < H ? eye.aspect: 1);
   Z = Math.min(W, H) / (span * T);
@@ -134,7 +135,7 @@ function draw() {
       const g = f.g || 1, k = az ? 1: Math.pow(1 - q / L, .7);
       flash.distance = az ? 6: 8 + 3 * g;
       flash.intensity = (az ? 3: 4.6 * g) * k;
-      flash.position.set(f.x / T, az ? .9: 1.25, f.y / T);
+      flash.position.set(f.x / T, (az ? .9: 1.25) + (G.mrd ? mrdY(f.x / T, f.y / T): 0), f.y / T);
       if (!az && f.u && f.u.mz && f.u.mzf >= frameN - 1) {
         const m = f.u.mz, b = (.75 + .35 * g) * (.55 + .45 * k);
         parS.visible = true;
@@ -261,14 +262,14 @@ function draw() {
   /* mermi tam namlu ucundan doğar, birkaç adımda nişan çizgisine oturur; ekrandan çıkınca biter */
   for (const s of G.shots) {
     const V = Math.hypot(s.vx, s.vy), m = s.u && s.u.mz && s.u.mzf == frameN ? s.u.mz: null;
-    if (s.nw) {s.nw = 0; s.o = m ? [m.x - s.x0 / T, m.y - .85 - (G.mrd ? mrdY(s.x0 / T, s.y0 / T): 0), m.z - (s.y0 + 14) / T]: [0, 0, 0]}
+    if (s.nw) {s.nw = 0; s.o = m ? [m.x - s.x0 / T, m.y - .85, m.z - (s.y0 + 14) / T]: [0, 0, 0]; if (G.mrd) {mrdMer(s); if (m) s.o[1] -= s.h0}}
     const g = Math.hypot(s.x - s.x0, s.y - s.y0), k = Math.exp(-g / 260), q = proj(s.x, .85, s.y + 14);
     if ((q.x < -70 || q.y < -70 || q.x > W + 70 || q.y > H + 70) &&
       (s.x - P.x) * s.vx + (s.y - P.y) * s.vy > 0) {s.l = 0; continue}
     if (s.u != P && !gozG(s.x, s.y)) continue;
     const n = Math.min(1, g / 26 + .25), f = .275 * n / V;
     tc.set(s.col).multiplyScalar(2.4);
-    put('bullet', s.x / T + s.vx * f + s.o[0] * k, (G.mrd ? mrdY(s.x / T, s.y / T): 0) + .85 + s.o[1] * k, (s.y + 14) / T + s.vy * f + s.o[2] * k,
+    put('bullet', s.x / T + s.vx * f + s.o[0] * k, (s.hd ? lerp(s.h0, s.h1, Math.min(1, g / s.hd)): 0) + .85 + s.o[1] * k, (s.y + 14) / T + s.vy * f + s.o[2] * k,
       Math.atan2(s.vx, s.vy), .6, .6, n, 0, 0, tc)
   }
   {
@@ -330,12 +331,12 @@ function draw() {
     if ((f.k == 'p' || f.k == 'pat' || f.k == 'shd') && !gozG(f.x, f.y)) continue;
     if (f.kn) {
       const v = Math.hypot(f.vx, f.vy) / T, q = f.r * Math.min(1, f.l * 3);
-      put('kanp', f.x / T, Math.max(.03 + zemAt(f.x / T, f.y / T), f.h), f.y / T, Math.atan2(f.vx, f.vy), q * .0125,
+      put('kanp', f.x / T, Math.max(.03 + zemAt(f.x / T, f.y / T), f.h + (G.mrd ? mrdY(f.x / T, f.y / T): 0)), f.y / T, Math.atan2(f.vx, f.vy), q * .0125,
         q * .0125, q * (.014 + .011 * Math.min(3, Math.hypot(v, f.vh))), f.h > .04 ? -Math.atan2(f.vh, v || .01): 0,
         0, f.tc || (f.tc = hx(f.col)))
     }
       else if (f.k == 'p')
-        put('chip', f.x / T, Math.max(.04, f.h), f.y / T, f.l * 9,
+        put('chip', f.x / T, Math.max(.04, f.h) + (G.mrd ? mrdY(f.x / T, f.y / T): 0), f.y / T, f.l * 9,
           f.r * (f.col[1] < '9' && f.col[3] == '1' ? .011: .018), undefined, undefined, f.l * 7, 0,
           f.tc || (f.tc = hx(f.col)));
     if (f.k == 'b' && gozK(f, f.x, f.y))
@@ -494,7 +495,7 @@ function overlay() {
     }
   }
   for (const f of G.fx) if (f.k == 't' && (!f.kim || gozG(f.kim.x, f.kim.y))) {
-    const p = proj(f.x, 1.1 + (1.1 - f.l) * .7, f.y + 14);
+    const p = proj(f.x, 1.1 + (G.mrd ? mrdY(f.x / T, f.y / T): 0) + (1.1 - f.l) * .7, f.y + 14);
     c.globalAlpha = Math.min(1, f.l * 2);
     c.font = `700 ${f.big||18}px "Barlow Condensed",sans-serif`;
     c.lineWidth = 4;
@@ -513,7 +514,14 @@ function overlay() {
       const X = v.x - P.x, Y = v.y - P.y, d = X * ax + Y * ay;
       if (d > 20 && d < L && Math.abs(X * ay - Y * ax) < v.r + 5) {L = d - v.r * .6; t = 1}
     }
-    const a = proj(P.x + ax * 46, .85 + (G.mrd ? MRK.v: 0), P.y + ay * 46), b = proj(P.x + ax * L, .85 + (G.mrd ? mrdY((P.x + ax * L) / T, (P.y + ay * L) / T): 0), P.y + ay * L),
+    let ya0 = .85, yb = .85;
+    if (G.mrd) {
+      mrdVar(P.x, P.y, ax, ay, P);
+      if (Math.abs(MRV[1] - MRK.v) > .2) L = Math.min(L, MRV[0]);
+      ya0 += MRK.v;
+      yb += lerp(MRK.v, MRV[1], Math.min(1, L / MRV[0]))
+    }
+    const a = proj(P.x + ax * 46, lerp(ya0, yb, Math.min(1, 46 / L)), P.y + ay * 46), b = proj(P.x + ax * L, yb, P.y + ay * L),
       g = c.createLinearGradient(a.x, a.y, b.x, b.y);
     if (L > 50) {
       g.addColorStop(0, t ? '#ff6a4a88': '#ffffff77');
@@ -529,8 +537,8 @@ function overlay() {
       const ya = Math.min(.3, sapma(no) + (no.n2 > 1 ? .1: 0)), lz = (nw.ek || {}).t == 'lazer', R0 = Math.min(L, nM);
       c.lineWidth = 1.6;
       for (const q of[-1, 1]) {
-        const an = Math.atan2(ax, ay) + q * ya, e = proj(P.x + Math.sin(an) * R0, .85, P.y + Math.cos(an) * R0),
-          f = proj(P.x + Math.sin(an) * 60, .85, P.y + Math.cos(an) * 60),
+        const an = Math.atan2(ax, ay) + q * ya, e = proj(P.x + Math.sin(an) * R0, lerp(ya0, yb, R0 / L), P.y + Math.cos(an) * R0),
+          f = proj(P.x + Math.sin(an) * 60, lerp(ya0, yb, Math.min(1, 60 / L)), P.y + Math.cos(an) * 60),
           z = c.createLinearGradient(f.x, f.y, e.x, e.y);
         z.addColorStop(0, '#ffffff00');
         z.addColorStop(1, t ? '#ff9a7a99': '#ffffff66');
@@ -541,7 +549,7 @@ function overlay() {
         c.stroke()
       }
       if (nM < L) {
-        const e = proj(P.x + ax * nM, .85, P.y + ay * nM);
+        const e = proj(P.x + ax * nM, lerp(ya0, yb, nM / L), P.y + ay * nM);
         c.fillStyle = '#ffffffb0';
         c.beginPath();
         c.arc(e.x, e.y, 3, 0, 7);

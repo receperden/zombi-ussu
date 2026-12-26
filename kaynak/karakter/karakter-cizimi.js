@@ -320,14 +320,18 @@ function unit3(u, dead = 0) {
       spin(SP1, AY, A.tw * .5);
       spin(SP2, AY, A.tw * .5);
       spin(NECK, AY, -A.tw * .8);
-      if (aim && gun) spin(HEAD, AX, .06);
+      if (aim && gun) spin(HEAD, AX, .06 + (me && G.mrd ? (u.eg || 0) * .6: 0));
       const rc = gun && u.sw > 0 ? u.sw / .12: 0, bob = mw * (1 - (aim ? .7: 0)), pw = A.ph * 6.2832,
-        W0 = wP.copy(A.o).add(GP[NECK]);
+        eg = me && G.mrd && gun && !dead ? u.eg || 0: 0,
+        W0 = wP.copy(A.o);
+      if (eg) W0.applyAxisAngle(AX, eg);
+      W0.add(GP[NECK]);
       W0.y += Math.sin(pw * 2) * .012 * bob + Math.sin(A.t * 1.7) * .004;
       W0.x += Math.sin(pw) * (runS ? .045: .016) * bob;
       W0.z -= rc * .045;
       if (c > .1) W0.y += .03 * c;
       wQ.copy(A.q);
+      if (eg) wQ.premultiply(q2.setFromAxisAngle(AX, eg));
       if (rlk) {
         W0.y += .05 * rlk;
         wQ.premultiply(q2.setFromAxisAngle(AZ, -.4 * rlk)).premultiply(q2.setFromAxisAngle(AX, -.3 * rlk))

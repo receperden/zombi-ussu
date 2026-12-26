@@ -35,6 +35,7 @@ function step(dt) {
   needs(dt);
   kanTik(dt);
   P.man = (!G.met || PLG) && !kon && !tic && !inv && !build && !(P.down > 0) && P.hp > 0 ? manual(): null;
+  if (G.mrd && P.man) mrdMan(P.man);
   if (P.man) {
     P.ang = Math.atan2(P.man.x, P.man.y);
     if (useGun) P.aim = Math.max(P.aim || 0, .3); else P.slow = Math.max(P.slow, .05)

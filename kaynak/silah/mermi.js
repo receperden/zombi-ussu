@@ -94,6 +94,7 @@ function mouseG() {
 }
 function gaze(dt) {
   mouse.g = fresh1() && !build && !inv ? mouseG(): null;
+  if (G.mrd && mouse.g) mouse.g.a = mrdAci(mouse.g.a);
   if (P.hp <= 0 || P.down > 0) return;
   if (mouse.g && !P.man && !(P.toolT > 0) && !P.chop && !P.auto && !G.act && !(P.sw > 0) && !P.run) P.ang = mouse.g.a;
   P.va = wrapA((P.va || 0) + wrapA((P.ang || 0) - (P.va || 0)) * (1 - Math.exp(-11 * dt)));

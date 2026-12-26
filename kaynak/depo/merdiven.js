@@ -159,7 +159,61 @@ function mrdTik() {
 /* kameranın yüksekliği: oyuncunun bastığı basamağa yumuşakça uyar */
 function mrdKam(dt) {
   const k = mrdKt(P.x) * MRX;
-  MRK.v = damp(MRK.v, mrdY(P.x / T, P.y / T), 9, dt);
+  MRK.v = damp(MRK.v, mrdPh(), 9, dt);
+  mrdEg(dt);
   cam.x = clamp(cam.x, (k + 2.5) * T, (k + MRG - 2.5) * T);
   return MRK.v
+}
+/* ---- yukarı ve aşağı ateş ----
+   İsabet yukarıdan bakışa göre hesaplanır, yükseklik engel olmaz. Kamera eğik baktığı için yüksekteki düşman ekranda başka
+   yönde görünür; nişan, düşmana görünen yerinden alınınca gerçek yerine çevrilir. Kendiliğinden hedefe dönmez */
+const mrdPh = () => mrdY(P.x / T, P.y / T);
+function mrdAci(a) {
+  const h = mrdPh();
+  let b = null, m = .5, d = 0;
+  for (const u of G.units) {
+    if (u == P || u.hp <= 0 || !hostile('me', u.side) || !shown(u) || dist(u, P) > 14 * T) continue;
+    const q = mrdY(u.x / T, u.y / T) - h;
+    if (Math.abs(q) < .2) continue;
+    const s = q / Math.tan(PITCH) * T, X = u.x - P.x, Y = u.y - P.y,
+      g = Math.atan2(X - Math.sin(YAW) * s, Y - Math.cos(YAW) * s), f = Math.abs(wrapA(a - g));
+    if (f < m) {m = f; b = u; d = wrapA(Math.atan2(X, Y) - g)}
+  }
+  return b ? a + d * clamp((.5 - m) / .3, 0, 1): a
+}
+function mrdMan(m) {
+  const a = mrdAci(Math.atan2(m.x, m.y));
+  m.x = Math.sin(a);
+  m.y = Math.cos(a);
+  return m
+}
+/* (x,y) noktasından d yönüne giden atışın varacağı uzaklık ve yükseklik: [piksel, metre] */
+const MRV = [0, 0];
+function mrdVar(x, y, dx, dy, kim) {
+  let L = 1e9, h = 0;
+  for (const u of G.units) {
+    if (u == kim || u.hp <= 0 || !hostile(kim ? kim.side: 'me', u.side)) continue;
+    const X = u.x - x, Y = u.y - y, d = X * dx + Y * dy;
+    if (d > 8 && d < L && d < 14 * T && Math.abs(X * dy - Y * dx) < u.r + 8 + d * .16) {L = d; h = mrdY(u.x / T, u.y / T)}
+  }
+  if (L > 1e8) {L = Math.max(30, reach({x, y}, dx, dy, 10 * T, 'me')); h = mrdY((x + dx * L) / T, (y + dy * L) / T)}
+  MRV[0] = L;
+  MRV[1] = h;
+  return MRV
+}
+/* mermi namludan hedefe dümdüz gider */
+function mrdMer(s) {
+  const V = Math.hypot(s.vx, s.vy) || 1, q = mrdVar(s.x0, s.y0 + 14, s.vx / V, s.vy / V, s.u);
+  s.h0 = mrdY(s.x0 / T, (s.y0 + 14) / T);
+  s.hd = q[0];
+  s.h1 = q[1]
+}
+/* silahın eğimi (radyan, aşağı artı) */
+function mrdEg(dt) {
+  let e = 0;
+  if (useGun && P.aim > 0 && P.hp > 0) {
+    const a = P.ang || 0, q = mrdVar(P.x, P.y, Math.sin(a), Math.cos(a), P);
+    e = clamp(Math.atan2(mrdPh() - q[1], q[0] / T), -.75, .75)
+  }
+  P.eg = damp(P.eg || 0, e, 14, dt)
 }
