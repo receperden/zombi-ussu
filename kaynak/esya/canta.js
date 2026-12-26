@@ -141,6 +141,8 @@ function spill(e) {
 /* eski kayıtları yeni düzene çevirir, kısa yolları bağlar */
 function bind(o) {
   S = o;
+  /* eski kayıtlarda yt başka bir işaretti (1); seviyeler nesne ister */
+  if (typeof o.yt != 'object') delete o.yt;
   metroKayit(o);
   const old = !o.store && o;
   let was;

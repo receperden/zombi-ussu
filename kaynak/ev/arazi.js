@@ -78,7 +78,7 @@ function dagit(k) {
     };
     koy('dal', 25, A);
     koy('cakil', 25, A);
-    S.yt = S.dg = 1
+    S.dg = 1
   }
 }
 function caliAz(n) {
@@ -99,7 +99,6 @@ function caliAz(n) {
   for (const e of A) if (!K.includes(e)) set(e.x, e.y, null)
 }
 function yerSac() {
-  S.yt = 1;
   const A = {dal: [], cakil: []};
   for (let x = 3; x < G.w - 3; x++) for (let y = 3; y < G.h - 3; y++) {
     if (at(x, y) || S.fl[x + ',' + y] || Math.hypot(x + .5 - HC[0], y + .5 - HC[1]) > 17) continue;
