@@ -324,6 +324,8 @@ function mrdYol(x, y, dx, dy) {
   for (let i = 8; i <= R + 8; i += 8) {
     const X = (x + dx * i) / T, Z = (y + dy * i) / T, n = i > R ? 0: mrdC(X, Z);
     if (n != c) {
+      /* boşluğun tabanından atılan, balkonun altına girince biter */
+      if (c0 == BOS && !n) {MRV[0] = MRV[2] = i; return}
       if (c && boy) {
         /* izlenen merdivenden çıkış */
         const s = G.mrd[c - 1 >> 1], k = c - 1 & 1, t = mrdT(s, k, Z);
@@ -356,7 +358,7 @@ function mrdVar(x, y, dx, dy, kim) {
     if (u == kim || u.hp <= 0 || !hostile(kim ? kim.side: 'me', u.side)) continue;
     const X = u.x - x, Y = u.y - y, d = X * dx + Y * dy;
     if (d > 8 && d < L && d < 20 * T && Math.abs(X * dy - Y * dx) < u.r + 8 + d * .1 &&
-      (d < MRV[2] || mrdC(u.x / T, u.y / T))) {
+      (d < MRV[2] || mrdC(u.x / T, u.y / T) || mrdC(x / T, y / T) == BOS)) {
       L = d;
       h = mrdY(u.x / T, u.y / T);
       /* nişan alınan düşman, aynı doğrultuda başka yükseklikte duran yakındakine yeğlenir */

@@ -45,6 +45,11 @@ function avBosGec(kat) {
     ic = o => bosIc(o.x / T, o.y / T + k) && (d > 0 || mrdC(o.x / T, o.y / T) == BOS);
   G.bosT = kat == 2;
   for (const u of G.units) {
+    /* bot oyuncunun aklı 1. katta kalır, yalnız yeri taşınır (avBotDus) */
+    if (u.type == 'solo') {
+      if (d > 0 ? !u.bos && u.hp > 0 && !u.vl && ic(u) && !mrdC(u.x / T, u.y / T): u.bos && u.hp > 0) avBotTasi(u, d);
+      continue
+    }
     if (u == P || u.hp <= 0 || u.side != 'zed' && u.side != 'foe' || !ic(u)) continue;
     /* merdivendekini mrdTik taşır */
     if (d > 0 && mrdC(u.x / T, u.y / T)) continue;
@@ -61,6 +66,33 @@ function avBosGec(kat) {
       else if (f.k != 'c' && f.x != null && ic(f)) f.y += Z
   }
   for (const q of G.kan || []) if (ic(q)) q.y += Z
+}
+function avBotTasi(u, d) {
+  u.y += d * BOSD * T;
+  if (u.zy != null) u.zy -= d * 3;
+  u.bos = d > 0 ? 1: 0
+}
+/* boşlukta görünen bot, kendi sırası gelince 1. katta düşünür: çevresindekiler ve balkondaki oyuncu da o an için
+   1. katın karelerine indirilir, sonra hepsi yerine konur */
+let bosW = 0;
+function avBotDus(u, dt) {
+  const Z = BOSD * T, A = G.units.filter(v => v == P || mrdC(v.x / T, v.y / T) == BOS || v == u), K = A.map(v => v.lk),
+    n = G.shots.length, F = new Set(G.fx), k = G.kan ? G.kan.length: 0;
+  for (const v of A) v.y -= Z;
+  bosW = 1;
+  try {think(u, dt)} finally {
+    bosW = 0;
+    A.forEach((v, i) => {
+      v.y += Z;
+      if (v.lk && v.lk != K[i] && !v.bos) {v.lk = {...v.lk, y: v.lk.y + Z}; v.cb = v.gl = v.pt = null}
+    })
+  }
+  for (const s of G.shots.slice(n)) {s.y += Z; s.y0 += Z}
+  for (const f of G.fx) if (!F.has(f) && f.k != 'c' && f.y != null) f.y += Z;
+  for (const q of (G.kan || []).slice(k)) q.y += Z;
+  if (G.flash && G.flash.u == u && G.flash.t == time) G.flash.y += Z;
+  /* atriyumdan çıktı ya da bir engelden atlıyor: 1. kata döner */
+  if (u.vl || !bosIc(u.x / T, u.y / T)) avBotTasi(u, -1)
 }
 /* saniyede beş kez */
 function avBosTik() {
