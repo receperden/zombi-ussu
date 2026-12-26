@@ -244,7 +244,7 @@ function step(dt) {
       break
     }
     for (const u of A)
-      if (s.l > 0 && u.hp > 0 && hostile(s.side, u.side) && !(u == P && P.down > 0) &&
+      if (s.l > 0 && u.hp > 0 && hostile(s.side, u.side) && !(u == P && P.down > 0) && !(G.mrd && mrdIska(s, u)) &&
         Math.hypot(u.x - s.x, u.y - 14 - s.y) < u.r + 5) {
       const L = Math.hypot(s.x - s.x0, s.y - s.y0),
         f = s.pm ? pomK(L + 26): !s.mz || L <= s.mz ? 1: Math.max(.35, 1 - (L - s.mz) / s.mz * .65);

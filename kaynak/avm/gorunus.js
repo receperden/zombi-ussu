@@ -270,11 +270,11 @@ function avm3(add0, add) {
   /* merdivenler ve boşluklar */
   const D = (k, L, x, y, z, ry, s) => sab(k, AVX + x, y, AVY[L] + z, ry, s);
   avMrdSahne(sab);
-  D('avYur1', 1, 76, .09, 38);
+  D('avYur1', 1, 76, .09, 37);
   D('avYur1', 1, 86, .09, 43, Math.PI);
   D('avYur1', 2, 76, -2.95, 37);
   D('avYur1', 2, 86, -2.95, 43, Math.PI);
-  for (const [L, x, z, r]of[[1, 76, 44.5, 0], [1, 86, 36.5, 0], [2, 76, 30.5, 0], [2, 86, 49.5, 0]])
+  for (const [L, x, z, r]of[[1, 76, 43.5, 0], [1, 86, 36.5, 0], [2, 76, 30.5, 0], [2, 86, 49.5, 0]])
     D('avBariyer', L, x, .09, z, r);
   for (const L of[0, 1, 2]) D('avAsn', L, 81, .09, L ? 28.5: 41.5);
   /* korkuluklar: boşluğun yürünen kenarları; merdiven ağızları açık */
@@ -286,7 +286,7 @@ function avm3(add0, add) {
       if (g[y][x] != '~') continue;
       /* basamaklı merdivenin korkuluğu kendi modelindedir */
       const mc = mrdC(AVX + x, AVY[L] + y);
-      if (mc && !G.mrd[mc - 1 >> 1].yr) continue;
+      if (mc && mc != BOS && !G.mrd[mc - 1 >> 1].yr) continue;
       for (const [a, b, r]of[[0, -1, 0], [0, 1, 0], [-1, 0, 1.5708], [1, 0, 1.5708]]) {
         const c = g[y + b][x + a];
         if (c == '~' || c == '#' || ac(x + a, y + b)) continue;

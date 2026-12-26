@@ -130,7 +130,7 @@ function avTaban(g, L, s, ax, ay, aw, ah, cat = 0, seed = 5) {
       if (L < 2) mrd(x, k + 7, 2, 5, '#d9a040')
     }
     if (L < 2) for (const x of[66, 93]) mrd(x, 38, 3, 5, '#f0c040');
-    if (L) for (const [x, y, ok]of[[73, L == 1 ? 32: 31, 1], [75, L == 1 ? 32: 31, 0], [85, 37, 0], [87, 37, 1]]) {
+    if (L) for (const [x, y, ok]of[[73, 31, 1], [75, 31, 0], [85, 37, 0], [87, 37, 1]]) {
       mrd(x, y, 2, 12, ok ? '#7fc0d0': '#6a4038');
       if (!ok) {
         g.strokeStyle = '#e04a3a';

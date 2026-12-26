@@ -33,12 +33,12 @@ function avmPlan() {
   }
   /* atriyum: yürüyen merdivenler, havuz, bozuk yolcu asansörü */
   const B = (L, x, y, a, b, low = 1) => blkR(AVX + x, AVY[L] + y, a, b, low);
-  B(1, 73, 32, 4, 12);
+  B(1, 73, 31, 4, 12);
   B(1, 85, 37, 4, 12);
   for (let x = -4; x < 4; x++)
     for (let y = -4; y < 4; y++) if (Math.hypot(x + .5, y + .5) < 3.9) B(1, 81 + x, 41 + y, 1, 1);
   for (const L of[0, 1, 2]) B(L, 79, L == 2 ? 28: L ? 28: 41, 4, 1);
-  for (const [x0, y0]of[[73, 32], [85, 43]]) for (let x = x0; x < x0 + 4; x++) for (let y = y0; y < y0 + 6; y++) {
+  for (const [x0, y0]of[[73, 31], [85, 43]]) for (let x = x0; x < x0 + 4; x++) for (let y = y0; y < y0 + 6; y++) {
     const e = at(AVX + x, AVY[1] + y);
     if (e) e.yk = 1
   }
@@ -53,7 +53,7 @@ function avmPlan() {
   avDuzen();
   avPay();
   B(2, 75, 30, 2, 1);
-  B(1, 75, 44, 2, 1);
+  B(1, 75, 43, 2, 1);
   B(1, 85, 36, 2, 1);
   B(2, 85, 49, 2, 1);
   /* otopark: bir kısmı terk edilmiş araçlar, kamyonlar */

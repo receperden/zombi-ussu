@@ -263,13 +263,13 @@ function draw() {
   for (const s of G.shots) {
     const V = Math.hypot(s.vx, s.vy), m = s.u && s.u.mz && s.u.mzf == frameN ? s.u.mz: null;
     if (s.nw) {s.nw = 0; s.o = m ? [m.x - s.x0 / T, m.y - .85, m.z - (s.y0 + 14) / T]: [0, 0, 0]; if (G.mrd) {mrdMer(s); if (m) s.o[1] -= s.h0}}
-    const g = Math.hypot(s.x - s.x0, s.y - s.y0), k = Math.exp(-g / 260), q = proj(s.x, .85, s.y + 14);
+    const g = Math.hypot(s.x - s.x0, s.y - s.y0), k = Math.exp(-g / 260), yk = s.hd ? lerp(s.h0, s.h1, Math.min(1, g / s.hd)): 0, q = proj(s.x, .85 + yk, s.y + 14);
     if ((q.x < -70 || q.y < -70 || q.x > W + 70 || q.y > H + 70) &&
       (s.x - P.x) * s.vx + (s.y - P.y) * s.vy > 0) {s.l = 0; continue}
     if (s.u != P && !gozG(s.x, s.y)) continue;
     const n = Math.min(1, g / 26 + .25), f = .275 * n / V;
     tc.set(s.col).multiplyScalar(2.4);
-    put('bullet', s.x / T + s.vx * f + s.o[0] * k, (s.hd ? lerp(s.h0, s.h1, Math.min(1, g / s.hd)): 0) + .85 + s.o[1] * k, (s.y + 14) / T + s.vy * f + s.o[2] * k,
+    put('bullet', s.x / T + s.vx * f + s.o[0] * k, yk + .85 + s.o[1] * k, (s.y + 14) / T + s.vy * f + s.o[2] * k,
       Math.atan2(s.vx, s.vy), .6, .6, n, 0, 0, tc)
   }
   {

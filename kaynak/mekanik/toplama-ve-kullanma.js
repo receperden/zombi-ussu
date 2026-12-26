@@ -101,7 +101,7 @@ function facing() {
 function front(r, w) {
   facing();
   let b = null, m = r;
-  for (const v of G.units) if (v.hp > 0 && hostile('me', v.side)) {
+  for (const v of G.units) if (v.hp > 0 && hostile('me', v.side) && !mrdAyr(P, v)) {
     const d = dist(P, v);
     if (d < m && (d < 20 || Math.abs(wrapA(Math.atan2(v.x - P.x, v.y - P.y) - (P.ang || 0))) < w)) {m = d; b = v}
   }

@@ -90,7 +90,7 @@ function zbrain(u, dt, d) {
   if (t) {
     u.cb = null;
     const L = dist(u, t);
-    if (L < u.r + t.r + 8) {
+    if (L < u.r + t.r + 8 && !mrdAyr(u, t)) {
       u.vx = u.vy = 0;
       look(u, t);
       if (u.cd <= 0) strike(u, t, null, d);

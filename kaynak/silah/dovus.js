@@ -37,7 +37,7 @@ function itme() {
   if (S.melee || useGun || !itOl()) return;
   P.itT = time;
   tire(7);
-  const L = G.units.filter(v => v != P && v.hp > 0 && !v.vl && !v.kp && hostile('me', v.side)).map(v =>
+  const L = G.units.filter(v => v != P && v.hp > 0 && !v.vl && !v.kp && hostile('me', v.side) && !mrdAyr(P, v)).map(v =>
     [dist(P, v), v]).filter(([d, v]) =>
     d < P.r + v.r + 46 && (d < 22 || Math.abs(wrapA(angTo(P, v) - P.ang)) < .95) &&
       los(P, v)).sort((a, b) => a[0] - b[0]).slice(0, 3);
