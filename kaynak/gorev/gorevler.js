@@ -8,7 +8,9 @@ const FYT = {cam: 14, kcam: 5, hkagit: 2, kz1: 380, kz3: 1700, kz4: 3200, pbalik
   vitamin: 60, adrenalin: 110, elek: 35, benzin: 120, deri: 22, silahp: 160, tutkal: 25, bant: 15, barut: 10, dal: 1,
   dtel: 30, halat: 45, hip: 12, hurda: 5, kapan: 150, tbomba: 220, kalas: 18, koli: 15, tel: 8, vida: 1, vidak: 25,
   yapis: 15, carsaf: 20, civi: 1, civik: 28, ip: 12, iplik: 2, sacma: 8, tufek: 7, susturucu: 650, agizlik: 320,
-  uzsarjor: 480, nokta: 520, durbun: 900, tutamak: 300, lazer: 380},
+  uzsarjor: 480, nokta: 520, durbun: 900, tutamak: 300, lazer: 380, domates: 12,
+  patates: 18, havuc: 13, misir: 23, tdomates: 8, tpatates: 8, thavuc: 8, tmisir: 8, yumurta: 8, pet: 60, kpat: 34,
+  kmis: 40, omlet: 36, corba: 70},
   fyt = k => IT[k].v || FYT[k] || 20, lira = n => Math.round(n).toLocaleString('tr-TR') + ' ₺';
 const RUT = [[0, 'Yabancı'], [5, 'Tanıdık'], [14, 'Dost'], [28, 'Bizden biri']], rut = () => {
   let r = 0;
@@ -25,9 +27,7 @@ const SINIF = {silah: k =>
       'sledge'].includes(k),
   yemek: k => !!IT[k].use && (IT[k].use.hun > 0 || IT[k].use.thi > 0) && !SISE(k),
   ilac: k => ['band', 'ilkyardim', 'agri', 'antib', 'vitamin', 'adrenalin'].includes(k),
-  giyim: k => /^[hclpwef]$/.test(IT[k].eq || '') || ['cloth', 'carsaf', 'iplik', 'ip', 'deri', 'hderi'].includes(k), domates: 12,
-  patates: 18, havuc: 13, misir: 23, tdomates: 8, tpatates: 8, thavuc: 8, tmisir: 8, yumurta: 8, pet: 60, kpat: 34,
-  kmis: 40, omlet: 36, corba: 70};
+  giyim: k => /^[hclpwef]$/.test(IT[k].eq || '') || ['cloth', 'carsaf', 'iplik', 'ip', 'deri', 'hderi'].includes(k)};
 /* satıcılar: portre, iş, selam, aldığı, sattığı [eşya, en az, fazlası, ihtimal, itibar] */
 const KIM = {mumtaz: {p: 'ihtiyar',
   is: 'Değerli eşya ve malzeme alır', al: 'hepsi', s: .45, mal: [],
