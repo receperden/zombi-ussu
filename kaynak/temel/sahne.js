@@ -66,6 +66,7 @@ function scene(kind, arg) {
   avAd.hidden = true;
   if (kind == 'yol') yolKur();
   if (kind == 'depo') depoKur();
+  if (kind == 'siginak') sgKur();
   if (kind == 'sergi') sergiKur();
   if (kind == 'forest') {
     wreck(40, 3, 4, (x, y) => Math.abs(x - w / 2) > 3);
@@ -119,7 +120,7 @@ function scene(kind, arg) {
   /* zombiler kümeler ve tekler halinde, birbirinden uzak, açık yerlere */
   if (G.met) metroHalk();
     else if (kind == 'yol');
-      else if (p && p.city) {cityUnits(); ygKur()} else if (kind == 'avm') {avmUnits(); ygKur()} else if (p) {
+      else if (p && p.city) {cityUnits(); ygKur()} else if (kind == 'avm') {avmUnits(); ygKur()} else if (G.sg) sgZombi(); else if (p) {
     const C = [];
     for (let n = p.z, i = 0; n > 0; i++) {
       const k = Math.min(n, [4, 3, 1, 2, 1, 2][i % 6]);

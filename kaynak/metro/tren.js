@@ -31,7 +31,10 @@ async function trenVar(h, k0) {
       if (h == 'avm') await av2Yukle();
       scene(h);
       say('Topla ve açık metro duraklarından birine ulaş. Haritayı açıp yolunu bul.', 5)
-    } else if (k0 == 'city' || k0 == 'avm') {G.vardi = 1; leave()} else if (!S.yb) yolBasla(); else home()
+    } else if (h == 'siginak') {
+      scene(h);
+      say('Ağır kapılar yanlarındaki düğmeyle açılır. Çıkmak için girişe dön.', 5)
+    } else if (uzakYer(k0)) {G.vardi = 1; leave()} else if (!S.yb) yolBasla(); else home()
   }, h == 'avm')
 }
 async function trenGit(h) {
@@ -40,7 +43,7 @@ async function trenGit(h) {
   if (G.kind == 'metro' && basta()) return say('Önce hazırlığını bitir.', 2.5);
   const k0 = G.kind;
   if (h == 'avm') avmOn();
-  if (h == 'city' || h == 'avm') {S.mt.sf++; S.trips++}
+  if (uzakYer(h)) {S.mt.sf++; S.trips++}
   save();
   await perdeyle('Kapılar kapanıyor…', async() => {
     await metroYukle();

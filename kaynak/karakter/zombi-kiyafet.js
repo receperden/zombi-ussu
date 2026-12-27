@@ -67,6 +67,7 @@ const ZKR = {
     takim: [6, 1, [.42, .43, .5], [.42, .43, .5], [.2, .02, .03]]};
 /* AVM'de zombi doğduğu yerin işini giyer; başka haritalarda meslek seyrektir */
 function zkIs(u) {
+  if (G.sg) return sgIs(u);
   const q = R();
   if (G.avm) {
     const o = avOda(u.x / T, u.y / T), t = o && o.tip, k = o && o.k;

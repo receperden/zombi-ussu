@@ -81,7 +81,7 @@ const olcYuz = (h, p) => {
   while (i < 250 && (s -= h.b[i]) > 0) i++;
   return Math.max(1, i)
 };
-const olcAd = {home: 'Ev', city: 'Şehir', avm: 'AVM', metro: 'Metro', yol: 'Orman yolu', forest: 'Orman', depo: 'Karanlık depo'};
+const olcAd = {home: 'Ev', city: 'Şehir', avm: 'AVM', metro: 'Metro', yol: 'Orman yolu', forest: 'Orman', depo: 'Karanlık depo', siginak: 'Sığınak'};
 function olcRapor(kisa) {
   const L = ['SON DURAK HIZ RAPORU', new Date().toISOString().slice(0, 16).replace('T', ' ')], C = OLC.cihaz || {}, n = navigator;
   L.push('', '[Cihaz]', `Model: ${C.model||'?'} ${C.os||''}`, `Tarayıcı: ${n.userAgent}`, `Ekran kartı: ${C.gpu||'?'}`,

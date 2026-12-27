@@ -5,7 +5,9 @@ const HAT = [['home', 'Ev', 'Üssün. Sandığın, masan ve duvarların.'],
   ['metro', 'Son Durak', 'Güvenli bölge. Alışveriş, lokanta, poligon.'],
   ['city', 'Şehir merkezi', 'Tehlikeli. Dükkânlar, evler, zombiler ve silahlı gruplar.'],
   ['avm', 'Alışveriş merkezi', 'Çok tehlikeli. Üç katlı dev bina, 50 dükkân, otopark, sinema.'],
-  [0, 'Kapalı bölge', '']];
+  ['siginak', 'Yeraltı sığınağı', 'Çok tehlikeli. Ağır kapılar, yatakhaneler, laboratuvar ve depolar.']],
+  /* treni sefer sayılan, ölünce çanta giden yerler */
+  uzakYer = k => k == 'city' || k == 'avm' || k == 'siginak';
 {
   const st = document.createElement('style');
   st.textContent = `#hat{position:fixed;inset:0;z-index:7;background:#080a0a;overflow:hidden;touch-action:none;user-select:none;cursor:grab}#hat.tu{cursor:grabbing}#hat[hidden]{display:none}
@@ -102,8 +104,8 @@ const HRT = {"b": [[[25.0, 49.06],
     [91.1, 22.86], [91.67, 23.87], [92.13, 24.9], [92.49, 25.97], [92.78, 27.08], [93.02, 28.21], [93.25, 29.36],
     [93.48, 30.49], [93.75, 31.61], [93.75, 31.61]],
   "d": [[12.92, 40.13], [36.46, 26.2], [61.46, 27.74], [79.17, 16.9], [93.75, 31.61]], "i": [0, 21, 42, 63, 84]},
-  HIM = 'assets/bolge.webp', IGR = {avm: '#8a5a1f', home: '#3f7f3a', metro: '#2f5f8f', city: '#a83226', 0: '#5c625e'},
-  IGS = {avm: 'M9 13h22l-2 6H11zM11 20h18v9H11zM18 22h4v7h-4zM13 22v3h3v-3zM24 22v3h3v-3z',
+  HIM = 'assets/bolge.webp', IGR = {siginak: '#6a6a2c', avm: '#8a5a1f', home: '#3f7f3a', metro: '#2f5f8f', city: '#a83226', 0: '#5c625e'},
+  IGS = {siginak: 'M9 14h22v3H9zM12 18h16v3H12zM12 22h7v8h-7zM21 22h7v8h-7z', avm: 'M9 13h22l-2 6H11zM11 20h18v9H11zM18 22h4v7h-4zM13 22v3h3v-3zM24 22v3h3v-3z',
     home: 'M20 11l10 9h-3v9h-5v-6h-4v6h-5v-9h-3z',
     metro: 'M13 12h14v13l-3 2 2 3h-3l-2-3h-2l-2 3h-3l2-3-3-2zM15 14v6h10v-6zM15 22v2h2v-2zM23 22v2h2v-2z',
     city: 'M11 29V17h5v-6h8v9h5v9zM18 13v2h1.6v-2zM21 13v2h1.6v-2zM18 17v2h1.6v-2zM21 17v2h1.6v-2zM13 19v2h1.6v-2zM13 23v2h1.6v-2z',
@@ -159,7 +161,7 @@ function hGit(k) {
 }
 function hatKur() {
   const n = hat.n;
-  $('hat').innerHTML = `<div id="hrt"><img src="${HIM}" alt="" draggable="false"><svg viewBox="0 0 100 56.25" preserveAspectRatio="none">${HRT.b.map((L,i)=>`<polygon class="bg${HAT[i][0]?'':' kp'}" data-b="${HAT[i][0]||''}" points="${L.map(p=>p.join()).join(' ')}"/>`).join('')}<path class="ry a" id="hga"/><path class="ry b" id="hgb"/><path class="ry g" id="hgd"/></svg>${HAT.map(([k,a],i)=>`<button class="ign${k?'':' kp'}" data-h="${k||''}" ${!k||k==n||(k=='city'||k=='avm')&&!S.yb?'disabled':''} style="left:${HRT.d[i][0]}%;top:${HRT.d[i][1]/.5625}%;--r:${IGR[k]}"><span><i><svg viewBox="7 6 26 28"><path d="${IGS[k]}" fill="#fff" fill-rule="evenodd"/></svg></i></span><b>${a}${k==n?'<small>Buradasın</small>':(k=='city'||k=='avm')&&!S.yb?'<small>Önce Yukarı</small>':k?'':'<small>Yakında</small>'}</b></button>`).join('')}</div><h2>Harita<small>Sürükle, gideceğin yere dokun</small></h2><div id="hyk"><button data-z="1.5" aria-label="Yakınlaştır">+</button><button data-z=".667" aria-label="Uzaklaştır">−</button></div><div id="hkt"></div>`;
+  $('hat').innerHTML = `<div id="hrt"><img src="${HIM}" alt="" draggable="false"><svg viewBox="0 0 100 56.25" preserveAspectRatio="none">${HRT.b.map((L,i)=>`<polygon class="bg${HAT[i][0]?'':' kp'}" data-b="${HAT[i][0]||''}" points="${L.map(p=>p.join()).join(' ')}"/>`).join('')}<path class="ry a" id="hga"/><path class="ry b" id="hgb"/><path class="ry g" id="hgd"/></svg>${HAT.map(([k,a],i)=>`<button class="ign${k?'':' kp'}" data-h="${k||''}" ${!k||k==n||uzakYer(k)&&!S.yb?'disabled':''} style="left:${HRT.d[i][0]}%;top:${HRT.d[i][1]/.5625}%;--r:${IGR[k]}"><span><i><svg viewBox="7 6 26 28"><path d="${IGS[k]}" fill="#fff" fill-rule="evenodd"/></svg></i></span><b>${a}${k==n?'<small>Buradasın</small>':uzakYer(k)&&!S.yb?'<small>Önce Yukarı</small>':k?'':'<small>Yakında</small>'}</b></button>`).join('')}</div><h2>Harita<small>Sürükle, gideceğin yere dokun</small></h2><div id="hyk"><button data-z="1.5" aria-label="Yakınlaştır">+</button><button data-z=".667" aria-label="Uzaklaştır">−</button></div><div id="hkt"></div>`;
   hSig()
 }
 function hatCiz() {
@@ -172,10 +174,10 @@ function hatCiz() {
     for (const i of['hga', 'hgb', 'hgd']) $(i).setAttribute('d', hYol(a, b));
     $('hgd').style.animationDirection = b < a ? 'reverse': 'normal'
   }
-  $('hkt').innerHTML = `<h3>${h?h[1]:'Nereye gidiyorsun?'}</h3><p>${h?h[2]+(h[0]=='city'||h[0]=='avm'?' Ölürsen çantandakiler gider.':BASKIN&&h[0]=='home'&&S.trips>=2?' Eve varınca baskın gelebilir.':''):'Haritada bir yere dokun.'}</p><div class="ks"><button data-g="1" class="hot" ${h?'':'disabled'}>Git</button><button data-g="0">Vazgeç</button></div>`
+  $('hkt').innerHTML = `<h3>${h?h[1]:'Nereye gidiyorsun?'}</h3><p>${h?h[2]+(uzakYer(h[0])?' Ölürsen çantandakiler gider.':BASKIN&&h[0]=='home'&&S.trips>=2?' Eve varınca baskın gelebilir.':''):'Haritada bir yere dokun.'}</p><div class="ks"><button data-g="1" class="hot" ${h?'':'disabled'}>Git</button><button data-g="0">Vazgeç</button></div>`
 }
 const hSec = k => {
-  if (!k || k == hat.n || (k == 'city' || k == 'avm') && !S.yb || !HAT.some(q => q[0] == k)) return;
+  if (!k || k == hat.n || uzakYer(k) && !S.yb || !HAT.some(q => q[0] == k)) return;
   hat.s = k;
   snd('al', null, .6);
   hatCiz();

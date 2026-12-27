@@ -6,7 +6,7 @@ function home() {
   save()
 }
 function leave() {
-  if (G.big && !G.vardi) {G.leave = 0; return hatAc(G.kind)}
+  if ((G.big || G.sg) && !G.vardi) {G.leave = 0; G.armed = false; return hatAc(G.kind)}
   snd('iyi');
   const n = RES.reduce((a, k) => a + G.bag[k], 0),
     l = Object.entries(G.bag).filter(e => e[1]).map(([k, v]) =>

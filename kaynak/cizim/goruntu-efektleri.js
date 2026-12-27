@@ -36,7 +36,7 @@ function sight(dt) {
   const vk = grade.uniforms.vk,
     on = build || P.hp <= 0 || P.down > 0 || G.kind == 'sergi' ? 0:
       G.kind == 'yol' ? .42:
-        G.met || G.kind == 'depo' ? .34: G.kind == 'home' && !G.wave ? .6: G.kind == 'raid' ? .86: lerp(lerp(1, .5, karK), .34, karD);
+        G.met || G.sg || G.kind == 'depo' ? .34: G.kind == 'home' && !G.wave ? .6: G.kind == 'raid' ? .86: lerp(lerp(1, .5, karK), .34, karD);
   vk.value = damp(vk.value, on, 7, dt);
   if (vk.value < .01) return;
   const w = Math.ceil(W / 5), h = Math.ceil(H / 5);
@@ -66,7 +66,7 @@ function sight(dt) {
           kut = 1;
           break
         }
-        if (G.big || G.kind == 'yol') {
+        if (G.big || G.sg || G.kind == 'yol') {
           const e = at(hx2 / T | 0, hy / T | 0), k = skins.find(k => inR(k.b, hx2 / T, hy / T));
           top = e && e.yk ? 2.8: k ? k.o > .5 ? k.b.H + .5: icBoy(k.b, hx2 / T, hy / T): e && e.sk ? 2.35: 1.35
         }
