@@ -138,7 +138,7 @@ const say3 = (u, q, v = 1, d = 0) => {
           'dem': 'odun';
 const under = u => {
   const x = u.x / T, y = u.y / T;
-  return G.kind == 'depo' ? 'adimb':
+  return G.sg || G.kind == 'depo' ? 'adimb':
     G.big ? green(x, y) && !onRoad(x, y, 1) ? 'adim': 'adimb':
       G.kind == 'yol' && y > 30 && Math.abs(x - YX) < 3.9 ? 'adimb':
         G.kind == 'home' ? S.fl[(x | 0) + ',' + (y | 0)] ? 'adimw': 'adim':
@@ -164,7 +164,7 @@ function hear(dt) {
   if (!G || !P) return;
   if (EV('radyo', dt, .15)) {radSes(); yagSes()}
   /* gündüz ara ara, her seferinde başka yönden bir kuş öter; silah sesinden sonra susarlar */
-  if (!G.met && G.kind != 'raid' && G.kind != 'market' && !G.wave && !(G.kind == 'home' && YG.k > .3) &&
+  if (!G.met && !G.sg && G.kind != 'raid' && G.kind != 'market' && !G.wave && !(G.kind == 'home' && YG.k > .3) &&
     EV('kus', dt, rnd(5, 14)) &&
     !(G.flash && time - G.flash.t < 9)) {
     const a = R() * 6.28, d = rnd(150, 420);

@@ -4,7 +4,7 @@ let karK = 0, karD = 0, karG = null;
 /* karK: karanlık odadayım, karD: AVM'nin büyük deposundayım (0-1, yumuşak geçer) */
 function karTik(dt) {
   if (G.avm && G.avL && !G.gc) avPis(avKt(P.y / T));
-  const o = G.avm ? avOda(P.x / T, P.y / T): null, h = G.kind == 'depo' || karMi(o) ? 1: 0, d = buyukDepo(o) ? 1: 0;
+  const o = G.avm ? avOda(P.x / T, P.y / T): null, h = G.sg || G.kind == 'depo' || karMi(o) ? 1: 0, d = buyukDepo(o) ? 1: 0;
   karK = karG != G ? h: damp(karK, h, 5, dt);
   karD = karG != G ? d: damp(karD, d, 5, dt);
   karG = G;
@@ -115,7 +115,7 @@ function fenCiz() {
   torch.distance = 15;
   torch.penumbra = .55;
   fenGor.on = torch.intensity > .01 || fen ? 1: 0;
-  fenGor.k = clamp(Math.max(karK, nightK, G.met ? .6: 0, G.kind == 'depo' ? 1: 0), 0, 1);
+  fenGor.k = clamp(Math.max(karK, nightK, G.met ? .6: 0, G.sg || G.kind == 'depo' ? 1: 0), 0, 1);
   if (fen) {
     torch.angle = .5;
     torch.penumbra = .6;

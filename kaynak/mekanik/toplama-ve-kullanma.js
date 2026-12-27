@@ -210,6 +210,7 @@ function usable() {
     }
   }
   if (G.kpl) b = avKapYakin(b ? m: 86) || b;
+  if (G.hg) b = hgYakin(b ? m: 86) || b;
   if (G.gol) b = blYakin(b ? m: 62) || b;
   if (G.dny) b = dnyYakin(75) || b;
   return b
@@ -227,6 +228,7 @@ function use() {
   if (e.tz) return tzKul(e);
   if (e.sil) return silAl(e);
   if (e.t == 'avkapi') return avKapKul(e);
+  if (e.t == 'hangar') return hgKul(e);
   if (yerde(e)) {
     P.toolT = 0;
     const tn = topla2(e.n);

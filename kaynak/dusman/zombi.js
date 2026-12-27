@@ -65,6 +65,7 @@ function zbrain(u, dt, d) {
   const B = SENSE[u.type], s = u.eye, t = s && s.t.hp > 0 ? s.t: null;
   u.pace ??= rnd(.86, 1.14);
   u.sl ??= rnd(-1, 1);
+  if (G.sg && u.type == 'tank' && ksAt(u, t, dt)) return;
   if (!u.awake) {
     if (t && u.aw >= 1) return wakeZ(u);
     if (t && u.aw > .3) {

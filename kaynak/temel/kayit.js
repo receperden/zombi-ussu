@@ -11,7 +11,7 @@ function yerAl() {
   if (G.kind == 'tren') return G.yo ? {k: G.yo.h, v: 1}: S.yer;
   if (G.kind == 'depo' || G.kind == 'sergi') return S.yer;
   if (P.hp <= 0) return G.kind == 'yol' ? {k: 'yol'}: {k: 'home', o: 1};
-  if (!['home', 'yol', 'metro', 'city', 'avm', 'forest', 'market'].includes(G.kind)) return {k: 'home'};
+  if (!['home', 'yol', 'metro', 'city', 'avm', 'siginak', 'forest', 'market'].includes(G.kind)) return {k: 'home'};
   return {k: G.kind, x: Math.round(P.x), y: Math.round(P.y), a: +(P.ang || 0).toFixed(2),
     hp: P.down > 0 ? 60: Math.ceil(P.hp),
     ...(G.exits ? {e: G.exits.map((e, i) => e.on ? i: -1).filter(i => i >= 0)}: {})}

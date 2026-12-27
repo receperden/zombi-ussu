@@ -86,7 +86,7 @@ function hud() {
   if (e)
     txt('use',
       e.hk ? e.txt:
-        e.tz ? tzYazi(e): e.t == 'avkapi' ? avKapYaz(e): e.t == 'golet' ? blYazi(e): e.t == 'dene' ? dnyYazi(e):
+        e.tz ? tzYazi(e): e.t == 'avkapi' ? avKapYaz(e): e.t == 'hangar' ? hgYaz(e): e.t == 'golet' ? blYazi(e): e.t == 'dene' ? dnyYazi(e):
           yerde(e) ? e.t == 'dal' ? 'Odun topla': 'Taş topla':
             G.act ? 'Bekle…':
               evYazi(e) ? evYazi(e):

@@ -228,6 +228,19 @@ Bütün yollar `kaynak/` klasörünün içindedir.
 | `yolculuk.js` | Yoldaki ilerleme, çizim ve yazılar |
 | `harap-catilar.js` | Çökük çatılar, ilk silah, yolun bitişi |
 
+## Yeraltı sığınağı (`siginak/`)
+
+| Dosya | İçinde ne var |
+|---|---|
+| `plan.js` | Sığınağın oda planı, eşyaları, ganimet türleri ve zombileri |
+| `modeller.js` | Laboratuvar tezgâhı, numune dolabı, muayene masası, kantin masası modelleri |
+| `hangar-kapisi.js` | Düğmeyle ağır ağır açılan hangar kapıları |
+| `hapishane.js` | Hapishane hücreleri, demir parmaklıklar, hücrelerdeki kalıntıların yeri |
+| `deney-ve-kalinti.js` | Deney tüpleri ve içindekiler, iskelet, kemik ve kese modelleri |
+| `tehlikeli-kapi.js` | Girilemeyen DANGER kapısı, arkasından gelen vurmalar ve sesler |
+| `kese.js` | Şişman zombinin gövdesinden kese koparıp fırlatması |
+| `isik-ve-zemin.js` | Sığınağın ışığı, lambaları, yerdeki yazılar, sahnesi |
+
 ## Üretim ve araştırma (`uretim/`)
 
 | Dosya | İçinde ne var |

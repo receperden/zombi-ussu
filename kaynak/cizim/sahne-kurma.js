@@ -86,7 +86,7 @@ function scene3() {
     return [G.mpx[i] / 255 || 0, G.mpx[i + 1] / 255 || 0]
   }, clump = (x, z) => Math.sin(x * 1.1 + 1.3) * Math.cos(z * .9) + Math.sin(x * .5 - z * .7) > -.35;
   for (let i = 0; i <
-    (K == 'yol' || K == 'depo' || K == 'sergi' ? 0: (G.w + 10) * (G.h + 10) * (phone ? 1.5: 2.4)); i++) {
+    (K == 'yol' || K == 'depo' || K == 'sergi' || G.sg ? 0: (G.w + 10) * (G.h + 10) * (phone ? 1.5: 2.4)); i++) {
     const x = rnd(-5, G.w + 5), z = rnd(-5, G.h + 5), [mu, as] = mv(x, z);
     if (inside(x, z) || exit(x, z) || as > .35 && R() < .95 || mu > .5 && R() < .8 || !clump(x, z)) continue;
     const r = R();
@@ -197,7 +197,7 @@ function scene3() {
   if (K == 'home') G.lampAt = [24.5, 20.4];
   if (mk2) G.lampAt = [16, 9];
   if (G.fireAt) add('barrel', ...G.fireAt, 1, 0, {f: 1});
-  for (let i = 0; i < (G.w + G.h) * (phone ? 3: 4) * (K == 'depo' || K == 'sergi' ? 0: K == 'home' ? .5: 1); i++) {
+  for (let i = 0; i < (G.w + G.h) * (phone ? 3: 4) * (K == 'depo' || K == 'sergi' || G.sg ? 0: K == 'home' ? .5: 1); i++) {
     const s = R() * 4 | 0, a = R(), near = K == 'home' ? 1.8: s == 1 || s == 3 ? 1.7: .7, d = near + R() * R() * 8,
       x = s == 0 ? -d: s == 1 ? G.w + d: a * (G.w + 14) - 7,
       z = s == 2 ? -d: s == 3 ? G.h + d: s < 2 ? a * (G.h + 14) - 7: 0;
@@ -209,6 +209,7 @@ function scene3() {
       else add('fir' + (R() * 3 | 0), x, z, 1, R() * 6.3, {h: rnd(4, 6.2)})
   }
   if (K == 'depo') depoIsik(add0, add);
+  if (G.sg) sgSahne(add0, add);
   if (K == 'sergi') sergiSahne(add0);
   if (G.avm) {
     avm3(add0, add);

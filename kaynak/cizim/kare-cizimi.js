@@ -85,7 +85,7 @@ function draw() {
   if (Math.abs(nt - nightK) < .004) nightK = nt;
   ra = 0;
   const n = nightK,
-    A = G.kind == 'depo' ? KARAN:
+    A = G.sg ? SGISIK: G.kind == 'depo' ? KARAN:
       G.kind == 'yol' ? ALTIN:
         G.kind == 'home' ? DUSK: G.met ? YERALTI: G.avm && avKt(P.y / T) == 0 ? AVALT: G.big ? KASVET: DAY,
     N0 = NIGHT;
@@ -250,6 +250,7 @@ function draw() {
     if (see(x, z, 3)) put('metroGir', x, 0, z, r)
   }
   const bp = build ? build.men ? {x: build.men.x, y: build.men.y, idle: 1}: plan(): null;
+  if (G.sg) {hgCiz(); hpCiz(); tkCiz(); ksCiz()}
   secBul();
   for (const e of NC()) if (e && !(bp && bp.hide == e) && see(e.x, e.y, 1.5)) cell3(e);
   secCiz();
@@ -383,7 +384,7 @@ function draw() {
     }
   } else if (G.kind != 'home' && G.kind != 'depo' && !G.met) {
     const p = .5 + Math.sin(time * 3) * .2;
-    put('ring', G.w / 2, .05, G.h - 1, 0, 1.2 + p * .5, 1, 1.2 + p * .5, 0, 0, tc.setRGB(.25, .7, .2))
+    put('ring', G.w / 2, G.sg ? .12: .05, G.h - 1, 0, 1.2 + p * .5, 1, 1.2 + p * .5, 0, 0, tc.setRGB(.25, .7, .2))
   }
   if (isG != G) isit();
   for (const k in M) {
